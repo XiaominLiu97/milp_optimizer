@@ -173,15 +173,11 @@ class AllGatherFormulation(BaseFormulation):
             # A node can send in an epoch what is in the buffer at the start of the epoch.
             # Since a node can (copy) send the chunk from its buffer to multiple neighbors, we account for that
             #  using the max_ function. The maximum that a node can send to any of its neighbors is the buffer.
-            self.aux_var.append(self.model.addVar(
-                0, GRB.INFINITY, vtype=GRB.CONTINUOUS, name='aux_var_%d_%d_%d_%d' % (s, i, c, k)))
-            self.model.addConstr(self.aux_var[len(self.aux_var) - 1] == gp.max_(
-                [self.flow[s][i][v][c][k] for v in range(self.num_nodes) if self.topology.capacity[i][v] > 0]), name="node_aux_flow_s_%d_i_%d_c_%d_k_%d" % (s, i, c, k))
-
-            node_constr = gp.LinExpr(0.0)
-            node_constr.add(self.buffer[s][i][c][k])
-            self.model.addConstr(node_constr >= self.aux_var[
-                len(self.aux_var) - 1], name="node_flow_s_%d_i_%d_c_%d_k_%d" % (s, i, c, k))
+            # Project out max auxiliary: b >= max(f) iff b >= f for every arc.
+            for v in self.nodes:
+                if self.topology.capacity[i][v] > 0:
+                    self.model.addConstr(self.buffer[s][i][c][k] >= self.flow[s][i][v][c][k],
+                                         name=f'node_flow_{s}_{i}_{v}_{c}_{k}')
         else:
             # Switch can send whatever it got in the last epochs and round
             switch_node_constr = gp.LinExpr(0.0)
@@ -209,6 +205,12 @@ class AllGatherFormulation(BaseFormulation):
                 # If we use "==" then in allgather case, it will result in no unnecessary flows.
                 self.model.addConstr(switch_node_constr >= switch_outgoing_links,
                                      name="switch_flow_s_%d_i_%d_c_%d_k_%d" % (s, i, c, k))
+            elif not self.user_input.instance.symmetry:
+                # Copying switch: incoming >= max(outgoing), exactly projected.
+                for v in self.nodes:
+                    if self.topology.capacity[i][v] > 0:
+                        self.model.addConstr(switch_node_constr >= self.flow[s][i][v][c][k],
+                                             name=f'switch_flow_{s}_{i}_{v}_{c}_{k}')
             else:
                 '''
                     switch copy version. The switch can copy the incoming chunk to multiple outgoing links.
@@ -268,19 +270,12 @@ class AllGatherFormulation(BaseFormulation):
         logging.debug(
             f'Adding demand sat for switch to gpu link constraints to limit max epochs to 1 less than input')
         start = time.time()
-        self.aux_var.append(self.model.addVar(
-            0, GRB.INFINITY, vtype=GRB.CONTINUOUS, name='aux_var_switch_gpu'))
-        required_demand_sats = []
         for s, d, c in product(self.nodes, self.nodes, self.chunks):
             if not self.demand[s][d][c]:
                 continue
-            required_demand_sats.append(
-                self.total_demand_sat[s][d][c][self.num_epochs - 2])
-
-        self.model.addConstr(self.aux_var[len(self.aux_var) - 1] == gp.min_(
-            required_demand_sats), name="min_total_demand_sat_switch_gpu")
-        self.model.addConstr(1 == self.aux_var[len(
-            self.aux_var) - 1], name="min_total_demand_sat_switch_gpu_1")
+            # min(binary demands) == 1 iff each demanded entry equals one.
+            self.model.addConstr(self.total_demand_sat[s][d][c][self.num_epochs - 2] == 1,
+                                 name=f'early_demand_{s}_{d}_{c}')
         logging.debug(
             f'Finished adding demand sat for switch to gpu link constraints in {time.time() - start}')
 
@@ -350,29 +345,21 @@ class AllGatherFormulation(BaseFormulation):
                 objective.add(self.epoch_used[-1])
 
         if objective_type == ObjectiveType.TOTAL_DEMAND:
-            # Objective based on total demand: Σ max((Σtotal_demand_k - (Demand-1)), 0)
-            # aux_var_obj1 = tmp = Σtotal_demand_k - (Demand-1)
-            # aux_var_obj2 = max(aux_var_obj1, 0)
+            # For binary d: max(sum(d) - (n-1), 0) == AND(d).
+            # Exact convex-hull AND inequalities avoid indicator disjunctions.
             for k in self.epochs:
-                demand_total = 0
-                tmp = gp.LinExpr(0.0)
-                for s, d, c in product(self.nodes, self.nodes, self.chunks):
-                    if not self.demand[s][d][c]:
-                        continue
-                    demand_total += 1
-                    tmp.add(self.total_demand_sat[s][d][c][k])
-                self.aux_var.append(self.model.addVar(
-                    -demand_total, 1, vtype=GRB.CONTINUOUS, name='aux_var_obj1_%d_%d_%d_%d' % (s, d, c, k)))
-                demand_total = demand_total - 1
-                tmp.add(demand_total, -1)
-                self.model.addConstr(self.aux_var[len(
-                    self.aux_var) - 1] == tmp, name="obj1_s_%d_i_%d_c_%d_k_%d" % (s, d, c, k))
-                self.aux_var.append(self.model.addVar(
-                    0, 1, vtype=GRB.CONTINUOUS, name='aux_var_obj2_%d_%d_%d_%d' % (s, d, c, k)))
-                self.model.addConstr(self.aux_var[len(self.aux_var) - 1] == gp.max_(
-                    [self.aux_var[len(self.aux_var) - 2], 0]), name="obj2_s_%d_i_%d_c_%d_k_%d" % (s, d, c, k))
-                objective.add(
-                    self.aux_var[len(self.aux_var) - 1], (-mulitplier))
+                demands = [self.total_demand_sat[s][d][c][k]
+                           for s, d, c in product(self.nodes, self.nodes, self.chunks)
+                           if self.demand[s][d][c]]
+                if not demands:
+                    objective.add(-mulitplier)
+                    continue
+                complete = self.model.addVar(0, 1, vtype=GRB.CONTINUOUS,
+                                             name=f'all_demands_complete_{k}')
+                self.aux_var.append(complete)
+                self.model.addConstr(complete == gp.min_(demands),
+                                     name=f'all_demands_complete_{k}')
+                objective.add(complete, -mulitplier)
 
         if objective_type == ObjectiveType.PAPER:
             # Objective based on incremental progress
