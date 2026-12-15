@@ -1,0 +1,20 @@
+{
+  "approve": true,
+  "summary": "以发送GPU为键，对非源非目的中间节点取所有出边发送时间的最大值作为阈值，从而将源到目的路径上的多次分数前传替换为进入该节点的入边，构造时间扩展割。若所有中间节点均无出边，则取首个非源非目的接收节点阈值置0。仅返回中间节点阈值字典。",
+  "files": [
+    {
+      "path": "solver.py",
+      "content": "def propose(rows):\n    result = {}\n    if len(rows) == 0:\n        return result\n    source = rows[0][5]\n    dest = rows[0][6]\n    for r in rows:\n        u = r[0]\n        if u != source and u != dest:\n            send = r[2]\n            old = result.get(u, -1)\n            if send > old:\n                result[u] = send\n    if len(result) == 0:\n        for r in rows:\n            v = r[1]\n            if v != source and v != dest:\n                result[v] = 0\n                break\n    return result\n"
+    }
+  ],
+  "assumptions": [
+    "All rows belong to the same chunk, so source, dest, and deadline are identical across rows.",
+    "Intermediate nodes have at least one outgoing edge in the LP snapshot, and their maximum send time does not exceed deadline.",
+    "Setting the threshold to the maximum outgoing send time forces the source-to-dest path crossing onto the incoming edges of that node, satisfying the first-crossing proof."
+  ],
+  "risks": [
+    "If dest_buffer[deadline] is larger than the total LP weight of the chosen crossing, the proposed cut may fail host validation.",
+    "The fallback threshold of 0 for nodes with no outgoing edges may produce a weak or ineffective cut.",
+    "The heuristic does not explicitly minimize total crossing LP weight; it follows the example of latest-send-time replacement."
+  ]
+}

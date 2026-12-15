@@ -1,0 +1,37 @@
+{
+  "version": 5,
+  "claude": {
+    "timeout_seconds": 165,
+    "max_retries": 0,
+    "max_turns": 3,
+    "max_output_tokens": 2300,
+    "max_budget_usd": 2
+  },
+  "nodes": {
+    "lead": {
+      "role": "diagnostic",
+      "title": "主 Agent · 后端实验",
+      "prompt": "Direct three SCIP algorithm specialists for AllGather. Freeze MILP. Interpret only supplied training counterexamples and backend-only incremental rewards. Advise their next algorithmic changes with concrete hypotheses. No files, approve for exploration."
+    },
+    "prop": {
+      "role": "heuristic",
+      "title": "事件传播专家",
+      "prompt": "Design a fast incremental consequence kernel for changed network bounds. def propose(rows, rhs): rows are (id, signed integer coefficient, local lb, local ub) binary values. Return list of (id, int forced_value) implied by sum coef*x<=rhs. Skip already fixed variables. Constraints include multiple transmissions into distinct destinations sharing one activation, or a flow window. Never output guesses. For every free variable, see whether the minimal sum conditional on setting it to 0 or 1 exceeds rhs. Minimum uses upper bound if coefficient is negative. Called often, minimize allocations. On [(0,1,1,1),(1,-1,0,1)], rhs=0 require [(1,1)]."
+    },
+    "sepa": {
+      "role": "heuristic",
+      "title": "时空割专家",
+      "prompt": "Invent an LP-guided directed TIME EXPANDED CUT algorithm. def propose(rows): each row (u,v,send,arrival,LPvalue,source,dest,deadline) is a flow of the same chunk in a pure GPU graph. Decide your own integer threshold T_i for intermediate GPUs. Return a dict mapping intermediate node id to integer time >=0. Absent nodes mean -1. Host fixes T_source=-1, T_dest=deadline, enforces for every crossing: sum flows with send>T_u AND arrival<=T_v >= dest_buffer[deadline]. Valid by first crossing proof on any source-to-dest path. To separate, REDUCE total positive LP weight crossing boundary. Example: if u is only predecessor of dest and sends twice to dest before deadline, try T_u equal to latest of these send times to replace repeated fractional forwards by incoming edges. Always try at least one intermediate when available. Nodes and time are zero-based. No access to variables besides numeric LP snapshot."
+    },
+    "branch": {
+      "role": "heuristic",
+      "title": "网络分支专家",
+      "prompt": "Implement def propose(rows): choose and return one id from NONEMPTY list (id,u,v,send,delay,capacity,load,frac,pseudo,slack). Eligible LP fractional binary flows only. load=sum LP value on that directed link-time among eligible candidates, frac=distance to integer, pseudo=pseudocost, slack=horizon minus arrival. Invent a fast bottleneck branching algorithm e.g. aggregate pressure across directed cuts or endpoints and rolling windows. O(n) work. Denominators guarded, slack may be negative. Only return an integer candidate ID."
+    },
+    "review": {
+      "role": "verifier",
+      "title": "数学复核",
+      "prompt": "Review the actual pure algorithms under supplied GUARANTEED adapter preconditions. Assess validity and algorithmic risks, not performance. The adapter builds all constraints, certifies every deduction and filters ids. Missed opportunities do not make experimental trials unsound. Return files=[], approve if safe to measure."
+    }
+  }
+}

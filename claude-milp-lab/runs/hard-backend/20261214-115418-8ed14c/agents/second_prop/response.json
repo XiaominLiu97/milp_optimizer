@@ -1,0 +1,21 @@
+{
+  "summary": "改用双遍扫描原行数据，消除自由变量列表分配；首遍累加最小左端和，次遍直接判断每个自由变量条件最小值是否超过rhs以强制取值。",
+  "files": [
+    {
+      "path": "solver.py",
+      "content": "def propose(rows, rhs):\n    base = 0\n    n = len(rows)\n    for i in range(n):\n        r = rows[i]; c = r[1]; l = r[2]; u = r[3]\n        if c > 0: b0 = l\n        else: b0 = u\n        base = base + c * b0\n    res = []\n    for i in range(n):\n        r = rows[i]; c = r[1]; l = r[2]; u = r[3]\n        if l == u:\n            continue\n        if c > 0: b = l\n        else: b = u\n        min0 = base - c * b\n        min1 = base + c * (1 - b)\n        if min0 > rhs:\n            res.append((r[0], 1))\n        elif min1 > rhs:\n            res.append((r[0], 0))\n    return res\n"
+    }
+  ],
+  "assumptions": [
+    "rows entries are 4-tuples/lists (id, coeff, lb, ub) with lb, ub in {0,1}",
+    "rhs is an integer comparable to the computed sums",
+    "fixed variables have lb == ub and should not appear in the output",
+    "for free variables, minimal contribution uses lb when coeff>0 and ub when coeff<0"
+  ],
+  "risks": [
+    "If both conditional minima exceed rhs, the conflict is silently ignored rather than reported",
+    "Two full passes over rows still yield O(n) time with no incremental reuse between calls",
+    "Per-row attribute lookups assume each row has at least 4 elements"
+  ],
+  "approve": true
+}

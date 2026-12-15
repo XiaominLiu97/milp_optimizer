@@ -1,0 +1,22 @@
+{
+  "approve": true,
+  "summary": "提出基于LP权重的发送时间加权平均阈值算法：对每个中间节点按流量LP值加权平均其发送时间，四舍五入取整作为时间标签；无有效权重时退化为0，并保留至少一个中间节点的回退逻辑，以减少跨越时界割的总正LP权重。",
+  "files": [
+    {
+      "path": "solver.py",
+      "content": "def propose(rows):\n    result = {}\n    n = len(rows)\n    if n == 0:\n        return result\n    source = rows[0][5]\n    dest = rows[0][6]\n    total = {}\n    wsum = {}\n    nodes = []\n    for r in rows:\n        u = r[0]\n        if u != source and u != dest:\n            if u not in total:\n                total[u] = 0.0\n                wsum[u] = 0.0\n                nodes.append(u)\n            total[u] = total[u] + r[4]\n            wsum[u] = wsum[u] + r[4] * r[2]\n    for i in range(len(nodes)):\n        u = nodes[i]\n        if total[u] > 0:\n            avg = wsum[u] / total[u]\n            label = int(round(avg))\n        else:\n            label = 0\n        if label < 0:\n            label = 0\n        result[u] = label\n    if len(result) == 0:\n        for r in rows:\n            v = r[1]\n            if v != source and v != dest:\n                result[v] = 0\n                break\n    return result\n"
+    }
+  ],
+  "assumptions": [
+    "Each row follows (u, v, send, arrival, lpvalue, source, dest, deadline) with source and dest consistent across all rows.",
+    "LP values are non-negative and each considered intermediate has a positive total weight, otherwise the threshold falls back to 0.",
+    "The host uses absent intermediate labels as -1 and validates cuts by summing flows with send > T_u and arrival <= T_v.",
+    "Weighting by LP value and averaging send times is assumed to localize the cut near lower fractional crossing weight."
+  ],
+  "risks": [
+    "The weighted mean can round to a time earlier than the latest send, potentially increasing the positive LP weight crossing the boundary compared with a max-send strategy.",
+    "There is no global coordination between nodes; per-node thresholds may produce a collectively weak cut, consistent with the observed sepa performance penalty.",
+    "If all LP values for an intermediate are zero, the fallback threshold 0 may be ineffective or produce an trivial cut.",
+    "The fallback only forces one intermediate label and will not create a cut when the instance has no intermediate node."
+  ]
+}

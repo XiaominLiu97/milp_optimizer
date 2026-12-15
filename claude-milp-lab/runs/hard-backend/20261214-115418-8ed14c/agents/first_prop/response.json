@@ -1,0 +1,21 @@
+{
+  "summary": "实现了一个O(n)的约束传播核：先累加固定变量贡献与自由变量按系数符号取lb/ub的最小基础值，再对每个自由变量分别替换为0和1计算条件最小和；若某一赋值必然违反sum coef*x<=rhs，则强制取反。仅输出唯一可推出的变量赋值，重复/不可行情况不输出。",
+  "files": [
+    {
+      "path": "solver.py",
+      "content": "def propose(rows, rhs):\n    base = 0\n    free = []\n    n = len(rows)\n    for i in range(n):\n        row = rows[i]\n        c = row[1]\n        l = row[2]\n        u = row[3]\n        if l == u:\n            base = base + c * l\n        else:\n            if c > 0:\n                b = l\n            else:\n                b = u\n            base = base + c * b\n            free.append((row[0], c, b))\n    res = []\n    m = len(free)\n    for i in range(m):\n        item = free[i]\n        c = item[1]\n        b = item[2]\n        min0 = base - c * b\n        min1 = base + c * (1 - b)\n        f = -1\n        if min0 > rhs:\n            f = 1\n        if min1 > rhs:\n            if f < 0:\n                f = 0\n            else:\n                f = -1\n        if f >= 0:\n            res.append((item[0], f))\n    return res\n"
+    }
+  ],
+  "assumptions": [
+    "rows 中每个元素均可通过下标 0..3 访问，依次对应 id、系数、local lb、local ub。",
+    "变量为二进制，local lb/ub 取值为 0 或 1，rhs 为数值。",
+    "对自由变量按系数正负选择 lb/ub 来最小化 LHS；若某自由变量的两种赋值均使最小 LHS 超过 rhs，则不输出该变量，由调用方处理不可行。"
+  ],
+  "risks": [
+    "当前实现仅对单条约束做一次性传播，未跨约束增量维护。",
+    "如果输入的 lb/ub 不是二进制或 lb>ub，最小化选择会出错。",
+    "当约束本身不可行（两种赋值都违反）时，函数不会报告任何强制赋值，调用方可能无法及时发现不可行。",
+    "零系数自由变量不会影响约束，但会被遍历一次。"
+  ],
+  "approve": true
+}

@@ -1,0 +1,22 @@
+{
+  "approve": true,
+  "files": [
+    {
+      "path": "solver.py",
+      "content": "def propose(rows):\n    e = []\n    ms = 0\n    for i in range(len(rows)):\n        r = rows[i]\n        if r[7] > 0 and r[7] < 1:\n            e.append(r)\n            if r[3] > ms:\n                ms = r[3]\n    if len(e) == 0:\n        return rows[0][0]\n    w = ms // 4 + 1\n    ou, inn, ow, iw = {}, {}, {}, {}\n    for r in e:\n        bu = r[3] // w\n        bv = (r[3] + r[4]) // w\n        ou[r[1]] = ou.get(r[1], 0) + r[6]\n        inn[r[2]] = inn.get(r[2], 0) + r[6]\n        ow[(r[1], bu)] = ow.get((r[1], bu), 0) + r[6]\n        iw[(r[2], bv)] = iw.get((r[2], bv), 0) + r[6]\n    best = -1; bid = e[0][0]\n    for r in e:\n        bu = r[3] // w\n        bv = (r[3] + r[4]) // w\n        p = ou.get(r[1], 0) + inn.get(r[2], 0) + ow.get((r[1], bu), 0) + iw.get((r[2], bv), 0) - r[6]\n        s = (p + 1) * (max(0, r[7] + r[8]) + 0.001)\n        if r[9] > 0:\n            s = s / (1 + r[9])\n        if s > best:\n            best = s\n            bid = r[0]\n    return bid\n"
+    }
+  ],
+  "summary": "改用端点与时窗聚合压力：先筛选分数候选，按源/目的及发送/到达时间窗累积负载，以（压力+1）×（frac+pseudo）/（1+slack）选最大ID。O(n)，防除零。",
+  "assumptions": [
+    "rows is a non-empty sequence of 10-tuples (id,u,v,send,delay,capacity,load,frac,pseudo,slack)",
+    "frac in (0,1) marks eligible LP-fractional binary flows",
+    "send, delay, load, frac, pseudo, slack are numeric and load is non-negative",
+    "pseudo may be negative, so it is clamped to non-negative in the score"
+  ],
+  "risks": [
+    "If no candidate has a fractional value, the function falls back to the first row's id, which may be arbitrary",
+    "The fixed window width ms//4+1 is a heuristic and may over- or under-aggregate traffic",
+    "Score formula is ad-hoc and not guaranteed to outperform the previous implementation",
+    "Negative slack is ignored rather than rewarded/punished precisely"
+  ]
+}

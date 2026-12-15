@@ -1,0 +1,20 @@
+{
+  "summary": "设计了一个O(n)瓶颈启发分支策略：先过滤分数二进制流，聚合端点和同时间点负载压力，以负载/容量、分数程度、伪代价和松弛度加权打分，选择得分最高的候选ID，除零和负松弛均已防护。",
+  "files": [
+    {
+      "path": "solver.py",
+      "content": "def propose(rows):\n    e = []\n    for i in range(len(rows)):\n        r = rows[i]\n        f = r[7]\n        if f > 0 and f < 1:\n            e.append((i, r[0], r[1], r[2], r[3], r[4], r[5], r[6], f, r[8], r[9]))\n    m = len(e)\n    if m == 0:\n        return rows[0][0]\n    if m == 1:\n        return e[0][1]\n    out = {}\n    inn = {}\n    outt = {}\n    intime = {}\n    for k in range(m):\n        r = e[k]\n        u = r[2]\n        v = r[3]\n        s = r[4]\n        d = r[5]\n        load = r[7]\n        out[u] = out.get(u, 0) + load\n        inn[v] = inn.get(v, 0) + load\n        outt[(u, s)] = outt.get((u, s), 0) + load\n        intime[(v, s + d)] = intime.get((v, s + d), 0) + load\n    best = -1\n    bid = e[0][1]\n    for k in range(m):\n        r = e[k]\n        u = r[2]\n        v = r[3]\n        s = r[4]\n        d = r[5]\n        cap = r[6]\n        load = r[7]\n        f = r[8]\n        ps = r[9]\n        sl = r[10]\n        c = cap\n        if c <= 0:\n            c = 1\n        util = load / c\n        pres = out.get(u, 0) + inn.get(v, 0) - load\n        pres = pres + outt.get((u, s), 0) + intime.get((v, s + d), 0)\n        score = (util + pres) * (1 + f) * (1 + ps)\n        if sl < 0:\n            score = score / (1 - sl)\n        else:\n            score = score / (1 + sl)\n        if score > best:\n            best = score\n            bid = r[1]\n    return bid\n"
+    }
+  ],
+  "assumptions": [
+    "Candidates with 0 < frac < 1 are the only eligible branching candidates.",
+    "Pseudocost and capacity are non-negative; slack may be negative and is penalized.",
+    "If no eligible candidate exists, the first row id is returned as a safe fallback."
+  ],
+  "risks": [
+    "The pressure aggregation uses exact time buckets rather than a true sorted rolling window, which is only an approximation of cut pressure.",
+    "Score weights are heuristic and may not reflect the most effective branch for all instances.",
+    "If all candidates are ineligible, returning the first row id is arbitrary and may be suboptimal."
+  ],
+  "approve": true
+}

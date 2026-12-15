@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TE-CCL · 后端增量实验</title>
+<style>
+:root{--ink:#162d41;--grey:#556c80;--green:#00705d;--red:#af491d;--line:#dce4e7}
+*{box-sizing:border-box}body{margin:0;background:#f1f5f6;color:var(--ink);font:14px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#132d40;color:white}main,header>div{max-width:1360px;margin:auto;padding:22px 26px}header>div,.flex,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,p,h3{margin:0}h1{font-size:29px}h2{font-size:18px}h3{font-size:15px}small,.sub{font-size:12px;color:var(--grey)}header small{color:#90e1cc;letter-spacing:2px}header span{color:#c6dde7;font-size:13px}
+section,.tile{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+section,.grid{margin-bottom:15px}.grid{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}.tile b{display:block;font-size:27px}.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}.good{color:var(--green)}.bad{color:var(--red)}
+button,select{cursor:pointer;border:none;background:#eef3f5;border-radius:7px;padding:7px 12px;color:var(--ink);font:inherit}button:hover,.sel{background:#105c56;color:white}nav{justify-content:flex-start;gap:6px;margin:13px 0}.scroll{overflow:auto;max-height:450px}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right}th,td{padding:9px;border-bottom:1px solid #ebeff1}th{position:sticky;top:0;background:#f5f8fa;font-size:12px;color:var(--grey);z-index:1}td:first-child,th:first-child{text-align:left}tr:hover{background:#f1f8f7}
+.meter{display:inline-block;position:relative;height:10px;width:104px;background:#f1f3f5;margin-right:10px;border-radius:3px}.meter:after{content:"";position:absolute;left:50%;height:16px;top:-3px;border-left:1px solid #8ca0ab}.meter i{position:absolute;height:100%;border-radius:2px}
+progress{width:100%;height:9px;accent-color:#00765e}pre{background:#142c3d;color:#ccf2e7;font:12px/1.6 Consolas,monospace;border-radius:8px;padding:15px;overflow:auto;max-height:340px}article{padding:9px 0;border-bottom:1px solid var(--line)}.log{max-height:300px;overflow:auto}.log p{overflow-wrap:anywhere}details{margin:10px 0}summary{cursor:pointer;color:var(--green)}.banner{border-left:5px solid #227768}
+@media(max-width:850px){.grid{grid-template-columns:1fr 1fr}.two{display:block}main,header>div{padding:12px}.tile b{font-size:22px}}
+.heat{border-radius:5px;padding:4px 7px;min-width:62px;text-align:center}.heat small{display:block;font-size:11px}.heat b{font-size:13px}.heat:hover{outline:1px solid #51667b}#heat td{padding:3px}#heat tr td:first-child{position:sticky;left:0;background:white;z-index:1;padding-right:12px}#heat th:first-child{left:0;z-index:2}
+</style>
+<header><div><div><small>TE-CCL　/　SCIP BACKEND　　05</small><h1>后端算子增量实验</h1></div><a href="adaptive-dashboard.html" style="color:#91edcc">V6 · 自适应触发与分支难例 ↗</a><span id="status">正在读取实验…</span></div></header>
+<main id="app"></main>
+<script>
+const offline=/*SNAPSHOT*/null
+const el=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]))
+let cur={},stage='',op='sepa',filter='all',dataSet='test'
+const titles={first:'第一代筛选',second:'第二代筛选',train:'扩展训练',validation:'验证',test:'测试 · 八组消融',repeat:'测试 · 第二种子',combined:'测试 · 两种子',probe:'分支专项诊断'}
+const names={fixed:'固定 MILP',prop:'传播',sepa:'分离',branch:'分支'}
+const label=k=>String(k).split('+').map(p=>names[p]||p).join(' + ')
+const fmt=v=>Number.isFinite(v)?v.toFixed(3)+'×':'—',color=v=>v>1?'good':v<1?'bad':''
+const tile=(a,b,c,cl='')=>'<div class="tile">'+a+'<b class="'+cl+'">'+b+'</b><small>'+c+'</small></div>'
+function bar(v){let w=Math.min(50,Math.abs(Math.log2(v))*100);return '<span class="meter"><i style="left:'+(v<1?50-w:50)+'%;width:'+w+'%;background:'+(v<1?'#ce7648':'#168873')+'"></i></span><b class="'+color(v)+'">'+fmt(v)+'</b>'}
+const table=(heads,rows)=>'<div class="scroll"><table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+(v??'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+function buttons(ks,chosen,fn,labels){return '<nav>'+ks.map(k=>'<button class="'+(chosen===k?'sel':'')+'" onclick="'+fn+"('"+k+"')"+'">'+esc(labels[k])+'</button>').join('')+'</nav>'}
+function selectStage(k){stage=k;render(cur)}
+function selectOp(k){op=k;render(cur)}
+function selectData(k){dataSet=k;filter='all';render(cur)}
+function selectTopo(k){filter=k;render(cur)}
+function render(d){
+ cur=d
+ const res=d.results||{},fr=d.frozen||{},protocol=d.design||{},sets=protocol.splits||{},a=d.audit||{},p=d.progress||{}
+ const stages=Object.keys(titles).filter(k=>res[k]),now=stages.includes(stage)?stage:res.test?'test':stages.at(-1)
+ const arm=fr.arm||'',stats=res.combined?.[arm]||res.test?.[arm],m=res[now]||{}
+ const rows=Object.entries(m),finished=d.status==='complete',paused=d.status==='failed'&&d.events?.at(-1)?.stage==='暂停'
+ el('status').textContent=(finished?'已完成':paused?'已暂停':'运行中')+'　'+(d.id||'')+'　'+new Date(d.updated||Date.now()).toLocaleTimeString('zh-CN')
+ let html='<section class="banner"><div class="flex"><h2>'+(finished?(a.promote?'通过增量门槛':'保留固定 MILP 基线'):esc(d.events?.at(-1)?.stage||'实验初始化'))+'</h2><small>Inventory · SHA256 '+esc(protocol.model?.slice(0,14))+' · 单线程 · 冷启动</small></div>'
+ html+='<p>'+(arm?'冻结候选　'+esc(fr.generation)+' / '+esc(label(arm)):'Claude Code 设计 → 训练反馈 → 重写算法 → 冻结 → 留出评估')+'</p>'
+ if(p.total&&!finished)html+='<progress value="'+p.done+'" max="'+p.total+'"></progress><small>'+esc(titles[p.stage])+'　'+p.done+' / '+p.total+'　'+esc(p.item)+'　'+esc(label(p.profile))+'</small>'
+ if(a.ci)html+='<small>按测试实例重采样的奖励 95% 区间 '+fmt(a.ci[0])+' – '+fmt(a.ci[1])+'　·　正式求解 '+a.rows+' 次　·　超时 '+a.timeouts+' 次　·　回调异常 '+a.errors+' 次</small>'
+ html+='</section><div class="grid">'+tile('训练 / 验证 / 测试',['train','validation','test'].map(k=>sets[k]?.length??'–').join(' / '),'初筛 '+(protocol.pilot||'–')+' · 去重 '+(protocol.duplicates?.length??'–'))+tile('候选测试奖励',fmt(stats?.reward),'PAR-2 配对几何均值',color(stats?.reward))+tile('双方完成加速比',fmt(stats?.speed),'双方证明完成 '+(stats?.solved??'–')+' / '+(stats?.n??'–'),color(stats?.speed))+tile('新增完成 / 退化',(stats?.rescued??'–')+' / '+(stats?.lost??'–'),'冻结候选 · 实际动作覆盖 '+(stats?.active??'–')+' 组')+'</div>'
+ html+='<section><div class="flex"><h2>同一模型下的算子贡献</h2><small>基准 1.000×　绿色更快　橙色更慢</small></div>'+buttons(stages,now,'selectStage',titles)
+ if(rows.length)html+=table(['组合','增量奖励','完成加速','双方完成','胜出','证明完成','新增 / 退化','有动作','分树实例','相对最佳单项','交互比'],rows.map(([k,x])=>[esc(label(d.nominees?.[k]?.[1]||k))+(d.nominees?.[k]&&k!=='fixed'?' · '+esc(k):''),bar(x.reward),fmt(x.speed),x.solved+'/'+x.n,x.wins,x.proofs,x.rescued+' / '+x.lost,x.active,x.trees,fmt(x.vs_single),fmt(x.interaction)]))
+ html+='<p class="sub">奖励 = 基线成本 / 算子成本，未证明按 2 × 时限 + 准备时间计。完成加速仅统计双方均证明完成的配对。交互比 = 组合奖励 / 各单项奖励之积。分树实例指节点数大于 1。无动作时，计时差不能说明算法加速。</p>'
+ if(rows.some(([k,x])=>x.marginals))html+='<details><summary>逐项移除后的边际收益</summary>'+table(['组合','增加传播','增加分离','增加分支'],rows.filter(([k,x])=>x.marginals).map(([k,x])=>[label(k),...['prop','sepa','branch'].map(o=>fmt(x.marginals[o]))]))+'</details>'
+ if(rows.some(([k,x])=>x.ci))html+='<details><summary>奖励区间与实际执行过动作的子集</summary>'+table(['组合','奖励 95% 区间','有动作且双方完成','子集加速'],rows.filter(([k,x])=>x.ci).map(([k,x])=>[label(k),fmt(x.ci[0])+' – '+fmt(x.ci[1]),x.activeSolved||0,fmt(x.activeSpeed)]))+'<small>按实例重采样，未校正多重比较。实际动作子集仅供诊断。</small></details>'
+ if(rows.some(([k,x])=>x.timeoutFeasible!=null))html+='<details><summary>超时与可行解</summary>'+table(['方案','超时','超时有解','相对基线新增可行','丢失可行'],rows.map(([k,x])=>[esc(label(k)),x.n-x.proofs,x.timeoutFeasible,x.newFeasible,x.lostFeasible]))+'<small>超时找到可行解不计作证明完成。</small></details>'
+ html+='</section><div class="two"><section><h2>SCIP 实际动作</h2>'+table(['方案 / 算子','调用','事件','推断','动作','错误','回调秒'],rows.flatMap(([k,x])=>Object.entries(x.operators).map(([o,z])=>[esc(label(k))+' / '+label(o),z.calls,z.events,z.inferences,z.actions,z.errors,z.seconds.toFixed(3)])))+'<small>动作分别指收紧变量界、提交有效割、执行分支。回调时间仅含插桩区间。</small></section>'
+ html+='<section><h2>Claude Code · 运行轨迹</h2><div class="log">'+(d.events||[]).slice().reverse().map(e=>'<article><small>'+new Date(e.time).toLocaleTimeString('zh-CN')+'</small>　<b>'+esc(e.stage)+'</b><p>'+esc(e.detail)+'</p></article>').join('')+'</div></section></div>'
+ html+='<section><h2>从实验反馈到新算法</h2>'+buttons(['prop','sepa','branch'],op,'selectOp',names)+'<div class="two">'+['first','second'].map(g=>'<div style="min-width:0"><h3>'+titles[g]+'</h3><p>'+esc(d.rounds?.[g]?.brief||'等待主 Agent')+'</p><pre>'+esc(d.rounds?.[g]?.programs?.[op]||'等待审查')+'</pre></div>').join('')+'</div><details><summary>查看 Agent 反馈与重试</summary><div class="log">'+Object.entries(d.agents||{}).map(([k,x])=>'<article><b>'+esc(k)+'　'+esc(x.status)+'</b><p>'+esc(x.summary)+'</p></article>').join('')+'</div></details></section>'
+ if(d.probe)html+='<section><h2>分支专项诊断</h2><p class="sub">复筛中进入搜索树的实例 · 含训练与测试 · 复用筛查种子 997 · 时限 8 秒 · 不计入奖励与泛化结论</p>'+table(['实例','方案','状态','求解管线秒','搜索节点','实际分支','Gap'],d.probe.cases.flatMap(x=>['fixed','first','second'].map(k=>{const y=x.rows[k];return [esc(x.id),({fixed:'固定 MILP',first:'第一代分支',second:'第二代分支'})[k],esc(y.status),y.time.toFixed(3),y.nodes,y.actions,y.gap==null?'—':(100*y.gap).toFixed(3)+'%']})))+'</section>'
+ const inputs=sets[dataSet]||[],tops=['all',...new Set(inputs.map(x=>x.params.TopologyParams.name))]
+ html+='<section><h2>实例与泛化表现</h2>'+buttons(['train','validation','test'],dataSet,'selectData',{train:'训练',validation:'验证',test:'测试'})+buttons(tops,filter,'selectTopo',Object.fromEntries(tops.map(k=>[k,k==='all'?'全部拓扑':k])))
+ if(dataSet==='test'&&d.effects){
+  const keys=Object.keys(protocol.arms),allowed=new Set(inputs.filter(x=>filter==='all'||x.params.TopologyParams.name===filter).map(x=>x.id))
+  html+='<h3>单实例消融 · 第一测试种子</h3><div id="heat">'+table(['配置',...keys.map(label)],d.effects.filter(x=>allowed.has(x.id)).map(x=>[esc(x.id),...keys.map(k=>{
+   const y=x.arms[k],c=y.reward>1?'18,142,112':'214,105,53',opacity=Math.min(.34,Math.abs(Math.log(y.reward))*.86),timed=y.status==='timelimit'
+   const info=esc(y.status)+' · '+y.seconds.toFixed(3)+'s · '+y.nodes+' 节点 · '+y.actions+' 次动作'+(y.objective==null?'':' · 目标 '+y.objective.toFixed(1))+(y.gap==null?'':' · Gap '+(y.gap*100).toFixed(2)+'%')
+   return '<div class="heat" title="'+info+'" style="background:rgba('+c+','+opacity+')"><b>'+(k==='fixed'?y.seconds.toFixed(2)+'s':fmt(y.reward))+'</b><small>'+(timed?(y.objective==null?'超时未找到解':'超时有解'):y.status==='infeasible'?'不可行':'最优')+(k==='fixed'?'':' · '+y.actions+' 次')+'</small></div>'
+  })]))+'</div><p class="sub">基线列为实测时间，其他列为相对奖励和实际动作数。悬停显示未惩罚时间与节点数。</p><br>'
+ }
+ const summary=d.groups?.[dataSet]
+ if(summary)html+=table(['分组 · 冻结候选','配对','奖励','完成加速','双方完成','新增 / 退化','有动作'],Object.entries(summary).map(([k,x])=>[esc(k),x.n,fmt(x.reward),fmt(x.speed),x.solved,x.rescued+' / '+x.lost,x.active]))
+ html+=table(['配置','α (μs)','带宽倍率','链路覆盖','chunk 大小','块数','时隙','初筛 LP','预算秒','候选奖励','双方完成','基线 / 候选节点'],inputs.filter(x=>filter==='all'||x.params.TopologyParams.name===filter).map(x=>{const t=x.params.TopologyParams,i=x.params.InstanceParams,r=d.cases?.[x.id];return [esc(x.id),t.latency_us,t.bandwidth_scale,t.link_overrides?.length||0,t.chunk_size,i.num_chunks,i.num_epochs,x.pilot_lp,x.limit,fmt(r?.reward),r?r.solved+'/'+r.n:'—',r?r.baseNodes+' / '+r.nodes:'—']}))
+ html+='<small>时延与带宽为全局设置，异构覆盖在链路级应用。训练含筛选样本。冻结前后分开统计，节点为各配对种子合计。</small></section>'
+ el('app').innerHTML=html
+}
+function reload(){const s=document.createElement('script');s.src='runs/hard-backend/latest.js?t='+Date.now();s.onload=()=>{if(window.snapshot&&window.snapshot.updated!==cur.updated)render(window.snapshot);s.remove()};s.onerror=()=>{el('status').textContent='未找到实时快照';s.remove()};document.head.appendChild(s)}
+if(offline)render(offline);else{reload();setInterval(reload,4500)}
+</script></html>

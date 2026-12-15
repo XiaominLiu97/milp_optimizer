@@ -1,0 +1,2661 @@
+{
+  "pool": "runs/hard-pools/20261214-v5",
+  "pilot": 105,
+  "deep": 14,
+  "splits": {
+    "train": [
+      {
+        "id": "Mesh-04-0",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.06183,
+            "bandwidth_scale": 0.91676,
+            "latency_us": 40
+          },
+          "InstanceParams": {
+            "num_chunks": 7,
+            "num_epochs": 14,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 6,
+        "tree": true,
+        "discrete": "11c6171eb78f56ce948588714995bc55b1b4ff2d81915ab4f84dfa607a2b1444",
+        "fingerprint": "9330e54e6598abf0d05fd80a69706db6f653e85f651aa39afdd98196c05de957",
+        "pilot_lp": 4105
+      },
+      {
+        "id": "Mesh-05-2",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.062749,
+            "bandwidth_scale": 1.0198,
+            "latency_us": 243,
+            "link_overrides": [
+              {
+                "src": 2,
+                "dst": 3,
+                "bandwidth_GBps": 142,
+                "latency_us": 1144
+              },
+              {
+                "src": 2,
+                "dst": 0,
+                "bandwidth_GBps": 163,
+                "latency_us": 32
+              },
+              {
+                "src": 3,
+                "dst": 2,
+                "bandwidth_GBps": 75,
+                "latency_us": 1144
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 8,
+            "num_epochs": 14,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 6,
+        "tree": true,
+        "discrete": "e6c38e12b0d1579e97a59f589e0eeb9f6a875e1916050fe94ebe0deb9a919125",
+        "fingerprint": "a8ef5e6406c193f1358b34384fa8c6af11b7d7b4210dbd7de288431742afb0a9",
+        "pilot_lp": 3438
+      },
+      {
+        "id": "DGX1-09-2",
+        "params": {
+          "TopologyParams": {
+            "name": "DGX1",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.062783,
+            "bandwidth_scale": 0.64651,
+            "latency_us": 249
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 10,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.0025
+          }
+        },
+        "limit": 6,
+        "tree": true,
+        "discrete": "9552663af119959ee87ec77d7b512aa64b5e7d1b45d71c384517efbf36d1bcae",
+        "fingerprint": "53f1202068940dd66a07c90180bb0f17344cd769fa3f0a72bfb6d1b8bc1415e3",
+        "pilot_lp": 1914
+      },
+      {
+        "id": "Mesh-00-0",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.061178,
+            "bandwidth_scale": 0.71242,
+            "latency_us": 246
+          },
+          "InstanceParams": {
+            "num_chunks": 5,
+            "num_epochs": 12,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "17111361ab38830e4394836d121628f5654c868d125ce3aab903cce0758e3752",
+        "fingerprint": "5ec523aa57e2033108481b7266fa6e364ba38ffd8c61091e3e90f3de144e9380",
+        "pilot_lp": 1134
+      },
+      {
+        "id": "Mesh-01-0",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.061043,
+            "bandwidth_scale": 0.96767,
+            "latency_us": 280
+          },
+          "InstanceParams": {
+            "num_chunks": 6,
+            "num_epochs": 14,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 2.8,
+        "tree": false,
+        "discrete": "56ca3a1aa93d9f0c065ff7f4fb81df63401ea138fb493ebb6799e7b7c2c88b23",
+        "fingerprint": "7470e7109fb23460d3a4d35f23c072251e8a3597a122e941c2f53df8fc57f946",
+        "pilot_lp": 2064
+      },
+      {
+        "id": "Mesh-02-0",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.064076,
+            "bandwidth_scale": 0.54335,
+            "latency_us": 49
+          },
+          "InstanceParams": {
+            "num_chunks": 4,
+            "num_epochs": 14,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 2.8,
+        "tree": false,
+        "discrete": "e2fa28f44a325d24e2eb4a12719d1f0d455bae3d6ec79c8f3c5e4be4f7ec0118",
+        "fingerprint": "4d00d49942ee6febf77e8591e1c576a230941120fb0d27449a321f8b7d43f4f3",
+        "pilot_lp": 1588
+      },
+      {
+        "id": "Mesh-03-0",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.062237,
+            "bandwidth_scale": 0.52181,
+            "latency_us": 97
+          },
+          "InstanceParams": {
+            "num_chunks": 5,
+            "num_epochs": 14,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "a3a02e667e8b75fcfd23ca94d828c9790ccde117493e669b867f33ecd96856c4",
+        "fingerprint": "57dd234cd05561270873056e2457c926ba2ed98d1e9f66e9ccfc5526a636ced4",
+        "pilot_lp": 835
+      },
+      {
+        "id": "Mesh-05-0",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.063833,
+            "bandwidth_scale": 1.06204,
+            "latency_us": 242
+          },
+          "InstanceParams": {
+            "num_chunks": 8,
+            "num_epochs": 14,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "ee695b78b41efba84cf1678a2054a7e597041b9761d4f3438e8d37474e543db1",
+        "fingerprint": "92e904127dfbcb80586f3791a9752115946450a4e567401629f57d5d9856e6b1",
+        "pilot_lp": 3890
+      },
+      {
+        "id": "Mesh-06-0",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.06157,
+            "bandwidth_scale": 0.91186,
+            "latency_us": 111
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 11,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "62b18e05522873d6c9166d8c23d88d675e42a5772a7bd071faf2aaa5bd84174d",
+        "fingerprint": "f6e5573662c56ea6557bcf94efe679c0309ea1c99b0fdec535bee71a1efba169",
+        "pilot_lp": 559
+      },
+      {
+        "id": "DGX1-09-0",
+        "params": {
+          "TopologyParams": {
+            "name": "DGX1",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.062688,
+            "bandwidth_scale": 0.65357,
+            "latency_us": 253
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 10,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.0025
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "1b4cc580fb3e75ab591ee5bf1e92b095c5398e4e9adce90cf9e6654e2aa3fa9c",
+        "fingerprint": "2154c2fd1fd8a89a92056321399560ffd00714abec47449874126bee9040fe79",
+        "pilot_lp": 397
+      },
+      {
+        "id": "DGX1-10-0",
+        "params": {
+          "TopologyParams": {
+            "name": "DGX1",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.064108,
+            "bandwidth_scale": 1.06775,
+            "latency_us": 91
+          },
+          "InstanceParams": {
+            "num_chunks": 3,
+            "num_epochs": 11,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.0025
+          }
+        },
+        "limit": 2.8,
+        "tree": false,
+        "discrete": "fd17e9e965eeff491d2ea6d25cd9216896b836bbcc6365152c0ffca83a90d117",
+        "fingerprint": "84c8e24bcddde83c5d5eaeb90f8928ebc7d6bea43ae2dd08cb7909b3ab78fc95",
+        "pilot_lp": 2164
+      },
+      {
+        "id": "NDv2-12-0",
+        "params": {
+          "TopologyParams": {
+            "name": "NDv2",
+            "chassis": 2,
+            "side_length": 3,
+            "chunk_size": 0.061825,
+            "bandwidth_scale": 1.31473,
+            "latency_us": 319
+          },
+          "InstanceParams": {
+            "num_chunks": 1,
+            "num_epochs": 9,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.005
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "7b8f708303f26f98835f2f7c9f74679b8e841a5ca825aa1ec92cc41f1b2b9184",
+        "fingerprint": "6833d5450110b3a14fce22c1d638096877374c23f9e0a5cf122a6c3b1277cd78",
+        "pilot_lp": 321
+      },
+      {
+        "id": "Mesh-15-0",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.061601,
+            "bandwidth_scale": 1.52536,
+            "latency_us": 1065
+          },
+          "InstanceParams": {
+            "num_chunks": 6,
+            "num_epochs": 13,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "10cf88a55dd0a58ac5b4513f8c056307f441cb47ce7e8a9b0f17566a6ac18d76",
+        "fingerprint": "9c3f5b7de1f2bcf318a606c082459c33cd9573dccbab1dabf06a66a7fcd81742",
+        "pilot_lp": 317
+      },
+      {
+        "id": "Mesh-16-0",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.061449,
+            "bandwidth_scale": 0.71227,
+            "latency_us": 1165
+          },
+          "InstanceParams": {
+            "num_chunks": 4,
+            "num_epochs": 13,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "0086cb97d6540274233dd3b07d0c563ab5483fade9800bd8a91122ccec19e7fb",
+        "fingerprint": "bf72220038bbbee474f5a4444ebd384a0862cb04f49858c4eccd5e25a4fbb9da",
+        "pilot_lp": 313
+      },
+      {
+        "id": "Mesh-17-0",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.062613,
+            "bandwidth_scale": 0.64246,
+            "latency_us": 1173
+          },
+          "InstanceParams": {
+            "num_chunks": 5,
+            "num_epochs": 14,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "c3220f76c4c32c1e033bcda326d1a91b12e12c943319890bed286b9413162d4c",
+        "fingerprint": "f78b950ce3db0654371b77d214ee2aa0a9528eb29d6d6a331f4692e771c20513",
+        "pilot_lp": 880
+      },
+      {
+        "id": "Mesh-03-1",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.063496,
+            "bandwidth_scale": 0.51334,
+            "latency_us": 98,
+            "link_overrides": [
+              {
+                "src": 3,
+                "dst": 1,
+                "bandwidth_GBps": 55,
+                "latency_us": 193
+              },
+              {
+                "src": 2,
+                "dst": 3,
+                "bandwidth_GBps": 142,
+                "latency_us": 1144
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 5,
+            "num_epochs": 15,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "c7c950547a703ce1bf635635b10ff66a6dc5e066a222c037f845523416e4a5e4",
+        "fingerprint": "8c9746b582fec05092c154ea6cce4ab79d7b5c65b29f77b303a2bdfa7ada424e",
+        "pilot_lp": 1060
+      },
+      {
+        "id": "Mesh-04-1",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.062504,
+            "bandwidth_scale": 0.8549,
+            "latency_us": 41,
+            "link_overrides": [
+              {
+                "src": 0,
+                "dst": 2,
+                "bandwidth_GBps": 75,
+                "latency_us": 32
+              },
+              {
+                "src": 3,
+                "dst": 2,
+                "bandwidth_GBps": 75,
+                "latency_us": 32
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 7,
+            "num_epochs": 15,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "8468ca8745ef66822a022109a1527ec7b19986fdeef365fa4e2b8d2ab1c84b81",
+        "fingerprint": "18a51e5bac024a767082b037878d09968e9c2c6fd511d0621628c3d9548a4f20",
+        "pilot_lp": 4069
+      },
+      {
+        "id": "Mesh-05-1",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.063682,
+            "bandwidth_scale": 1.01186,
+            "latency_us": 239,
+            "link_overrides": [
+              {
+                "src": 3,
+                "dst": 2,
+                "bandwidth_GBps": 75,
+                "latency_us": 193
+              },
+              {
+                "src": 0,
+                "dst": 2,
+                "bandwidth_GBps": 38,
+                "latency_us": 32
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 8,
+            "num_epochs": 15,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 2.8,
+        "tree": false,
+        "discrete": "d191d289a124fa4c8c5b76053a43078816962f8ca3464089926a840adddd5d64",
+        "fingerprint": "d5d5787e5521824801f867a368f2db68c8138df2d079a746a1232642bbb7f341",
+        "pilot_lp": 5590
+      },
+      {
+        "id": "Mesh-16-1",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.062741,
+            "bandwidth_scale": 0.68315,
+            "latency_us": 1117,
+            "link_overrides": [
+              {
+                "src": 2,
+                "dst": 0,
+                "bandwidth_GBps": 55,
+                "latency_us": 193
+              },
+              {
+                "src": 1,
+                "dst": 3,
+                "bandwidth_GBps": 38,
+                "latency_us": 193
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 4,
+            "num_epochs": 14,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "892d1e122b71af2056cadff36ebcb3bf356455851e35f3f0fb30e109c7cba4df",
+        "fingerprint": "d2146683d41c59bd0692f28c0a6224c3301b9f1cf7587cec45578c03c7e01f51",
+        "pilot_lp": 348
+      },
+      {
+        "id": "Mesh-17-1",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.063115,
+            "bandwidth_scale": 0.65045,
+            "latency_us": 1137,
+            "link_overrides": [
+              {
+                "src": 2,
+                "dst": 0,
+                "bandwidth_GBps": 163,
+                "latency_us": 1144
+              },
+              {
+                "src": 3,
+                "dst": 2,
+                "bandwidth_GBps": 163,
+                "latency_us": 32
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 5,
+            "num_epochs": 15,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "35003be3576193a6fe653f95a29b0d24f60284835206fb6ac801ea5d66f2e90a",
+        "fingerprint": "bc28966aa47ce84a37376e680947bf118757b246dfc6944274fbb1766eb76a6f",
+        "pilot_lp": 754
+      },
+      {
+        "id": "Mesh-00-2",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.062916,
+            "bandwidth_scale": 0.74328,
+            "latency_us": 252,
+            "link_overrides": [
+              {
+                "src": 0,
+                "dst": 1,
+                "bandwidth_GBps": 38,
+                "latency_us": 1144
+              },
+              {
+                "src": 3,
+                "dst": 1,
+                "bandwidth_GBps": 163,
+                "latency_us": 32
+              },
+              {
+                "src": 3,
+                "dst": 2,
+                "bandwidth_GBps": 75,
+                "latency_us": 1144
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 5,
+            "num_epochs": 12,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 2.8,
+        "tree": false,
+        "discrete": "11a2cc4eeeb67999fcb15d2300c9ae858dfdb03ae515d9252bbf1b7e98573286",
+        "fingerprint": "e130f8a059722288dbac33dc70efd35ef670e96e2cc966fc112763abf46da32a",
+        "pilot_lp": 1017
+      },
+      {
+        "id": "Mesh-01-2",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.062163,
+            "bandwidth_scale": 0.9446,
+            "latency_us": 269,
+            "link_overrides": [
+              {
+                "src": 3,
+                "dst": 2,
+                "bandwidth_GBps": 75,
+                "latency_us": 193
+              },
+              {
+                "src": 1,
+                "dst": 0,
+                "bandwidth_GBps": 38,
+                "latency_us": 32
+              },
+              {
+                "src": 2,
+                "dst": 0,
+                "bandwidth_GBps": 55,
+                "latency_us": 193
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 6,
+            "num_epochs": 14,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "73fe94e85384694963842957e46985d9c0bd24ac5b341182d5c709825a9e2b74",
+        "fingerprint": "4bcd6504d42a1c4c42488618dba8a1ebf25ad686a8265e24d10b3c8be1b43d05",
+        "pilot_lp": 720
+      },
+      {
+        "id": "Mesh-02-2",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.063776,
+            "bandwidth_scale": 0.52279,
+            "latency_us": 51,
+            "link_overrides": [
+              {
+                "src": 0,
+                "dst": 1,
+                "bandwidth_GBps": 163,
+                "latency_us": 193
+              },
+              {
+                "src": 2,
+                "dst": 3,
+                "bandwidth_GBps": 142,
+                "latency_us": 1144
+              },
+              {
+                "src": 1,
+                "dst": 3,
+                "bandwidth_GBps": 55,
+                "latency_us": 193
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 4,
+            "num_epochs": 14,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 2.8,
+        "tree": false,
+        "discrete": "266aa01f72473184281d55f5193c4ce6c06c25e25a83cff5ae695778f25cca28",
+        "fingerprint": "1d2093ff850e84eedcf5c493439d6f9337c0a8a1031439e3d8efe4cff07f706c",
+        "pilot_lp": 904
+      },
+      {
+        "id": "Mesh-04-2",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.062848,
+            "bandwidth_scale": 0.88077,
+            "latency_us": 41,
+            "link_overrides": [
+              {
+                "src": 1,
+                "dst": 0,
+                "bandwidth_GBps": 75,
+                "latency_us": 1144
+              },
+              {
+                "src": 3,
+                "dst": 2,
+                "bandwidth_GBps": 163,
+                "latency_us": 1144
+              },
+              {
+                "src": 2,
+                "dst": 3,
+                "bandwidth_GBps": 142,
+                "latency_us": 32
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 7,
+            "num_epochs": 14,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 2.8,
+        "tree": false,
+        "discrete": "8944ba1c5c522260153124475b0791f3560ba007141a1baa87fd51031728cfa7",
+        "fingerprint": "dcf5e35fe25d5942e0d56dc9bd5b5f1e1f60be96258270d386ff50226ecf5642",
+        "pilot_lp": 2758
+      },
+      {
+        "id": "Mesh-06-2",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.064068,
+            "bandwidth_scale": 0.86944,
+            "latency_us": 108,
+            "link_overrides": [
+              {
+                "src": 4,
+                "dst": 5,
+                "bandwidth_GBps": 38,
+                "latency_us": 1144
+              },
+              {
+                "src": 1,
+                "dst": 2,
+                "bandwidth_GBps": 75,
+                "latency_us": 193
+              },
+              {
+                "src": 1,
+                "dst": 0,
+                "bandwidth_GBps": 55,
+                "latency_us": 32
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 11,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "13c6e7b030347b5086f7b178823334c0be8e170f04494f52ee00ffe1bc0d7fe1",
+        "fingerprint": "45e76963674cf26347f35e3b8e6a94d117e77777e64398703d7fbd52a4d2e93b",
+        "pilot_lp": 558
+      },
+      {
+        "id": "Mesh-15-2",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.063881,
+            "bandwidth_scale": 1.46236,
+            "latency_us": 1065,
+            "link_overrides": [
+              {
+                "src": 3,
+                "dst": 1,
+                "bandwidth_GBps": 55,
+                "latency_us": 32
+              },
+              {
+                "src": 3,
+                "dst": 2,
+                "bandwidth_GBps": 55,
+                "latency_us": 32
+              },
+              {
+                "src": 0,
+                "dst": 2,
+                "bandwidth_GBps": 163,
+                "latency_us": 193
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 6,
+            "num_epochs": 13,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "d15beaeb7b41401372a09fcbbbd2040cb24dbf4a8741bd66bbf8e244cbcd88fc",
+        "fingerprint": "7f25b0f20eb2798961b5c6e64506fad4d34239a2f0660182f2b9defb2081a99a",
+        "pilot_lp": 3160
+      },
+      {
+        "id": "Mesh-16-2",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.062744,
+            "bandwidth_scale": 0.69923,
+            "latency_us": 1126,
+            "link_overrides": [
+              {
+                "src": 2,
+                "dst": 3,
+                "bandwidth_GBps": 163,
+                "latency_us": 1144
+              },
+              {
+                "src": 1,
+                "dst": 0,
+                "bandwidth_GBps": 142,
+                "latency_us": 1144
+              },
+              {
+                "src": 1,
+                "dst": 3,
+                "bandwidth_GBps": 55,
+                "latency_us": 32
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 4,
+            "num_epochs": 13,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "ce0ec06c0504c1187bcd193ab9bfcac7bb1bcf174f92eb5e4bed474fd2c2f1d2",
+        "fingerprint": "7b581355a0bdc994206f4f688183088edbb89aacc41aed2f2e21cb6372d7b83d",
+        "pilot_lp": 404
+      },
+      {
+        "id": "Mesh-17-2",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.06409,
+            "bandwidth_scale": 0.60553,
+            "latency_us": 1154,
+            "link_overrides": [
+              {
+                "src": 0,
+                "dst": 1,
+                "bandwidth_GBps": 142,
+                "latency_us": 32
+              },
+              {
+                "src": 0,
+                "dst": 2,
+                "bandwidth_GBps": 38,
+                "latency_us": 193
+              },
+              {
+                "src": 1,
+                "dst": 0,
+                "bandwidth_GBps": 142,
+                "latency_us": 193
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 5,
+            "num_epochs": 14,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "71533776b9840ac5c29cd590dde01013f9434b43387d32f2c47c6e7d4b3230ce",
+        "fingerprint": "cfb5b9b763697e3a7c0284c444a4dce0f80462f653fdd2f69bde906995198bb8",
+        "pilot_lp": 452
+      },
+      {
+        "id": "DGX1-18-0",
+        "params": {
+          "TopologyParams": {
+            "name": "DGX1",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.064183,
+            "bandwidth_scale": 0.64,
+            "latency_us": 271,
+            "link_overrides": [
+              {
+                "src": 4,
+                "dst": 7,
+                "bandwidth_GBps": 83,
+                "latency_us": 42
+              },
+              {
+                "src": 5,
+                "dst": 7,
+                "bandwidth_GBps": 37,
+                "latency_us": 1144
+              },
+              {
+                "src": 7,
+                "dst": 5,
+                "bandwidth_GBps": 37,
+                "latency_us": 42
+              },
+              {
+                "src": 4,
+                "dst": 0,
+                "bandwidth_GBps": 83,
+                "latency_us": 42
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 10,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.0025
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "60f10494ad7f1f1d7d1ecffeb9664fe23342198f56f3ebd8d7af5b4f9ce37ae0",
+        "fingerprint": "d75010014618f0bb90d304e5f9ad710e66bb36c47053d60c0673003418b8d997",
+        "pilot_lp": 595
+      },
+      {
+        "id": "DGX1-18-1",
+        "params": {
+          "TopologyParams": {
+            "name": "DGX1",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.062022,
+            "bandwidth_scale": 0.64,
+            "latency_us": 271,
+            "link_overrides": [
+              {
+                "src": 7,
+                "dst": 6,
+                "bandwidth_GBps": 37,
+                "latency_us": 42
+              },
+              {
+                "src": 6,
+                "dst": 5,
+                "bandwidth_GBps": 155,
+                "latency_us": 1144
+              },
+              {
+                "src": 0,
+                "dst": 1,
+                "bandwidth_GBps": 37,
+                "latency_us": 42
+              },
+              {
+                "src": 4,
+                "dst": 5,
+                "bandwidth_GBps": 155,
+                "latency_us": 42
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 10,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.0025
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "1292e07c6228de0a5f360376ee6a082ca0cb415562f1b2fe7c0c311722ffdd1c",
+        "fingerprint": "d122408af9d48bb592b9b0db68698893b3e6bf4034179373746d29e952541615",
+        "pilot_lp": 500
+      },
+      {
+        "id": "NDv2-19-1",
+        "params": {
+          "TopologyParams": {
+            "name": "NDv2",
+            "chassis": 2,
+            "side_length": 3,
+            "chunk_size": 0.064046,
+            "bandwidth_scale": 1.33,
+            "latency_us": 271,
+            "link_overrides": [
+              {
+                "src": 6,
+                "dst": 5,
+                "bandwidth_GBps": 37,
+                "latency_us": 1144
+              },
+              {
+                "src": 10,
+                "dst": 14,
+                "bandwidth_GBps": 37,
+                "latency_us": 42
+              },
+              {
+                "src": 12,
+                "dst": 13,
+                "bandwidth_GBps": 155,
+                "latency_us": 42
+              },
+              {
+                "src": 7,
+                "dst": 3,
+                "bandwidth_GBps": 83,
+                "latency_us": 42
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 1,
+            "num_epochs": 9,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.005
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "8c68410d57909836551a4079f749322120fd1faecfdd098db94a9e1362b58d35",
+        "fingerprint": "9c31fe57b033b0e5939f8facc96f2074681d2322affec1696247bdf224ec3abb",
+        "pilot_lp": 321
+      },
+      {
+        "id": "DGX1-18-2",
+        "params": {
+          "TopologyParams": {
+            "name": "DGX1",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.06329,
+            "bandwidth_scale": 0.64,
+            "latency_us": 271,
+            "link_overrides": [
+              {
+                "src": 1,
+                "dst": 5,
+                "bandwidth_GBps": 37,
+                "latency_us": 42
+              },
+              {
+                "src": 7,
+                "dst": 5,
+                "bandwidth_GBps": 37,
+                "latency_us": 1144
+              },
+              {
+                "src": 4,
+                "dst": 7,
+                "bandwidth_GBps": 37,
+                "latency_us": 1144
+              },
+              {
+                "src": 1,
+                "dst": 2,
+                "bandwidth_GBps": 83,
+                "latency_us": 1144
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 10,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.0025
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "a3c167ce6a6c60ddb873369dec39c7b56424627ef8045c81f01c23a1e6ed7e30",
+        "fingerprint": "154ae2ecbd357c43c08d27d8d6efca08ef3d4dca6c5b7ba341e7009a38fc734a",
+        "pilot_lp": 656
+      }
+    ],
+    "validation": [
+      {
+        "id": "Mesh-00-1",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.064135,
+            "bandwidth_scale": 0.72114,
+            "latency_us": 247,
+            "link_overrides": [
+              {
+                "src": 3,
+                "dst": 1,
+                "bandwidth_GBps": 38,
+                "latency_us": 193
+              },
+              {
+                "src": 3,
+                "dst": 2,
+                "bandwidth_GBps": 142,
+                "latency_us": 32
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 5,
+            "num_epochs": 13,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 2.8,
+        "tree": false,
+        "discrete": "ef2817403325bad3f116d3578016f6363c63d3b9289a29e2ed47d45f12132d6a",
+        "fingerprint": "9ec22aa5bfb7159a6fca99a053ed6a69160eade22af0aaa44310aec697ed473e",
+        "pilot_lp": 1084
+      },
+      {
+        "id": "Mesh-01-1",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.061407,
+            "bandwidth_scale": 0.9712,
+            "latency_us": 276,
+            "link_overrides": [
+              {
+                "src": 3,
+                "dst": 2,
+                "bandwidth_GBps": 142,
+                "latency_us": 193
+              },
+              {
+                "src": 2,
+                "dst": 0,
+                "bandwidth_GBps": 55,
+                "latency_us": 1144
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 6,
+            "num_epochs": 15,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 2.8,
+        "tree": false,
+        "discrete": "17bbe5d1957480013bb1d9b3bdcd17d1172d17fe25492332046d37289be3d29a",
+        "fingerprint": "f038f00cb1c9faa7ff3df3f88f6d8a430b273062cc64480c17160df0b0c7a954",
+        "pilot_lp": 1715
+      },
+      {
+        "id": "Mesh-02-1",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.061482,
+            "bandwidth_scale": 0.54564,
+            "latency_us": 52,
+            "link_overrides": [
+              {
+                "src": 2,
+                "dst": 3,
+                "bandwidth_GBps": 163,
+                "latency_us": 193
+              },
+              {
+                "src": 0,
+                "dst": 1,
+                "bandwidth_GBps": 142,
+                "latency_us": 32
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 4,
+            "num_epochs": 15,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 2.8,
+        "tree": false,
+        "discrete": "150640e3945f0ae54544309ca03330c45b28cf2564a27789ab286245d9cc65c7",
+        "fingerprint": "76c229d9026cea9fea75384d8bf34c5e689007b6fd507f956ea63cbbb10f5c9b",
+        "pilot_lp": 1522
+      },
+      {
+        "id": "Mesh-06-1",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.061881,
+            "bandwidth_scale": 0.86014,
+            "latency_us": 112,
+            "link_overrides": [
+              {
+                "src": 1,
+                "dst": 2,
+                "bandwidth_GBps": 38,
+                "latency_us": 32
+              },
+              {
+                "src": 5,
+                "dst": 8,
+                "bandwidth_GBps": 142,
+                "latency_us": 193
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 12,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "c06170de40e8f8f0e6277a8931d03ea31bfd4931350e792681bedb8ac01e30f9",
+        "fingerprint": "d022b1d4227c66405e5008f1989a7c76d945c567e77bc72d7bb33895ee457c5b",
+        "pilot_lp": 668
+      },
+      {
+        "id": "DGX1-09-1",
+        "params": {
+          "TopologyParams": {
+            "name": "DGX1",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.063831,
+            "bandwidth_scale": 0.6177,
+            "latency_us": 251
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 11,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.0025
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "ab83195acf08b2b989b8bd66538539de464a35dd5f2e075e10a9f93e5fb238be",
+        "fingerprint": "c5e0b6be3694c028cd7b1e861590fd527a265527b7a7c36b9d9eb8ca2d882d86",
+        "pilot_lp": 352
+      },
+      {
+        "id": "Mesh-15-1",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.062905,
+            "bandwidth_scale": 1.53048,
+            "latency_us": 1046,
+            "link_overrides": [
+              {
+                "src": 1,
+                "dst": 3,
+                "bandwidth_GBps": 75,
+                "latency_us": 1144
+              },
+              {
+                "src": 1,
+                "dst": 0,
+                "bandwidth_GBps": 75,
+                "latency_us": 1144
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 6,
+            "num_epochs": 14,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "6bb9c5e4a398a6324faa265e647bb66c6ccb854ca815535b98ea27cb8c78aee9",
+        "fingerprint": "388954b31c237363c24ee001e05159e0fe9262e8562f20e618837a5ce71dec06",
+        "pilot_lp": 488
+      }
+    ],
+    "test": [
+      {
+        "id": "Mesh-01-4",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.063444,
+            "bandwidth_scale": 0.933,
+            "latency_us": 266,
+            "link_overrides": [
+              {
+                "src": 1,
+                "dst": 0,
+                "bandwidth_GBps": 142,
+                "latency_us": 193
+              },
+              {
+                "src": 3,
+                "dst": 2,
+                "bandwidth_GBps": 38,
+                "latency_us": 1144
+              },
+              {
+                "src": 1,
+                "dst": 3,
+                "bandwidth_GBps": 163,
+                "latency_us": 1144
+              },
+              {
+                "src": 0,
+                "dst": 2,
+                "bandwidth_GBps": 163,
+                "latency_us": 32
+              },
+              {
+                "src": 3,
+                "dst": 1,
+                "bandwidth_GBps": 55,
+                "latency_us": 32
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 6,
+            "num_epochs": 14,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 6,
+        "tree": true,
+        "discrete": "139091938247e0d336ff819121e97c8152c7fbfc732e37db05ed14804bc089a0",
+        "fingerprint": "4e154ab16a12fb8f9654cb0939a8f5436c625d4ab4e159889eea4f36d9216255",
+        "pilot_lp": 1771
+      },
+      {
+        "id": "Mesh-00-3",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.063449,
+            "bandwidth_scale": 0.76622,
+            "latency_us": 246,
+            "link_overrides": [
+              {
+                "src": 2,
+                "dst": 3,
+                "bandwidth_GBps": 55,
+                "latency_us": 32
+              },
+              {
+                "src": 3,
+                "dst": 1,
+                "bandwidth_GBps": 163,
+                "latency_us": 193
+              },
+              {
+                "src": 2,
+                "dst": 0,
+                "bandwidth_GBps": 55,
+                "latency_us": 1144
+              },
+              {
+                "src": 0,
+                "dst": 2,
+                "bandwidth_GBps": 142,
+                "latency_us": 32
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 5,
+            "num_epochs": 13,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 2.8,
+        "tree": false,
+        "discrete": "83282230d6462b0086dcb3515013c357ce25149ce86561bd4b5d88770fe5121f",
+        "fingerprint": "bedae9db74b5fc0000e4b00dc735dae7b6be65f8aeec909ab9b253eb460ea6bd",
+        "pilot_lp": 925
+      },
+      {
+        "id": "Mesh-01-3",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.061065,
+            "bandwidth_scale": 0.97621,
+            "latency_us": 277,
+            "link_overrides": [
+              {
+                "src": 2,
+                "dst": 0,
+                "bandwidth_GBps": 163,
+                "latency_us": 32
+              },
+              {
+                "src": 0,
+                "dst": 1,
+                "bandwidth_GBps": 163,
+                "latency_us": 32
+              },
+              {
+                "src": 1,
+                "dst": 0,
+                "bandwidth_GBps": 55,
+                "latency_us": 193
+              },
+              {
+                "src": 3,
+                "dst": 1,
+                "bandwidth_GBps": 142,
+                "latency_us": 1144
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 6,
+            "num_epochs": 15,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "913fc8feb10ea1b075da0d6fe4ae3b2581ed68bbff9028679abaee997f8ecf24",
+        "fingerprint": "601a2ab7a461878b882bc855487f300f80c1a23aa40f5fa5aa5d7130a0b1eb86",
+        "pilot_lp": 1370
+      },
+      {
+        "id": "Mesh-02-3",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.061629,
+            "bandwidth_scale": 0.55698,
+            "latency_us": 51,
+            "link_overrides": [
+              {
+                "src": 0,
+                "dst": 2,
+                "bandwidth_GBps": 55,
+                "latency_us": 193
+              },
+              {
+                "src": 3,
+                "dst": 2,
+                "bandwidth_GBps": 142,
+                "latency_us": 32
+              },
+              {
+                "src": 1,
+                "dst": 0,
+                "bandwidth_GBps": 38,
+                "latency_us": 32
+              },
+              {
+                "src": 2,
+                "dst": 3,
+                "bandwidth_GBps": 163,
+                "latency_us": 1144
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 4,
+            "num_epochs": 15,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 2.8,
+        "tree": false,
+        "discrete": "08fd870ad101e0fc6b5849b4d513fa5b676e9981a0eb3f6ce690c7741c52337b",
+        "fingerprint": "ce73d221ab3400cdd88dc59e8629d6eaef9cdcd22ee39c4de15ee27251dfc37b",
+        "pilot_lp": 2295
+      },
+      {
+        "id": "Mesh-04-3",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.063902,
+            "bandwidth_scale": 0.88099,
+            "latency_us": 41,
+            "link_overrides": [
+              {
+                "src": 2,
+                "dst": 3,
+                "bandwidth_GBps": 142,
+                "latency_us": 193
+              },
+              {
+                "src": 1,
+                "dst": 3,
+                "bandwidth_GBps": 75,
+                "latency_us": 193
+              },
+              {
+                "src": 0,
+                "dst": 1,
+                "bandwidth_GBps": 55,
+                "latency_us": 193
+              },
+              {
+                "src": 3,
+                "dst": 1,
+                "bandwidth_GBps": 55,
+                "latency_us": 1144
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 7,
+            "num_epochs": 15,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "bc99dfacf93d12cdd2687b110377fa8db50e7e816d515f77276f3bd520d6f44b",
+        "fingerprint": "2ee5197f5b42a54f955b76e388589e8a6f2d724eeca8b4dea8d66c51a6f12b11",
+        "pilot_lp": 2857
+      },
+      {
+        "id": "Mesh-05-3",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.062329,
+            "bandwidth_scale": 1.03326,
+            "latency_us": 245,
+            "link_overrides": [
+              {
+                "src": 1,
+                "dst": 0,
+                "bandwidth_GBps": 163,
+                "latency_us": 32
+              },
+              {
+                "src": 2,
+                "dst": 0,
+                "bandwidth_GBps": 55,
+                "latency_us": 193
+              },
+              {
+                "src": 2,
+                "dst": 3,
+                "bandwidth_GBps": 75,
+                "latency_us": 32
+              },
+              {
+                "src": 1,
+                "dst": 3,
+                "bandwidth_GBps": 55,
+                "latency_us": 193
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 8,
+            "num_epochs": 15,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "9cd769381a562db79e2d27d543a7ae1188ac8f187ea776ed202ea74a48d10204",
+        "fingerprint": "49ce2b146661d33cbc200226b6bbe6ef5b64bd62e30b21ec8e3c2953f2170d25",
+        "pilot_lp": 1580
+      },
+      {
+        "id": "Mesh-06-3",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.061543,
+            "bandwidth_scale": 0.85154,
+            "latency_us": 113,
+            "link_overrides": [
+              {
+                "src": 2,
+                "dst": 1,
+                "bandwidth_GBps": 75,
+                "latency_us": 1144
+              },
+              {
+                "src": 3,
+                "dst": 6,
+                "bandwidth_GBps": 142,
+                "latency_us": 32
+              },
+              {
+                "src": 4,
+                "dst": 1,
+                "bandwidth_GBps": 55,
+                "latency_us": 193
+              },
+              {
+                "src": 3,
+                "dst": 4,
+                "bandwidth_GBps": 38,
+                "latency_us": 32
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 12,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 2.8,
+        "tree": false,
+        "discrete": "f9728fcf9ccf892894a7c850c74da5bb7844ca92e178eb29ce15be9ccde3d30d",
+        "fingerprint": "8d051e04fca5fb1f6035ffd9949b5b8be229c39163afa886583d9de8e88f4d28",
+        "pilot_lp": 1039
+      },
+      {
+        "id": "NDv2-12-3",
+        "params": {
+          "TopologyParams": {
+            "name": "NDv2",
+            "chassis": 2,
+            "side_length": 3,
+            "chunk_size": 0.063077,
+            "bandwidth_scale": 1.29953,
+            "latency_us": 321
+          },
+          "InstanceParams": {
+            "num_chunks": 1,
+            "num_epochs": 10,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.005
+          }
+        },
+        "limit": 2.8,
+        "tree": false,
+        "discrete": "109f119b105682bf33fa5a9916d6c181cdeeba002caa2b6e18156a1728cd60a5",
+        "fingerprint": "b119bb9de2e842c85b34e666e07a628d8605e9f21e7233fb4615150e1ebc6b60",
+        "pilot_lp": 1673
+      },
+      {
+        "id": "Mesh-15-3",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.061497,
+            "bandwidth_scale": 1.46156,
+            "latency_us": 1056,
+            "link_overrides": [
+              {
+                "src": 3,
+                "dst": 2,
+                "bandwidth_GBps": 75,
+                "latency_us": 1144
+              },
+              {
+                "src": 0,
+                "dst": 1,
+                "bandwidth_GBps": 38,
+                "latency_us": 1144
+              },
+              {
+                "src": 0,
+                "dst": 2,
+                "bandwidth_GBps": 55,
+                "latency_us": 32
+              },
+              {
+                "src": 1,
+                "dst": 0,
+                "bandwidth_GBps": 142,
+                "latency_us": 193
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 6,
+            "num_epochs": 14,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 2.8,
+        "tree": false,
+        "discrete": "24a512eaede1d37b7e25bb89340dd5da6e85b58a9ef15406703b6cd34ed7d726",
+        "fingerprint": "edfa231129caca77c29a5386aa41eccf5a4139b65b19a6bdb1f8e6035e4e02ef",
+        "pilot_lp": 1320
+      },
+      {
+        "id": "Mesh-16-3",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.062556,
+            "bandwidth_scale": 0.69007,
+            "latency_us": 1139,
+            "link_overrides": [
+              {
+                "src": 0,
+                "dst": 2,
+                "bandwidth_GBps": 142,
+                "latency_us": 1144
+              },
+              {
+                "src": 0,
+                "dst": 1,
+                "bandwidth_GBps": 38,
+                "latency_us": 1144
+              },
+              {
+                "src": 1,
+                "dst": 0,
+                "bandwidth_GBps": 163,
+                "latency_us": 32
+              },
+              {
+                "src": 3,
+                "dst": 1,
+                "bandwidth_GBps": 55,
+                "latency_us": 193
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 4,
+            "num_epochs": 14,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "c176078ad163782384390966ad387744823c6ff0d9a7307bc6216417676623d9",
+        "fingerprint": "5fbd5908cf636a40ccef8a8abb9df90a43ef72f6e447d6fa57450c6df7f95526",
+        "pilot_lp": 440
+      },
+      {
+        "id": "Mesh-17-3",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.061524,
+            "bandwidth_scale": 0.61687,
+            "latency_us": 1129,
+            "link_overrides": [
+              {
+                "src": 1,
+                "dst": 0,
+                "bandwidth_GBps": 163,
+                "latency_us": 32
+              },
+              {
+                "src": 1,
+                "dst": 3,
+                "bandwidth_GBps": 55,
+                "latency_us": 193
+              },
+              {
+                "src": 0,
+                "dst": 2,
+                "bandwidth_GBps": 75,
+                "latency_us": 32
+              },
+              {
+                "src": 3,
+                "dst": 1,
+                "bandwidth_GBps": 75,
+                "latency_us": 193
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 5,
+            "num_epochs": 15,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 2.8,
+        "tree": false,
+        "discrete": "1b355fb7de857c9114f7ea880551f1607eb2bfcefa63d9526a75dc1c9adf6f9c",
+        "fingerprint": "b6285b5b2bae15750e97fbead76a66723d849ae0df0a6d122964e527abc8bb7e",
+        "pilot_lp": 1257
+      },
+      {
+        "id": "Mesh-00-4",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.063125,
+            "bandwidth_scale": 0.75134,
+            "latency_us": 251,
+            "link_overrides": [
+              {
+                "src": 3,
+                "dst": 1,
+                "bandwidth_GBps": 142,
+                "latency_us": 193
+              },
+              {
+                "src": 2,
+                "dst": 3,
+                "bandwidth_GBps": 163,
+                "latency_us": 1144
+              },
+              {
+                "src": 3,
+                "dst": 2,
+                "bandwidth_GBps": 142,
+                "latency_us": 32
+              },
+              {
+                "src": 2,
+                "dst": 0,
+                "bandwidth_GBps": 38,
+                "latency_us": 1144
+              },
+              {
+                "src": 0,
+                "dst": 2,
+                "bandwidth_GBps": 38,
+                "latency_us": 1144
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 5,
+            "num_epochs": 12,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "fd340107000c1ebbdaef5e3684330e67555b143bcb32ddfcbfaab0ad5db12dc2",
+        "fingerprint": "189410ad6c2effcfb27d773dde10595da36acf12f86eb31da8c789b6301399f6",
+        "pilot_lp": 758
+      },
+      {
+        "id": "Mesh-02-4",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.062856,
+            "bandwidth_scale": 0.54874,
+            "latency_us": 50,
+            "link_overrides": [
+              {
+                "src": 0,
+                "dst": 2,
+                "bandwidth_GBps": 75,
+                "latency_us": 1144
+              },
+              {
+                "src": 2,
+                "dst": 3,
+                "bandwidth_GBps": 163,
+                "latency_us": 32
+              },
+              {
+                "src": 2,
+                "dst": 0,
+                "bandwidth_GBps": 38,
+                "latency_us": 1144
+              },
+              {
+                "src": 0,
+                "dst": 1,
+                "bandwidth_GBps": 38,
+                "latency_us": 32
+              },
+              {
+                "src": 1,
+                "dst": 3,
+                "bandwidth_GBps": 55,
+                "latency_us": 32
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 4,
+            "num_epochs": 14,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 2.8,
+        "tree": false,
+        "discrete": "7784b4a07ba1ee5caf63f36b949e822456aaca51350c65605a37031a55d6d3f7",
+        "fingerprint": "06fc7890a2fb24985bb7d92c31e3b2be200883e26449fd1579ebee077806a5cf",
+        "pilot_lp": 999
+      },
+      {
+        "id": "Mesh-03-4",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.06172,
+            "bandwidth_scale": 0.5069,
+            "latency_us": 100,
+            "link_overrides": [
+              {
+                "src": 3,
+                "dst": 1,
+                "bandwidth_GBps": 55,
+                "latency_us": 32
+              },
+              {
+                "src": 3,
+                "dst": 2,
+                "bandwidth_GBps": 163,
+                "latency_us": 1144
+              },
+              {
+                "src": 0,
+                "dst": 2,
+                "bandwidth_GBps": 142,
+                "latency_us": 193
+              },
+              {
+                "src": 1,
+                "dst": 3,
+                "bandwidth_GBps": 142,
+                "latency_us": 193
+              },
+              {
+                "src": 2,
+                "dst": 0,
+                "bandwidth_GBps": 55,
+                "latency_us": 32
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 5,
+            "num_epochs": 14,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "5fb5d41cb5a23fc5d616293e725961d9615606a26c7663086d1bd309befa1d9a",
+        "fingerprint": "f6ddd6419c0a77c8bfd0431908085dcbf93b43b4ee887914fe75684e5cec535e",
+        "pilot_lp": 452
+      },
+      {
+        "id": "Mesh-04-4",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.063941,
+            "bandwidth_scale": 0.9136,
+            "latency_us": 41,
+            "link_overrides": [
+              {
+                "src": 1,
+                "dst": 0,
+                "bandwidth_GBps": 38,
+                "latency_us": 1144
+              },
+              {
+                "src": 3,
+                "dst": 1,
+                "bandwidth_GBps": 163,
+                "latency_us": 32
+              },
+              {
+                "src": 3,
+                "dst": 2,
+                "bandwidth_GBps": 142,
+                "latency_us": 193
+              },
+              {
+                "src": 0,
+                "dst": 2,
+                "bandwidth_GBps": 38,
+                "latency_us": 1144
+              },
+              {
+                "src": 0,
+                "dst": 1,
+                "bandwidth_GBps": 55,
+                "latency_us": 193
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 7,
+            "num_epochs": 14,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "31158b073641ca25cb3b829726e22ce7afe6a443c4f818917988999da761dfc7",
+        "fingerprint": "af2bb1cea5c17622e6195a633be05f3e05a610adfff3aba08737e98608bfdaf1",
+        "pilot_lp": 883
+      },
+      {
+        "id": "Mesh-06-4",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.06418,
+            "bandwidth_scale": 0.86404,
+            "latency_us": 112,
+            "link_overrides": [
+              {
+                "src": 1,
+                "dst": 0,
+                "bandwidth_GBps": 38,
+                "latency_us": 193
+              },
+              {
+                "src": 3,
+                "dst": 4,
+                "bandwidth_GBps": 75,
+                "latency_us": 1144
+              },
+              {
+                "src": 4,
+                "dst": 1,
+                "bandwidth_GBps": 75,
+                "latency_us": 1144
+              },
+              {
+                "src": 0,
+                "dst": 1,
+                "bandwidth_GBps": 38,
+                "latency_us": 32
+              },
+              {
+                "src": 5,
+                "dst": 8,
+                "bandwidth_GBps": 38,
+                "latency_us": 32
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 11,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "96da801592101fd1b145df8df4ea585b2a85ab47e4d55412d5cd395a25c19778",
+        "fingerprint": "38f618439fe8b28b9455f63d759c0d1d7769ce64dd28f5ace6ccfb8695a76d1d",
+        "pilot_lp": 548
+      },
+      {
+        "id": "Mesh-15-4",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.062206,
+            "bandwidth_scale": 1.47955,
+            "latency_us": 1035,
+            "link_overrides": [
+              {
+                "src": 0,
+                "dst": 2,
+                "bandwidth_GBps": 55,
+                "latency_us": 193
+              },
+              {
+                "src": 3,
+                "dst": 1,
+                "bandwidth_GBps": 55,
+                "latency_us": 32
+              },
+              {
+                "src": 3,
+                "dst": 2,
+                "bandwidth_GBps": 55,
+                "latency_us": 32
+              },
+              {
+                "src": 1,
+                "dst": 3,
+                "bandwidth_GBps": 38,
+                "latency_us": 32
+              },
+              {
+                "src": 2,
+                "dst": 0,
+                "bandwidth_GBps": 55,
+                "latency_us": 193
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 6,
+            "num_epochs": 13,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 2.8,
+        "tree": false,
+        "discrete": "e9fab25952b254f3ebdb75e8026cc41ce1550cda99b2b93f813528edc1bf4e35",
+        "fingerprint": "2d8045125e62b48108c593c962e6d203d0a145169083b2acf556dfa31e2e94f7",
+        "pilot_lp": 2024
+      },
+      {
+        "id": "Mesh-16-4",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.063325,
+            "bandwidth_scale": 0.68725,
+            "latency_us": 1153,
+            "link_overrides": [
+              {
+                "src": 1,
+                "dst": 0,
+                "bandwidth_GBps": 142,
+                "latency_us": 1144
+              },
+              {
+                "src": 0,
+                "dst": 1,
+                "bandwidth_GBps": 55,
+                "latency_us": 32
+              },
+              {
+                "src": 3,
+                "dst": 2,
+                "bandwidth_GBps": 163,
+                "latency_us": 1144
+              },
+              {
+                "src": 3,
+                "dst": 1,
+                "bandwidth_GBps": 55,
+                "latency_us": 193
+              },
+              {
+                "src": 0,
+                "dst": 2,
+                "bandwidth_GBps": 142,
+                "latency_us": 32
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 4,
+            "num_epochs": 13,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "c134116dd7c2a3ad2ebbae07b92ceb752d40c20e9892e0cd8bda6a91d54a4eb7",
+        "fingerprint": "c5a33b8618208516380fda4058768acc4ea10f1e11739b78be363aaa9a8c8664",
+        "pilot_lp": 397
+      },
+      {
+        "id": "Mesh-17-4",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.061235,
+            "bandwidth_scale": 0.61734,
+            "latency_us": 1189,
+            "link_overrides": [
+              {
+                "src": 3,
+                "dst": 1,
+                "bandwidth_GBps": 163,
+                "latency_us": 1144
+              },
+              {
+                "src": 1,
+                "dst": 0,
+                "bandwidth_GBps": 38,
+                "latency_us": 32
+              },
+              {
+                "src": 1,
+                "dst": 3,
+                "bandwidth_GBps": 55,
+                "latency_us": 1144
+              },
+              {
+                "src": 0,
+                "dst": 1,
+                "bandwidth_GBps": 75,
+                "latency_us": 32
+              },
+              {
+                "src": 3,
+                "dst": 2,
+                "bandwidth_GBps": 75,
+                "latency_us": 32
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 5,
+            "num_epochs": 14,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "4ddadc4e275d46b717424ca1b2f9f510e14550ca04435de77790834b347195ee",
+        "fingerprint": "c697c52ee158237de3bcf5249eddcea8e6050b3515a84112e54a68226c1ec4d3",
+        "pilot_lp": 696
+      },
+      {
+        "id": "DGX1-18-3",
+        "params": {
+          "TopologyParams": {
+            "name": "DGX1",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.061196,
+            "bandwidth_scale": 0.64,
+            "latency_us": 271,
+            "link_overrides": [
+              {
+                "src": 6,
+                "dst": 7,
+                "bandwidth_GBps": 155,
+                "latency_us": 1144
+              },
+              {
+                "src": 4,
+                "dst": 6,
+                "bandwidth_GBps": 155,
+                "latency_us": 42
+              },
+              {
+                "src": 5,
+                "dst": 4,
+                "bandwidth_GBps": 37,
+                "latency_us": 42
+              },
+              {
+                "src": 2,
+                "dst": 0,
+                "bandwidth_GBps": 37,
+                "latency_us": 42
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 10,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.0025
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "0aa5f24118d85467ea23211c9e700bb10e88b4456b3e2df08a1897c67634a24f",
+        "fingerprint": "2be279b4b251d642f896c5a8be9f3ceb0f6cd59aa74678a765044a0a01747af6",
+        "pilot_lp": 970
+      },
+      {
+        "id": "DGX1-18-4",
+        "params": {
+          "TopologyParams": {
+            "name": "DGX1",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.062383,
+            "bandwidth_scale": 0.64,
+            "latency_us": 271,
+            "link_overrides": [
+              {
+                "src": 7,
+                "dst": 3,
+                "bandwidth_GBps": 155,
+                "latency_us": 42
+              },
+              {
+                "src": 1,
+                "dst": 2,
+                "bandwidth_GBps": 155,
+                "latency_us": 1144
+              },
+              {
+                "src": 4,
+                "dst": 5,
+                "bandwidth_GBps": 37,
+                "latency_us": 42
+              },
+              {
+                "src": 1,
+                "dst": 5,
+                "bandwidth_GBps": 83,
+                "latency_us": 1144
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 10,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.0025
+          }
+        },
+        "limit": 2.8,
+        "tree": false,
+        "discrete": "101dfa56f1ba33f97ab474297480add4087760798c24ec6c8d99b0eed7eae0e3",
+        "fingerprint": "60a66424684bd743a15b82355546d533fc26a6f7cd6bc1c4b7d7b369299e6f44",
+        "pilot_lp": 636
+      },
+      {
+        "id": "NDv2-19-4",
+        "params": {
+          "TopologyParams": {
+            "name": "NDv2",
+            "chassis": 2,
+            "side_length": 3,
+            "chunk_size": 0.063597,
+            "bandwidth_scale": 1.33,
+            "latency_us": 271,
+            "link_overrides": [
+              {
+                "src": 3,
+                "dst": 1,
+                "bandwidth_GBps": 155,
+                "latency_us": 42
+              },
+              {
+                "src": 13,
+                "dst": 12,
+                "bandwidth_GBps": 37,
+                "latency_us": 1144
+              },
+              {
+                "src": 10,
+                "dst": 11,
+                "bandwidth_GBps": 83,
+                "latency_us": 1144
+              },
+              {
+                "src": 11,
+                "dst": 10,
+                "bandwidth_GBps": 37,
+                "latency_us": 42
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 1,
+            "num_epochs": 9,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.005
+          }
+        },
+        "limit": 1.65,
+        "tree": false,
+        "discrete": "7aa54d2eea0f54a99b54006bea49830ff5e093b4f9541e2535566711bb840cc4",
+        "fingerprint": "052d8d68bea1402c2d226e6ea4ed7af3e6220e880dd7eebcbc3dea2731b322f4",
+        "pilot_lp": 325
+      }
+    ]
+  },
+  "duplicates": [
+    "NDv2-12-2",
+    "DGX1-09-3",
+    "DGX1-09-4",
+    "DGX1-10-4",
+    "NDv2-12-4"
+  ],
+  "criterion": "pilot LP >= 300 or baseline nodes > 1 in deep pilot",
+  "screen": [
+    "Mesh-04-0",
+    "Mesh-00-0",
+    "DGX1-09-0"
+  ],
+  "baseline": "be484946d7ac6bef2a0a0000a6463e44167339ef99b2187bac08d5a0c1bb5c9b",
+  "model": "fa4498a2af59ab49bb74fa520f7192f467e05f305a8a17b426596994d4576c53",
+  "adapter": "9359824578b467e0007b8c85077c3f28f456b7eada8cc7df311a555b027e3fc6",
+  "arms": {
+    "fixed": [],
+    "prop": [
+      "prop"
+    ],
+    "sepa": [
+      "sepa"
+    ],
+    "branch": [
+      "branch"
+    ],
+    "prop+sepa": [
+      "prop",
+      "sepa"
+    ],
+    "prop+branch": [
+      "prop",
+      "branch"
+    ],
+    "sepa+branch": [
+      "sepa",
+      "branch"
+    ],
+    "prop+sepa+branch": [
+      "prop",
+      "sepa",
+      "branch"
+    ]
+  },
+  "protocol": "Screen each generation on identical 3 training cases. Train two nominees on remaining training cases. Freeze winner. Validate and test against fixed. Test full factorial plus second paired seed. Require both validation and test >1.05, no proof losses, active and error-free.",
+  "seeds": {
+    "screen": [
+      1901
+    ],
+    "train": [
+      2029
+    ],
+    "validation": [
+      2111,
+      2213
+    ],
+    "test": [
+      2341
+    ],
+    "repeat": [
+      2503
+    ]
+  }
+}

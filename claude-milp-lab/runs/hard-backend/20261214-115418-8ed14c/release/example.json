@@ -1,0 +1,32 @@
+{
+  "TopologyParams": {
+    "name": "Mesh",
+    "chassis": 1,
+    "side_length": 2,
+    "chunk_size": 0.064135,
+    "bandwidth_scale": 0.72114,
+    "latency_us": 247,
+    "link_overrides": [
+      {
+        "src": 3,
+        "dst": 1,
+        "bandwidth_GBps": 38,
+        "latency_us": 193
+      },
+      {
+        "src": 3,
+        "dst": 2,
+        "bandwidth_GBps": 142,
+        "latency_us": 32
+      }
+    ]
+  },
+  "InstanceParams": {
+    "num_chunks": 5,
+    "num_epochs": 13,
+    "objective_type": 3,
+    "solution_method": 1,
+    "epoch_type": 3,
+    "epoch_duration": 0.001
+  }
+}

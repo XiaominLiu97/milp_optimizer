@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "promote": false,
+  "rows": 379,
+  "unique": 60,
+  "verified": 301,
+  "proven": 352,
+  "timeouts": 27,
+  "errors": 0,
+  "arm": "prop",
+  "generation": "second",
+  "ci": [
+    0.8934366736081203,
+    0.9688757504888165
+  ],
+  "model": "fa4498a2af59ab49bb74fa520f7192f467e05f305a8a17b426596994d4576c53",
+  "manifest": "be2a7bd78ba05db507f1735b795ff67219901979e6ab094243b5cbe21ed7aaf8",
+  "evidence": "b45847b798bedf528e7fd4121c130d93a637b0e3ff9ca2dd249351ee62cde1c3",
+  "freeze": "ba98d114dc80578fc9e10d1743d4ca2e770c34b614d52163ed99b1356b5b7a00",
+  "probe": "6bd72436edb5ed5ac684ed55e3c2e3b70a69ee566e398bbb94094089bbff9b4b"
+}
