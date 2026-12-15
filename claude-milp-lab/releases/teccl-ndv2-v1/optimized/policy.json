@@ -1,0 +1,5 @@
+{
+  "gap_limit": 0.0,
+  "seed": 0,
+  "seed_policy": "first configured benchmark seed; deterministic production default"
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "topology-family-holdout-v1",
+  "group_by": "TopologyParams.name",
+  "groups": {
+    "train": [
+      "Mesh"
+    ],
+    "validation": [
+      "DGX1"
+    ],
+    "test": [
+      "DGX2"
+    ]
+  },
+  "instances_sha256": "3ebc09f7e56398d843f206fcadf9d7f79f35b9d714671ca544bacd0e4ce65365",
+  "counts": {
+    "train": 3,
+    "validation": 3,
+    "test": 3
+  },
+  "proposal_instances": "train only",
+  "validation_usage": "controller selection; detailed feedback withheld from agents",
+  "test_usage": "evaluate once after candidate selection; no optimization after test",
+  "seeded": false,
+  "source_topologies_visible": true,
+  "claim_scope": "Topology families are disjoint within this run. Model constructors are visible; families may be known from prior work."
+}

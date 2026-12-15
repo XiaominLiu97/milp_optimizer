@@ -1,0 +1,158 @@
+{
+  "train": [
+    {
+      "id": "mesh-c1-h3",
+      "params": {
+        "TopologyParams": {
+          "name": "Mesh",
+          "chassis": 1,
+          "side_length": 2,
+          "chunk_size": 0.0625,
+          "alpha": [
+            0,
+            0
+          ]
+        },
+        "InstanceParams": {
+          "collective": 1,
+          "num_chunks": 1,
+          "num_epochs": 3,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 1,
+          "epoch_multiplier": 1
+        },
+        "use_one_less_epoch": false
+      }
+    },
+    {
+      "id": "mesh-c2-h4",
+      "params": {
+        "TopologyParams": {
+          "name": "Mesh",
+          "chassis": 1,
+          "side_length": 2,
+          "chunk_size": 0.0625,
+          "alpha": [
+            0,
+            0
+          ]
+        },
+        "InstanceParams": {
+          "collective": 1,
+          "num_chunks": 2,
+          "num_epochs": 4,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 1,
+          "epoch_multiplier": 1
+        },
+        "use_one_less_epoch": false
+      }
+    }
+  ],
+  "validation": [
+    {
+      "id": "mesh-c1-h5",
+      "params": {
+        "TopologyParams": {
+          "name": "Mesh",
+          "chassis": 1,
+          "side_length": 2,
+          "chunk_size": 0.0625,
+          "alpha": [
+            0,
+            0
+          ]
+        },
+        "InstanceParams": {
+          "collective": 1,
+          "num_chunks": 1,
+          "num_epochs": 5,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 1,
+          "epoch_multiplier": 1
+        },
+        "use_one_less_epoch": false
+      }
+    },
+    {
+      "id": "mesh-c2-h5",
+      "params": {
+        "TopologyParams": {
+          "name": "Mesh",
+          "chassis": 1,
+          "side_length": 2,
+          "chunk_size": 0.0625,
+          "alpha": [
+            0,
+            0
+          ]
+        },
+        "InstanceParams": {
+          "collective": 1,
+          "num_chunks": 2,
+          "num_epochs": 5,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 1,
+          "epoch_multiplier": 1
+        },
+        "use_one_less_epoch": false
+      }
+    }
+  ],
+  "test": [
+    {
+      "id": "mesh-c1-h3-m2",
+      "params": {
+        "TopologyParams": {
+          "name": "Mesh",
+          "chassis": 1,
+          "side_length": 2,
+          "chunk_size": 0.0625,
+          "alpha": [
+            0,
+            0
+          ]
+        },
+        "InstanceParams": {
+          "collective": 1,
+          "num_chunks": 1,
+          "num_epochs": 3,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 1,
+          "epoch_multiplier": 2
+        },
+        "use_one_less_epoch": false
+      }
+    },
+    {
+      "id": "mesh-c2-h6",
+      "params": {
+        "TopologyParams": {
+          "name": "Mesh",
+          "chassis": 1,
+          "side_length": 2,
+          "chunk_size": 0.0625,
+          "alpha": [
+            0,
+            0
+          ]
+        },
+        "InstanceParams": {
+          "collective": 1,
+          "num_chunks": 2,
+          "num_epochs": 6,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 1,
+          "epoch_multiplier": 1
+        },
+        "use_one_less_epoch": false
+      }
+    }
+  ]
+}

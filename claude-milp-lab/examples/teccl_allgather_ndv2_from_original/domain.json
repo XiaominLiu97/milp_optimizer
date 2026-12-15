@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TE-CCL two-chassis NDv2 explicit-horizon AllGather",
+  "description": "Topology and constraints preserve the local upstream+SCIP implementation. This schema describes one subproblem, not outer iterative horizon search.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "TopologyParams",
+    "InstanceParams"
+  ],
+  "properties": {
+    "TopologyParams": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "chassis"
+      ],
+      "properties": {
+        "name": {
+          "const": "NDv2"
+        },
+        "chassis": {
+          "type": "integer",
+          "const": 2
+        },
+        "side_length": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 4
+        },
+        "chunk_size": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "alpha": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "name": {
+                "enum": [
+                  "Mesh",
+                  "DGX1"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "chassis": {
+                "const": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "name": {
+                "const": "DGX2"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "chassis"
+            ],
+            "properties": {
+              "chassis": {
+                "const": 2
+              }
+            }
+          }
+        }
+      ]
+    },
+    "InstanceParams": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "num_epochs"
+      ],
+      "properties": {
+        "collective": {
+          "const": 1
+        },
+        "solution_method": {
+          "const": 1
+        },
+        "num_chunks": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "num_epochs": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 128
+        },
+        "objective_type": {
+          "type": "integer",
+          "enum": [
+            1,
+            2,
+            3
+          ]
+        },
+        "epoch_type": {
+          "type": "integer",
+          "enum": [
+            1,
+            2,
+            3
+          ]
+        },
+        "epoch_duration": {
+          "anyOf": [
+            {
+              "const": -1
+            },
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          ]
+        },
+        "epoch_multiplier": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "alpha_threshold": {
+          "type": "number",
+          "minimum": 0
+        },
+        "alpha_epoch_duration_ratio_max": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "switch_copy": {
+          "type": "boolean"
+        },
+        "switch_to_gpu_link_on": {
+          "type": "boolean"
+        },
+        "symmetry": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "epoch_type"
+            ],
+            "properties": {
+              "epoch_type": {
+                "const": 3
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "epoch_duration"
+            ],
+            "properties": {
+              "epoch_duration": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "use_one_less_epoch": {
+      "type": "boolean",
+      "default": false,
+      "description": "Apply original encode_problem use_one_less_epoch flag; no effect when switch_to_gpu_link_on=true."
+    }
+  }
+}

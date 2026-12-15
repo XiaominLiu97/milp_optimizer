@@ -1,0 +1,336 @@
+{
+  "version": 1,
+  "name": "TECCL 精确 MILP + SCIP 优化团队",
+  "nodes": [
+    {
+      "id": "diagnostic",
+      "label": "诊断与实验设计",
+      "role": "diagnostic",
+      "enabled": true,
+      "prompt": "Read frozen semantics and measured train rows. Separate build, presolve, first incumbent, proof, mapping and wall time. Rank falsifiable hypotheses. Identify applicable max projection and fixed-min rules; protect switch symmetry and copy branches. Return a concrete next experiment with completion criteria, no files. Read prior history before proposing again.",
+      "reference": "# MILP 精确重构方法论\n\n适用于保留输入域、可行解投影和目标值的 formulation 优化。目标是缩短 SCIP 求解和证明时间；100 倍是实验目标，不是交付保证。\n\n## 优化闭环\n\n1. **冻结语义与基线**：记录源码哈希、实例、变量含义、目标、时间单位和特殊分支。分别记录建模、SCIP、解恢复/校验、进程端到端时间。区分首个可行解、达到指定 Gap、证明最优、证明不可行。\n2. **定位结构**：统计变量/约束/非零元、预处理删减、根节点界、首解时间和节点数。按可检验预测列出候选，例如“投影 max 辅助量后根 LP 更小”。每次只改一个可归因的变换族。\n3. **证明变换**：明确适用条件；给出旧解投影到新解、新解提升到旧解两个方向；证明目标值不变。显式处理交换机复制、对称等式、时延、空集合和边界时隙。\n4. **实现与映射**：优先小范围 exact edits；新增 mapping.py 恢复全部原变量，包括消除的辅助量与 selector。保留变量命名契约。不能把未计算的原变量一律填零。\n5. **差分验证**：小实例枚举/求最优；多 chunks、三种目标、开关组合、不可行实例；把候选物理解固定到原模型，再求辅助变量的可行扩展。候选可行性通过不是模型族等价性证明。\n6. **配对性能测试**：相同机器、线程、种子、限时、Gap、容差；SCIP 测试串行。报告全部实例退步；双方都完成同质量证明的行才计算完整耗时比。超时行保留状态、上下界、Gap，单列，不当作已完成的求解时间。\n7. **保留或撤销**：训练用于提案，验证用于选择；冻结候选后测试。数学正确但更慢的变换也撤销。下一轮读取失败证据，形成不同的可检验预测。\n\n完成条件：变换及适用域可解释，映射完整，正确性门槛通过，至少有真实配对测量；未改善可以合法返回 no-change，不能伪造收益。\n\n## 本次 TECCL 的有效变换\n\n### 投影只用于上界的 max 辅助量\n\n原式 `a=max(f_i), a<=b` 投影为每个 `f_i<=b`。原解显然满足新约束；新解令 `a=max(f_i)` 即恢复原解。适用条件：a 不参与其他约束或目标，且原 a 的界被满足。库存和来流均非负。\n\n普通节点和非对称复制交换机可用。`incoming=max(outgoing)` 的对称等式不能仅改为逐出流上界，否则会允许额外来流、改变可行域。非复制交换机保留流量求和约束。\n\n必须通过的局部反例：`b=1,f1=1,f2=1` 是合法复制；max 为 1，sum 为 2。`sum(f)<=b` 会删除这个合法解，不能作为 max 上界的等价替代。首次真实团队提案曾犯此错，Mesh 已证最优目标从 -36600 变成 -30500，控制器和独立 verifier 均拒绝。重试必须响应这个训练反例。\n\n核对实际编码：SCIP 会将 INTEGER[0,1] 变量转成 BINARY；适配器的 max 可能走纯线性分支。连续辅助变量本身并不意味着使用了 selector/indicator。诊断必须根据实际类型和行数归因。\n\n首轮实现应精确删除普通节点的 aux=max 与 b>=aux 两段，替换为逐出链路 b>=flow；非对称复制交换机同理。保留其他所有分支和 TOTAL_DEMAND 原式。映射从已有 buffer 名枚举原索引，从已有 flow 名计算 max，避免复制整张拓扑矩阵。NDv2 chassis=2 恰好 16 个节点，不是 17；其他 chassis 的数量以原模型实际 buffer 索引为准。\n\n原名 `aux_var_s_i_c_k` 的恢复值为该源、节点、块、时隙的所有实际出流最大值，包括不存在出流所代表的零。映射需遍历所有原节点/源/块/时隙；即使没有实际流变量，也要恢复应存在的辅助变量。\n\nNDv2 的实际 switch 集合在所有支持的 chassis=1..4 下都是 `{0}`：construct_topology 的非 2 分支先设为 `[0]`，后续 set_switch_indicies 不会在 chassis=1 时清空它。不能只读后一方法就推断单机箱没有 switch。第三次真实修复和 verifier 都曾漏掉此点；在 chassis=1、switch_copy=false 下会多恢复原本不存在的辅助变量。后续集成检查用实际 build_model 的原始变量集合比较缺失/额外名称，17 组结构检查及独立数值差分均通过。独立 agent 的批准不是机械验证的替代品。\n\n### 消除固定为一的 min\n\n对 `d_i∈{0,1}`，`a=min(d_i), a=1` 等价于所有 `d_i=1`。恢复 a=1。保留 use_one_less_epoch 的下标和 switch_to_gpu_link_on 分支，不额外减去时隙。\n\n### TOTAL_DEMAND 的精确 AND\n\n对 n 个二元需求，`max(sum(d_i)-(n-1),0)` 等于逻辑 AND。令 `0<=z<=1`，加入 `z<=d_i` 和 `z>=sum(d_i)-n+1`，即可消除通用 max 的指示约束。n=0 时原表达式等于 1。恢复旧 obj1/obj2 辅助量和通用 max 的选择器/slack，或保留该分支直到完整映射已实现。\n\n## 实验证据及反例\n\n2026-12-09 源项目实验：NDv2 210 需求，迭代 SCIP 中位数 28.822s→3.136s；11 时隙、Gap=0 候选 3.024s optimal，原模型 120s 时仍有 6.23% Gap。原报告：`../TE-CCL-main/results/exact_perf/REPORT.md`（从仓库根的兄弟路径）。这些是历史证据，不能填充新实验的测量。\n\n需求变量别名合并虽然减少规模但实测更慢，已撤回。DGX2 固定时隙测试出现 1.985s→2.478s 退步。容量取整、路径裁剪、对称破除可作为新假设，必须各自证明和测量；不能把未实施的方案称为验证过。\n\n## 对 agent 的输出契约\n\n输出严格 proposal JSON。summary 写问题、变换和预测；assumptions 写适用条件及双向论证；risks 写未验证分支。files 仅含 model.py/mapping.py。原始输入域、评测器、限时/Gap/种子/容差由控制器维护。每轮失败信息写入 history，下一轮明确响应它。\n",
+      "skills": [],
+      "tuning_mode": "parameters",
+      "ldst": {
+        "trials": 2,
+        "max_edits": 2
+      },
+      "evolution": {
+        "generations": 2,
+        "population_size": 2,
+        "islands": 2,
+        "repair_attempts": 1
+      },
+      "upstream_failure_policy": "skip",
+      "workspace": "diagnostic",
+      "model": "",
+      "context": [
+        "sources",
+        "original_sources",
+        "candidate_sources",
+        "instances",
+        "measurements",
+        "reference_measurements",
+        "diagnostic",
+        "history",
+        "upstream",
+        "proposal",
+        "objective",
+        "solver_versions",
+        "release",
+        "reference_material",
+        "loop_state"
+      ],
+      "source_files": [
+        "domain.json",
+        "mapping.py",
+        "model.py",
+        "settings.json",
+        "solver.py"
+      ],
+      "depends_on": [],
+      "base_from": "champion",
+      "position": {
+        "x": 80,
+        "y": 180
+      }
+    },
+    {
+      "id": "milp_projection",
+      "label": "MILP 等价重构",
+      "role": "formulation",
+      "enabled": true,
+      "prompt": "Follow the MILP methodology. Implement ONLY the verified projection this round: delete aux=max(outgoing) and b>=aux for normal nodes, and replace them with one b>=flow constraint for EACH outgoing arc. Apply the same per-arc projection ONLY to nonsymmetric copying switches. Preserve the original symmetric equality and no-copy sum branches verbatim. Preserve fixed-min and TOTAL_DEMAND in this experiment. Never aggregate copied outflows: b=1,f1=f2=1 is a legal multicast, so sum(f)<=b is NOT equivalent. A prior live proposal made that error and changed Mesh optimum from -36600 to -30500; it was rejected. Use short exact source edits with supplied SHA256, not a full model replacement. mapping.py must restore removed aux_var_s_i_c_k=max(actual outflows), enumerating indices from existing buffer names and maxima from existing flow names; avoid rebuilding adjacency or guessing node counts. Skip noncopy switch auxiliaries, which did not exist originally. NDv2 chassis=2 has 16 nodes, other counts come from actual buffer keys. Preserve all remaining original variables, including selectors in untouched branches. Explain both projection and lifting and the multicast counterexample. Return code and assumptions, not performance predictions presented as observations.",
+      "reference": "# MILP 精确重构方法论\n\n适用于保留输入域、可行解投影和目标值的 formulation 优化。目标是缩短 SCIP 求解和证明时间；100 倍是实验目标，不是交付保证。\n\n## 优化闭环\n\n1. **冻结语义与基线**：记录源码哈希、实例、变量含义、目标、时间单位和特殊分支。分别记录建模、SCIP、解恢复/校验、进程端到端时间。区分首个可行解、达到指定 Gap、证明最优、证明不可行。\n2. **定位结构**：统计变量/约束/非零元、预处理删减、根节点界、首解时间和节点数。按可检验预测列出候选，例如“投影 max 辅助量后根 LP 更小”。每次只改一个可归因的变换族。\n3. **证明变换**：明确适用条件；给出旧解投影到新解、新解提升到旧解两个方向；证明目标值不变。显式处理交换机复制、对称等式、时延、空集合和边界时隙。\n4. **实现与映射**：优先小范围 exact edits；新增 mapping.py 恢复全部原变量，包括消除的辅助量与 selector。保留变量命名契约。不能把未计算的原变量一律填零。\n5. **差分验证**：小实例枚举/求最优；多 chunks、三种目标、开关组合、不可行实例；把候选物理解固定到原模型，再求辅助变量的可行扩展。候选可行性通过不是模型族等价性证明。\n6. **配对性能测试**：相同机器、线程、种子、限时、Gap、容差；SCIP 测试串行。报告全部实例退步；双方都完成同质量证明的行才计算完整耗时比。超时行保留状态、上下界、Gap，单列，不当作已完成的求解时间。\n7. **保留或撤销**：训练用于提案，验证用于选择；冻结候选后测试。数学正确但更慢的变换也撤销。下一轮读取失败证据，形成不同的可检验预测。\n\n完成条件：变换及适用域可解释，映射完整，正确性门槛通过，至少有真实配对测量；未改善可以合法返回 no-change，不能伪造收益。\n\n## 本次 TECCL 的有效变换\n\n### 投影只用于上界的 max 辅助量\n\n原式 `a=max(f_i), a<=b` 投影为每个 `f_i<=b`。原解显然满足新约束；新解令 `a=max(f_i)` 即恢复原解。适用条件：a 不参与其他约束或目标，且原 a 的界被满足。库存和来流均非负。\n\n普通节点和非对称复制交换机可用。`incoming=max(outgoing)` 的对称等式不能仅改为逐出流上界，否则会允许额外来流、改变可行域。非复制交换机保留流量求和约束。\n\n必须通过的局部反例：`b=1,f1=1,f2=1` 是合法复制；max 为 1，sum 为 2。`sum(f)<=b` 会删除这个合法解，不能作为 max 上界的等价替代。首次真实团队提案曾犯此错，Mesh 已证最优目标从 -36600 变成 -30500，控制器和独立 verifier 均拒绝。重试必须响应这个训练反例。\n\n核对实际编码：SCIP 会将 INTEGER[0,1] 变量转成 BINARY；适配器的 max 可能走纯线性分支。连续辅助变量本身并不意味着使用了 selector/indicator。诊断必须根据实际类型和行数归因。\n\n首轮实现应精确删除普通节点的 aux=max 与 b>=aux 两段，替换为逐出链路 b>=flow；非对称复制交换机同理。保留其他所有分支和 TOTAL_DEMAND 原式。映射从已有 buffer 名枚举原索引，从已有 flow 名计算 max，避免复制整张拓扑矩阵。NDv2 chassis=2 恰好 16 个节点，不是 17；其他 chassis 的数量以原模型实际 buffer 索引为准。\n\n原名 `aux_var_s_i_c_k` 的恢复值为该源、节点、块、时隙的所有实际出流最大值，包括不存在出流所代表的零。映射需遍历所有原节点/源/块/时隙；即使没有实际流变量，也要恢复应存在的辅助变量。\n\nNDv2 的实际 switch 集合在所有支持的 chassis=1..4 下都是 `{0}`：construct_topology 的非 2 分支先设为 `[0]`，后续 set_switch_indicies 不会在 chassis=1 时清空它。不能只读后一方法就推断单机箱没有 switch。第三次真实修复和 verifier 都曾漏掉此点；在 chassis=1、switch_copy=false 下会多恢复原本不存在的辅助变量。后续集成检查用实际 build_model 的原始变量集合比较缺失/额外名称，17 组结构检查及独立数值差分均通过。独立 agent 的批准不是机械验证的替代品。\n\n### 消除固定为一的 min\n\n对 `d_i∈{0,1}`，`a=min(d_i), a=1` 等价于所有 `d_i=1`。恢复 a=1。保留 use_one_less_epoch 的下标和 switch_to_gpu_link_on 分支，不额外减去时隙。\n\n### TOTAL_DEMAND 的精确 AND\n\n对 n 个二元需求，`max(sum(d_i)-(n-1),0)` 等于逻辑 AND。令 `0<=z<=1`，加入 `z<=d_i` 和 `z>=sum(d_i)-n+1`，即可消除通用 max 的指示约束。n=0 时原表达式等于 1。恢复旧 obj1/obj2 辅助量和通用 max 的选择器/slack，或保留该分支直到完整映射已实现。\n\n## 实验证据及反例\n\n2026-12-09 源项目实验：NDv2 210 需求，迭代 SCIP 中位数 28.822s→3.136s；11 时隙、Gap=0 候选 3.024s optimal，原模型 120s 时仍有 6.23% Gap。原报告：`../TE-CCL-main/results/exact_perf/REPORT.md`（从仓库根的兄弟路径）。这些是历史证据，不能填充新实验的测量。\n\n需求变量别名合并虽然减少规模但实测更慢，已撤回。DGX2 固定时隙测试出现 1.985s→2.478s 退步。容量取整、路径裁剪、对称破除可作为新假设，必须各自证明和测量；不能把未实施的方案称为验证过。\n\n## 对 agent 的输出契约\n\n输出严格 proposal JSON。summary 写问题、变换和预测；assumptions 写适用条件及双向论证；risks 写未验证分支。files 仅含 model.py/mapping.py。原始输入域、评测器、限时/Gap/种子/容差由控制器维护。每轮失败信息写入 history，下一轮明确响应它。\n",
+      "skills": [],
+      "tuning_mode": "parameters",
+      "ldst": {
+        "trials": 2,
+        "max_edits": 2
+      },
+      "evolution": {
+        "generations": 2,
+        "population_size": 2,
+        "islands": 2,
+        "repair_attempts": 1
+      },
+      "upstream_failure_policy": "skip",
+      "workspace": "milp_projection",
+      "model": "",
+      "context": [
+        "sources",
+        "original_sources",
+        "candidate_sources",
+        "instances",
+        "measurements",
+        "reference_measurements",
+        "diagnostic",
+        "history",
+        "upstream",
+        "proposal",
+        "objective",
+        "solver_versions",
+        "release",
+        "reference_material",
+        "loop_state"
+      ],
+      "source_files": [
+        "domain.json",
+        "mapping.py",
+        "model.py",
+        "settings.json",
+        "solver.py"
+      ],
+      "depends_on": [
+        "diagnostic"
+      ],
+      "base_from": "champion",
+      "position": {
+        "x": 330,
+        "y": 180
+      }
+    },
+    {
+      "id": "scip_parameters",
+      "label": "SCIP 日志驱动调优",
+      "role": "tuning",
+      "enabled": true,
+      "prompt": "Follow the SCIP methodology and the supplied LDST phase. Inspect the inherited formulation measurements; propose a sparse version-valid settings change tied to a specific bottleneck. Test one hypothesis per trial, use measured rejection feedback, and retain default settings when unsupported. Never change budgets, precision, seeds, threads or stop-on-first-solution behavior. Return settings.json only.",
+      "reference": "# SCIP backend 精确优化方法论\n\n适用于建模适配层、SCIP 参数和合法初始解接入。MILP 仍由完整 SCIP 搜索证明最优或不可行。构造初始解可以用算法，但初始解不能替代完整求解或删除全局最优解。\n\n## 优化闭环\n\n1. **确认实际 API 和版本**：读安装的 PySCIPOpt 接口、SCIP 参数名称/类型；区分原始问题、变换后问题、求解阶段。先构造能检测接口错误的小集成测试。\n2. **分解时间**：建模/适配、预处理、首解、根 LP、分支定界、文件输出、解恢复分开记录。先判断慢在 Python/IO 还是 SCIP。减少诊断写盘只能称 IO 改善，不能算 SCIP 求解加速。\n3. **提出可归因实验**：参数每次稀疏修改，说明对应瓶颈；热启动先测载入与检查开销；回调先量触发次数和失败次数。对照中保护线程、时间/节点限制、Gap、种子和数值容差。\n4. **正确实现**：仅使用已验证的阶段/API。初始解完整构造并检查可行性后加入解池；没有合法 start 时正常冷启动。不在 configure 中调用 optimize，不永久固定猜测变量，不读取历史评测结果或固定实例答案。\n5. **正确性测试**：合法 start 被接受、非法 start 被拒绝、缺失 start 可冷启动；参数类型错误必须可见。最终状态、原始约束校验、目标值与完整搜索均应保持。\n6. **计时与选择**：冷启动和热启动分表；新构造 start 的时间计入生产端到端时间。前一个实例的解只能作为来源透明、适用于当前约束的候选，重新校验后使用。所有 SCIP benchmark 串行。\n7. **按反馈继续**：记录参数差异、accepted/rejected、状态、Gap、节点、各段时间和回调失败。无收益就保留默认；下一轮不重复已失败配置。\n\n完成条件：接口测试通过；完整搜索仍由 SCIP 执行；设置和初始解来源可复查；有同质量对照。没有证据支持调整时返回 no-change。\n\n## 热启动生命周期\n\nTECCL 在 optimize 前读取 .sol。`readSol` 需要问题先变换；在该调用点使用 `readSolFile(path)` 创建原问题解，`checkSol(sol, completely=True, original=True)` 完整检查，再 `addSol(sol)`，记录返回值。失败时释放解并报告；不能把“读取成功”当作“进入解池”。实际部署中的用户文件路径属于应用层，不应由 agent 绕过无文件访问的 proposal 契约。\n\n控制器的 solver.py 仅提供 `configure(model, params)`。若输入合同没有 start 载荷/可信生产来源，不凭空添加文件路径，不用测试答案构造 start；合法 no-change 比伪造热启动结果更正确。接口修复和 MILP 适配层修复应作为受测工程变更，不能通过任意 solver hook 修改评测政策。\n\n## 本次经验\n\n- SCIP feasibility emphasis 在 NDv2 增加外层迭代次数；FAST presolve 更慢；关闭对称检测无明显收益。默认策略保留，结论仅适用于已测范围。\n- 已修复源项目的文件热启动，并验证合法/非法解；历史提速表是冷启动，不能归因于热启动。\n- 初始解能改善 primal bound，但不保证缩短 dual bound/最优性证明时间。分别跟踪首解和证明耗时。\n- 原模型限时未证最优、候选已证明最优，可报告这一事实；不能把限时除以候选时间当成精确的完整求解加速比。\n\n## 两种输出\n\n参数 agent：只写 settings.json；使用版本适配白名单，控制器持有全部预算和精度参数。默认做 2 个小试验，正式配置可增加。\n\n接口/热启动 agent：只写 solver.py，函数签名 configure(model,params)。每个改动给出阶段前提、失败降级和时间成本；完整搜索保留。需要超出 hook 的适配层修改则提交文字建议，不偷改 model.py。\n\nAPI 参考：[PySCIPOpt 6.3.0 Model](https://pyscipopt.readthedocs.io/en/v6.3.0/api/model.html)。\n",
+      "skills": [],
+      "tuning_mode": "ldst",
+      "ldst": {
+        "trials": 2,
+        "max_edits": 2
+      },
+      "evolution": {
+        "generations": 2,
+        "population_size": 2,
+        "islands": 2,
+        "repair_attempts": 1
+      },
+      "upstream_failure_policy": "skip",
+      "workspace": "scip_parameters",
+      "model": "",
+      "context": [
+        "sources",
+        "original_sources",
+        "candidate_sources",
+        "instances",
+        "measurements",
+        "reference_measurements",
+        "diagnostic",
+        "history",
+        "upstream",
+        "proposal",
+        "objective",
+        "solver_versions",
+        "release",
+        "reference_material",
+        "loop_state"
+      ],
+      "source_files": [
+        "domain.json",
+        "mapping.py",
+        "model.py",
+        "settings.json",
+        "solver.py"
+      ],
+      "depends_on": [
+        "milp_projection"
+      ],
+      "base_from": "milp_projection",
+      "position": {
+        "x": 580,
+        "y": 180
+      }
+    },
+    {
+      "id": "scip_backend",
+      "label": "SCIP 接口与热启动",
+      "role": "heuristic",
+      "enabled": true,
+      "prompt": "This is an exact SCIP backend agent; the internal heuristic role is only the solver.py file permission. Follow the SCIP methodology. Audit configure lifecycle, original-variable access and warm-start provenance. A feasible start is only an incumbent; full SCIP search must continue. Propose solver.py only when this params contract supplies a lawful production source or an algorithm with counted construction cost. Do not invent file access, cache a benchmark answer, call optimize, or fix global variables. If the supplied contract has no usable start and no supported improvement, return approve=true and files=[], describing the missing precondition and next measurable experiment. Avoid generic parameter changes reserved for scip_parameters.",
+      "reference": "# SCIP backend 精确优化方法论\n\n适用于建模适配层、SCIP 参数和合法初始解接入。MILP 仍由完整 SCIP 搜索证明最优或不可行。构造初始解可以用算法，但初始解不能替代完整求解或删除全局最优解。\n\n## 优化闭环\n\n1. **确认实际 API 和版本**：读安装的 PySCIPOpt 接口、SCIP 参数名称/类型；区分原始问题、变换后问题、求解阶段。先构造能检测接口错误的小集成测试。\n2. **分解时间**：建模/适配、预处理、首解、根 LP、分支定界、文件输出、解恢复分开记录。先判断慢在 Python/IO 还是 SCIP。减少诊断写盘只能称 IO 改善，不能算 SCIP 求解加速。\n3. **提出可归因实验**：参数每次稀疏修改，说明对应瓶颈；热启动先测载入与检查开销；回调先量触发次数和失败次数。对照中保护线程、时间/节点限制、Gap、种子和数值容差。\n4. **正确实现**：仅使用已验证的阶段/API。初始解完整构造并检查可行性后加入解池；没有合法 start 时正常冷启动。不在 configure 中调用 optimize，不永久固定猜测变量，不读取历史评测结果或固定实例答案。\n5. **正确性测试**：合法 start 被接受、非法 start 被拒绝、缺失 start 可冷启动；参数类型错误必须可见。最终状态、原始约束校验、目标值与完整搜索均应保持。\n6. **计时与选择**：冷启动和热启动分表；新构造 start 的时间计入生产端到端时间。前一个实例的解只能作为来源透明、适用于当前约束的候选，重新校验后使用。所有 SCIP benchmark 串行。\n7. **按反馈继续**：记录参数差异、accepted/rejected、状态、Gap、节点、各段时间和回调失败。无收益就保留默认；下一轮不重复已失败配置。\n\n完成条件：接口测试通过；完整搜索仍由 SCIP 执行；设置和初始解来源可复查；有同质量对照。没有证据支持调整时返回 no-change。\n\n## 热启动生命周期\n\nTECCL 在 optimize 前读取 .sol。`readSol` 需要问题先变换；在该调用点使用 `readSolFile(path)` 创建原问题解，`checkSol(sol, completely=True, original=True)` 完整检查，再 `addSol(sol)`，记录返回值。失败时释放解并报告；不能把“读取成功”当作“进入解池”。实际部署中的用户文件路径属于应用层，不应由 agent 绕过无文件访问的 proposal 契约。\n\n控制器的 solver.py 仅提供 `configure(model, params)`。若输入合同没有 start 载荷/可信生产来源，不凭空添加文件路径，不用测试答案构造 start；合法 no-change 比伪造热启动结果更正确。接口修复和 MILP 适配层修复应作为受测工程变更，不能通过任意 solver hook 修改评测政策。\n\n## 本次经验\n\n- SCIP feasibility emphasis 在 NDv2 增加外层迭代次数；FAST presolve 更慢；关闭对称检测无明显收益。默认策略保留，结论仅适用于已测范围。\n- 已修复源项目的文件热启动，并验证合法/非法解；历史提速表是冷启动，不能归因于热启动。\n- 初始解能改善 primal bound，但不保证缩短 dual bound/最优性证明时间。分别跟踪首解和证明耗时。\n- 原模型限时未证最优、候选已证明最优，可报告这一事实；不能把限时除以候选时间当成精确的完整求解加速比。\n\n## 两种输出\n\n参数 agent：只写 settings.json；使用版本适配白名单，控制器持有全部预算和精度参数。默认做 2 个小试验，正式配置可增加。\n\n接口/热启动 agent：只写 solver.py，函数签名 configure(model,params)。每个改动给出阶段前提、失败降级和时间成本；完整搜索保留。需要超出 hook 的适配层修改则提交文字建议，不偷改 model.py。\n\nAPI 参考：[PySCIPOpt 6.3.0 Model](https://pyscipopt.readthedocs.io/en/v6.3.0/api/model.html)。\n",
+      "skills": [],
+      "tuning_mode": "parameters",
+      "ldst": {
+        "trials": 2,
+        "max_edits": 2
+      },
+      "evolution": {
+        "generations": 2,
+        "population_size": 2,
+        "islands": 2,
+        "repair_attempts": 1
+      },
+      "upstream_failure_policy": "skip",
+      "workspace": "scip_backend",
+      "model": "",
+      "context": [
+        "sources",
+        "original_sources",
+        "candidate_sources",
+        "instances",
+        "measurements",
+        "reference_measurements",
+        "diagnostic",
+        "history",
+        "upstream",
+        "proposal",
+        "objective",
+        "solver_versions",
+        "release",
+        "reference_material",
+        "loop_state"
+      ],
+      "source_files": [
+        "domain.json",
+        "mapping.py",
+        "model.py",
+        "settings.json",
+        "solver.py"
+      ],
+      "depends_on": [
+        "milp_projection"
+      ],
+      "base_from": "milp_projection",
+      "position": {
+        "x": 830,
+        "y": 180
+      }
+    },
+    {
+      "id": "verifier",
+      "label": "独立等价性验证",
+      "role": "verifier",
+      "enabled": true,
+      "prompt": "Independently check every transformed branch, both projection and lifting, original-variable completeness, original objective, parameter domain and exact search. Inspect mapping against absent flow variables and switched/no-copy/symmetric cases. Search for a counterexample. Verify that measured statuses and comparison eligibility match the claim. Reject unsupported claims with actionable proof or mapping obligations; empirical tests alone are not a formal equivalence proof. No files.",
+      "reference": "# MILP 精确重构方法论\n\n适用于保留输入域、可行解投影和目标值的 formulation 优化。目标是缩短 SCIP 求解和证明时间；100 倍是实验目标，不是交付保证。\n\n## 优化闭环\n\n1. **冻结语义与基线**：记录源码哈希、实例、变量含义、目标、时间单位和特殊分支。分别记录建模、SCIP、解恢复/校验、进程端到端时间。区分首个可行解、达到指定 Gap、证明最优、证明不可行。\n2. **定位结构**：统计变量/约束/非零元、预处理删减、根节点界、首解时间和节点数。按可检验预测列出候选，例如“投影 max 辅助量后根 LP 更小”。每次只改一个可归因的变换族。\n3. **证明变换**：明确适用条件；给出旧解投影到新解、新解提升到旧解两个方向；证明目标值不变。显式处理交换机复制、对称等式、时延、空集合和边界时隙。\n4. **实现与映射**：优先小范围 exact edits；新增 mapping.py 恢复全部原变量，包括消除的辅助量与 selector。保留变量命名契约。不能把未计算的原变量一律填零。\n5. **差分验证**：小实例枚举/求最优；多 chunks、三种目标、开关组合、不可行实例；把候选物理解固定到原模型，再求辅助变量的可行扩展。候选可行性通过不是模型族等价性证明。\n6. **配对性能测试**：相同机器、线程、种子、限时、Gap、容差；SCIP 测试串行。报告全部实例退步；双方都完成同质量证明的行才计算完整耗时比。超时行保留状态、上下界、Gap，单列，不当作已完成的求解时间。\n7. **保留或撤销**：训练用于提案，验证用于选择；冻结候选后测试。数学正确但更慢的变换也撤销。下一轮读取失败证据，形成不同的可检验预测。\n\n完成条件：变换及适用域可解释，映射完整，正确性门槛通过，至少有真实配对测量；未改善可以合法返回 no-change，不能伪造收益。\n\n## 本次 TECCL 的有效变换\n\n### 投影只用于上界的 max 辅助量\n\n原式 `a=max(f_i), a<=b` 投影为每个 `f_i<=b`。原解显然满足新约束；新解令 `a=max(f_i)` 即恢复原解。适用条件：a 不参与其他约束或目标，且原 a 的界被满足。库存和来流均非负。\n\n普通节点和非对称复制交换机可用。`incoming=max(outgoing)` 的对称等式不能仅改为逐出流上界，否则会允许额外来流、改变可行域。非复制交换机保留流量求和约束。\n\n必须通过的局部反例：`b=1,f1=1,f2=1` 是合法复制；max 为 1，sum 为 2。`sum(f)<=b` 会删除这个合法解，不能作为 max 上界的等价替代。首次真实团队提案曾犯此错，Mesh 已证最优目标从 -36600 变成 -30500，控制器和独立 verifier 均拒绝。重试必须响应这个训练反例。\n\n核对实际编码：SCIP 会将 INTEGER[0,1] 变量转成 BINARY；适配器的 max 可能走纯线性分支。连续辅助变量本身并不意味着使用了 selector/indicator。诊断必须根据实际类型和行数归因。\n\n首轮实现应精确删除普通节点的 aux=max 与 b>=aux 两段，替换为逐出链路 b>=flow；非对称复制交换机同理。保留其他所有分支和 TOTAL_DEMAND 原式。映射从已有 buffer 名枚举原索引，从已有 flow 名计算 max，避免复制整张拓扑矩阵。NDv2 chassis=2 恰好 16 个节点，不是 17；其他 chassis 的数量以原模型实际 buffer 索引为准。\n\n原名 `aux_var_s_i_c_k` 的恢复值为该源、节点、块、时隙的所有实际出流最大值，包括不存在出流所代表的零。映射需遍历所有原节点/源/块/时隙；即使没有实际流变量，也要恢复应存在的辅助变量。\n\nNDv2 的实际 switch 集合在所有支持的 chassis=1..4 下都是 `{0}`：construct_topology 的非 2 分支先设为 `[0]`，后续 set_switch_indicies 不会在 chassis=1 时清空它。不能只读后一方法就推断单机箱没有 switch。第三次真实修复和 verifier 都曾漏掉此点；在 chassis=1、switch_copy=false 下会多恢复原本不存在的辅助变量。后续集成检查用实际 build_model 的原始变量集合比较缺失/额外名称，17 组结构检查及独立数值差分均通过。独立 agent 的批准不是机械验证的替代品。\n\n### 消除固定为一的 min\n\n对 `d_i∈{0,1}`，`a=min(d_i), a=1` 等价于所有 `d_i=1`。恢复 a=1。保留 use_one_less_epoch 的下标和 switch_to_gpu_link_on 分支，不额外减去时隙。\n\n### TOTAL_DEMAND 的精确 AND\n\n对 n 个二元需求，`max(sum(d_i)-(n-1),0)` 等于逻辑 AND。令 `0<=z<=1`，加入 `z<=d_i` 和 `z>=sum(d_i)-n+1`，即可消除通用 max 的指示约束。n=0 时原表达式等于 1。恢复旧 obj1/obj2 辅助量和通用 max 的选择器/slack，或保留该分支直到完整映射已实现。\n\n## 实验证据及反例\n\n2026-12-09 源项目实验：NDv2 210 需求，迭代 SCIP 中位数 28.822s→3.136s；11 时隙、Gap=0 候选 3.024s optimal，原模型 120s 时仍有 6.23% Gap。原报告：`../TE-CCL-main/results/exact_perf/REPORT.md`（从仓库根的兄弟路径）。这些是历史证据，不能填充新实验的测量。\n\n需求变量别名合并虽然减少规模但实测更慢，已撤回。DGX2 固定时隙测试出现 1.985s→2.478s 退步。容量取整、路径裁剪、对称破除可作为新假设，必须各自证明和测量；不能把未实施的方案称为验证过。\n\n## 对 agent 的输出契约\n\n输出严格 proposal JSON。summary 写问题、变换和预测；assumptions 写适用条件及双向论证；risks 写未验证分支。files 仅含 model.py/mapping.py。原始输入域、评测器、限时/Gap/种子/容差由控制器维护。每轮失败信息写入 history，下一轮明确响应它。\n",
+      "skills": [],
+      "tuning_mode": "parameters",
+      "ldst": {
+        "trials": 2,
+        "max_edits": 2
+      },
+      "evolution": {
+        "generations": 2,
+        "population_size": 2,
+        "islands": 2,
+        "repair_attempts": 1
+      },
+      "upstream_failure_policy": "skip",
+      "workspace": "verifier",
+      "model": "",
+      "context": [
+        "sources",
+        "original_sources",
+        "candidate_sources",
+        "instances",
+        "measurements",
+        "reference_measurements",
+        "diagnostic",
+        "history",
+        "upstream",
+        "proposal",
+        "objective",
+        "solver_versions",
+        "release",
+        "reference_material",
+        "loop_state"
+      ],
+      "source_files": [
+        "domain.json",
+        "mapping.py",
+        "model.py",
+        "settings.json",
+        "solver.py"
+      ],
+      "depends_on": [
+        "milp_projection",
+        "scip_parameters",
+        "scip_backend"
+      ],
+      "base_from": "champion",
+      "position": {
+        "x": 1080,
+        "y": 180
+      }
+    },
+    {
+      "id": "reporter",
+      "label": "实测与退步报告",
+      "role": "reporter",
+      "enabled": true,
+      "prompt": "Reconcile release, history and measured records. Report live versus demo, selected versus rejected variants, frozen hashes, train/validation/test separation, all regressions and censored timeouts. Separate SCIP seconds, full pipeline seconds and offline LLM cost. Count a speedup only on paired equal-quality completed solves. Clearly state whether the 100x target is attained. No files; report results even when baseline remains selected.",
+      "reference": "# MILP 精确重构方法论\n\n适用于保留输入域、可行解投影和目标值的 formulation 优化。目标是缩短 SCIP 求解和证明时间；100 倍是实验目标，不是交付保证。\n\n## 优化闭环\n\n1. **冻结语义与基线**：记录源码哈希、实例、变量含义、目标、时间单位和特殊分支。分别记录建模、SCIP、解恢复/校验、进程端到端时间。区分首个可行解、达到指定 Gap、证明最优、证明不可行。\n2. **定位结构**：统计变量/约束/非零元、预处理删减、根节点界、首解时间和节点数。按可检验预测列出候选，例如“投影 max 辅助量后根 LP 更小”。每次只改一个可归因的变换族。\n3. **证明变换**：明确适用条件；给出旧解投影到新解、新解提升到旧解两个方向；证明目标值不变。显式处理交换机复制、对称等式、时延、空集合和边界时隙。\n4. **实现与映射**：优先小范围 exact edits；新增 mapping.py 恢复全部原变量，包括消除的辅助量与 selector。保留变量命名契约。不能把未计算的原变量一律填零。\n5. **差分验证**：小实例枚举/求最优；多 chunks、三种目标、开关组合、不可行实例；把候选物理解固定到原模型，再求辅助变量的可行扩展。候选可行性通过不是模型族等价性证明。\n6. **配对性能测试**：相同机器、线程、种子、限时、Gap、容差；SCIP 测试串行。报告全部实例退步；双方都完成同质量证明的行才计算完整耗时比。超时行保留状态、上下界、Gap，单列，不当作已完成的求解时间。\n7. **保留或撤销**：训练用于提案，验证用于选择；冻结候选后测试。数学正确但更慢的变换也撤销。下一轮读取失败证据，形成不同的可检验预测。\n\n完成条件：变换及适用域可解释，映射完整，正确性门槛通过，至少有真实配对测量；未改善可以合法返回 no-change，不能伪造收益。\n\n## 本次 TECCL 的有效变换\n\n### 投影只用于上界的 max 辅助量\n\n原式 `a=max(f_i), a<=b` 投影为每个 `f_i<=b`。原解显然满足新约束；新解令 `a=max(f_i)` 即恢复原解。适用条件：a 不参与其他约束或目标，且原 a 的界被满足。库存和来流均非负。\n\n普通节点和非对称复制交换机可用。`incoming=max(outgoing)` 的对称等式不能仅改为逐出流上界，否则会允许额外来流、改变可行域。非复制交换机保留流量求和约束。\n\n必须通过的局部反例：`b=1,f1=1,f2=1` 是合法复制；max 为 1，sum 为 2。`sum(f)<=b` 会删除这个合法解，不能作为 max 上界的等价替代。首次真实团队提案曾犯此错，Mesh 已证最优目标从 -36600 变成 -30500，控制器和独立 verifier 均拒绝。重试必须响应这个训练反例。\n\n核对实际编码：SCIP 会将 INTEGER[0,1] 变量转成 BINARY；适配器的 max 可能走纯线性分支。连续辅助变量本身并不意味着使用了 selector/indicator。诊断必须根据实际类型和行数归因。\n\n首轮实现应精确删除普通节点的 aux=max 与 b>=aux 两段，替换为逐出链路 b>=flow；非对称复制交换机同理。保留其他所有分支和 TOTAL_DEMAND 原式。映射从已有 buffer 名枚举原索引，从已有 flow 名计算 max，避免复制整张拓扑矩阵。NDv2 chassis=2 恰好 16 个节点，不是 17；其他 chassis 的数量以原模型实际 buffer 索引为准。\n\n原名 `aux_var_s_i_c_k` 的恢复值为该源、节点、块、时隙的所有实际出流最大值，包括不存在出流所代表的零。映射需遍历所有原节点/源/块/时隙；即使没有实际流变量，也要恢复应存在的辅助变量。\n\nNDv2 的实际 switch 集合在所有支持的 chassis=1..4 下都是 `{0}`：construct_topology 的非 2 分支先设为 `[0]`，后续 set_switch_indicies 不会在 chassis=1 时清空它。不能只读后一方法就推断单机箱没有 switch。第三次真实修复和 verifier 都曾漏掉此点；在 chassis=1、switch_copy=false 下会多恢复原本不存在的辅助变量。后续集成检查用实际 build_model 的原始变量集合比较缺失/额外名称，17 组结构检查及独立数值差分均通过。独立 agent 的批准不是机械验证的替代品。\n\n### 消除固定为一的 min\n\n对 `d_i∈{0,1}`，`a=min(d_i), a=1` 等价于所有 `d_i=1`。恢复 a=1。保留 use_one_less_epoch 的下标和 switch_to_gpu_link_on 分支，不额外减去时隙。\n\n### TOTAL_DEMAND 的精确 AND\n\n对 n 个二元需求，`max(sum(d_i)-(n-1),0)` 等于逻辑 AND。令 `0<=z<=1`，加入 `z<=d_i` 和 `z>=sum(d_i)-n+1`，即可消除通用 max 的指示约束。n=0 时原表达式等于 1。恢复旧 obj1/obj2 辅助量和通用 max 的选择器/slack，或保留该分支直到完整映射已实现。\n\n## 实验证据及反例\n\n2026-12-09 源项目实验：NDv2 210 需求，迭代 SCIP 中位数 28.822s→3.136s；11 时隙、Gap=0 候选 3.024s optimal，原模型 120s 时仍有 6.23% Gap。原报告：`../TE-CCL-main/results/exact_perf/REPORT.md`（从仓库根的兄弟路径）。这些是历史证据，不能填充新实验的测量。\n\n需求变量别名合并虽然减少规模但实测更慢，已撤回。DGX2 固定时隙测试出现 1.985s→2.478s 退步。容量取整、路径裁剪、对称破除可作为新假设，必须各自证明和测量；不能把未实施的方案称为验证过。\n\n## 对 agent 的输出契约\n\n输出严格 proposal JSON。summary 写问题、变换和预测；assumptions 写适用条件及双向论证；risks 写未验证分支。files 仅含 model.py/mapping.py。原始输入域、评测器、限时/Gap/种子/容差由控制器维护。每轮失败信息写入 history，下一轮明确响应它。\n",
+      "skills": [],
+      "tuning_mode": "parameters",
+      "ldst": {
+        "trials": 2,
+        "max_edits": 2
+      },
+      "evolution": {
+        "generations": 2,
+        "population_size": 2,
+        "islands": 2,
+        "repair_attempts": 1
+      },
+      "upstream_failure_policy": "skip",
+      "workspace": "reporter",
+      "model": "",
+      "context": [
+        "sources",
+        "original_sources",
+        "candidate_sources",
+        "instances",
+        "measurements",
+        "reference_measurements",
+        "diagnostic",
+        "history",
+        "upstream",
+        "proposal",
+        "objective",
+        "solver_versions",
+        "release",
+        "reference_material",
+        "loop_state"
+      ],
+      "source_files": [
+        "domain.json",
+        "mapping.py",
+        "model.py",
+        "settings.json",
+        "solver.py"
+      ],
+      "depends_on": [
+        "verifier"
+      ],
+      "base_from": "champion",
+      "position": {
+        "x": 1330,
+        "y": 180
+      }
+    }
+  ]
+}

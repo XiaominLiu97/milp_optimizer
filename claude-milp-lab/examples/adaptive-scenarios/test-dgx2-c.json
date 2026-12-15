@@ -1,0 +1,18 @@
+{
+  "TopologyParams": {
+    "name": "DGX2",
+    "chassis": 2,
+    "side_length": 3,
+    "chunk_size": 0.0625,
+    "bandwidth_scale": 1.4,
+    "latency_us": 750
+  },
+  "InstanceParams": {
+    "num_chunks": 1,
+    "num_epochs": 12,
+    "objective_type": 3,
+    "solution_method": 1,
+    "epoch_type": 3,
+    "epoch_duration": 0.005
+  }
+}

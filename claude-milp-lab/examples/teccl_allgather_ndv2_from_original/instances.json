@@ -1,0 +1,244 @@
+{
+  "train": [
+    {
+      "id": "ndv2-2ch-c1-h11",
+      "params": {
+        "TopologyParams": {
+          "name": "NDv2",
+          "chassis": 2,
+          "chunk_size": 0.0625
+        },
+        "InstanceParams": {
+          "collective": 1,
+          "num_chunks": 1,
+          "num_epochs": 11,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 2,
+          "switch_copy": true,
+          "switch_to_gpu_link_on": false
+        },
+        "use_one_less_epoch": false
+      }
+    },
+    {
+      "id": "ndv2-2ch-c1-h12",
+      "params": {
+        "TopologyParams": {
+          "name": "NDv2",
+          "chassis": 2,
+          "chunk_size": 0.0625
+        },
+        "InstanceParams": {
+          "collective": 1,
+          "num_chunks": 1,
+          "num_epochs": 12,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 2,
+          "switch_copy": true,
+          "switch_to_gpu_link_on": false
+        },
+        "use_one_less_epoch": false
+      }
+    },
+    {
+      "id": "ndv2-fixed10ms-c1-s0.03125-h11",
+      "params": {
+        "TopologyParams": {
+          "name": "NDv2",
+          "chassis": 2,
+          "chunk_size": 0.03125
+        },
+        "InstanceParams": {
+          "collective": 1,
+          "num_chunks": 1,
+          "num_epochs": 11,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 3,
+          "switch_copy": true,
+          "switch_to_gpu_link_on": false,
+          "epoch_duration": 0.01
+        },
+        "use_one_less_epoch": false
+      }
+    },
+    {
+      "id": "ndv2-fixed10ms-c2-s0.03125-h11",
+      "params": {
+        "TopologyParams": {
+          "name": "NDv2",
+          "chassis": 2,
+          "chunk_size": 0.03125
+        },
+        "InstanceParams": {
+          "collective": 1,
+          "num_chunks": 2,
+          "num_epochs": 11,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 3,
+          "switch_copy": true,
+          "switch_to_gpu_link_on": false,
+          "epoch_duration": 0.01
+        },
+        "use_one_less_epoch": false
+      }
+    },
+    {
+      "id": "ndv2-fixed10ms-c2-s0.0625-h11",
+      "params": {
+        "TopologyParams": {
+          "name": "NDv2",
+          "chassis": 2,
+          "chunk_size": 0.0625
+        },
+        "InstanceParams": {
+          "collective": 1,
+          "num_chunks": 2,
+          "num_epochs": 11,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 3,
+          "switch_copy": true,
+          "switch_to_gpu_link_on": false,
+          "epoch_duration": 0.01
+        },
+        "use_one_less_epoch": false
+      }
+    }
+  ],
+  "validation": [
+    {
+      "id": "ndv2-2ch-c1-h11-shorter",
+      "params": {
+        "TopologyParams": {
+          "name": "NDv2",
+          "chassis": 2,
+          "chunk_size": 0.0625
+        },
+        "InstanceParams": {
+          "collective": 1,
+          "num_chunks": 1,
+          "num_epochs": 11,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 2,
+          "switch_copy": true,
+          "switch_to_gpu_link_on": false
+        },
+        "use_one_less_epoch": true
+      }
+    },
+    {
+      "id": "ndv2-2ch-c1-h13",
+      "params": {
+        "TopologyParams": {
+          "name": "NDv2",
+          "chassis": 2,
+          "chunk_size": 0.0625
+        },
+        "InstanceParams": {
+          "collective": 1,
+          "num_chunks": 1,
+          "num_epochs": 13,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 2,
+          "switch_copy": true,
+          "switch_to_gpu_link_on": false
+        },
+        "use_one_less_epoch": false
+      }
+    },
+    {
+      "id": "ndv2-fixed10ms-c2-s0.046875-h13",
+      "params": {
+        "TopologyParams": {
+          "name": "NDv2",
+          "chassis": 2,
+          "chunk_size": 0.046875
+        },
+        "InstanceParams": {
+          "collective": 1,
+          "num_chunks": 2,
+          "num_epochs": 13,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 3,
+          "switch_copy": true,
+          "switch_to_gpu_link_on": false,
+          "epoch_duration": 0.01
+        },
+        "use_one_less_epoch": false
+      }
+    }
+  ],
+  "test": [
+    {
+      "id": "ndv2-2ch-c1-h12-shorter",
+      "params": {
+        "TopologyParams": {
+          "name": "NDv2",
+          "chassis": 2,
+          "chunk_size": 0.0625
+        },
+        "InstanceParams": {
+          "collective": 1,
+          "num_chunks": 1,
+          "num_epochs": 12,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 2,
+          "switch_copy": true,
+          "switch_to_gpu_link_on": false
+        },
+        "use_one_less_epoch": true
+      }
+    },
+    {
+      "id": "ndv2-2ch-c1-h14",
+      "params": {
+        "TopologyParams": {
+          "name": "NDv2",
+          "chassis": 2,
+          "chunk_size": 0.0625
+        },
+        "InstanceParams": {
+          "collective": 1,
+          "num_chunks": 1,
+          "num_epochs": 14,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 2,
+          "switch_copy": true,
+          "switch_to_gpu_link_on": false
+        },
+        "use_one_less_epoch": false
+      }
+    },
+    {
+      "id": "ndv2-fixed10ms-c2-s0.0390625-h14",
+      "params": {
+        "TopologyParams": {
+          "name": "NDv2",
+          "chassis": 2,
+          "chunk_size": 0.0390625
+        },
+        "InstanceParams": {
+          "collective": 1,
+          "num_chunks": 2,
+          "num_epochs": 14,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 3,
+          "switch_copy": true,
+          "switch_to_gpu_link_on": false,
+          "epoch_duration": 0.01
+        },
+        "use_one_less_epoch": false
+      }
+    }
+  ]
+}

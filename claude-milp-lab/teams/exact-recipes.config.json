@@ -1,0 +1,23 @@
+{
+  "rounds": 1,
+  "parallel_agents": 3,
+  "time_limit": 120,
+  "gap_limit": 0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "min_speedup": 1.05,
+  "max_slowdown": 2,
+  "no_improvement_patience": 1,
+  "mapping_repair_attempts": 0,
+  "claude": {
+    "model": "qwen3.8-flash",
+    "timeout_seconds": 150,
+    "max_turns": 3,
+    "max_budget_usd": 2,
+    "max_retries": 0,
+    "max_output_tokens": 4096
+  }
+}

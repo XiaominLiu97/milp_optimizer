@@ -1,0 +1,137 @@
+{
+  "train": [
+    {
+      "id": "mesh-h6",
+      "params": {
+        "TopologyParams": {
+          "name": "Mesh",
+          "chassis": 1,
+          "chunk_size": 0.0625,
+          "side_length": 3
+        },
+        "InstanceParams": {
+          "collective": 1,
+          "num_chunks": 1,
+          "num_epochs": 6,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 2,
+          "switch_copy": true,
+          "switch_to_gpu_link_on": false
+        },
+        "use_one_less_epoch": false
+      }
+    },
+    {
+      "id": "ndv2-h11",
+      "params": {
+        "TopologyParams": {
+          "name": "NDv2",
+          "chassis": 2,
+          "chunk_size": 0.0625
+        },
+        "InstanceParams": {
+          "collective": 1,
+          "num_chunks": 1,
+          "num_epochs": 11,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 2,
+          "switch_copy": true,
+          "switch_to_gpu_link_on": false
+        },
+        "use_one_less_epoch": false
+      }
+    }
+  ],
+  "validation": [
+    {
+      "id": "mesh-h7",
+      "params": {
+        "TopologyParams": {
+          "name": "Mesh",
+          "chassis": 1,
+          "chunk_size": 0.0625,
+          "side_length": 3
+        },
+        "InstanceParams": {
+          "collective": 1,
+          "num_chunks": 1,
+          "num_epochs": 7,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 2,
+          "switch_copy": true,
+          "switch_to_gpu_link_on": false
+        },
+        "use_one_less_epoch": false
+      }
+    },
+    {
+      "id": "ndv2-h11-early",
+      "params": {
+        "TopologyParams": {
+          "name": "NDv2",
+          "chassis": 2,
+          "chunk_size": 0.0625
+        },
+        "InstanceParams": {
+          "collective": 1,
+          "num_chunks": 1,
+          "num_epochs": 11,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 2,
+          "switch_copy": true,
+          "switch_to_gpu_link_on": false
+        },
+        "use_one_less_epoch": true
+      }
+    }
+  ],
+  "test": [
+    {
+      "id": "mesh-h10",
+      "params": {
+        "TopologyParams": {
+          "name": "Mesh",
+          "chassis": 1,
+          "chunk_size": 0.0625,
+          "side_length": 3
+        },
+        "InstanceParams": {
+          "collective": 1,
+          "num_chunks": 1,
+          "num_epochs": 10,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 2,
+          "switch_copy": true,
+          "switch_to_gpu_link_on": false
+        },
+        "use_one_less_epoch": false
+      }
+    },
+    {
+      "id": "ndv2-h14",
+      "params": {
+        "TopologyParams": {
+          "name": "NDv2",
+          "chassis": 2,
+          "chunk_size": 0.0625
+        },
+        "InstanceParams": {
+          "collective": 1,
+          "num_chunks": 1,
+          "num_epochs": 14,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 2,
+          "switch_copy": true,
+          "switch_to_gpu_link_on": false
+        },
+        "use_one_less_epoch": false
+      }
+    }
+  ]
+}

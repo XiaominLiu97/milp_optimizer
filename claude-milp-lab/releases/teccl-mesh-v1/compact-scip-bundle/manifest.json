@@ -1,0 +1,45 @@
+{
+  "format_version": 1,
+  "created_at_utc": "2026-12-08T01:16:28.360897+00:00",
+  "verification_scope": "empirical checks; not a parameter-domain equivalence certificate",
+  "metadata": {
+    "name": "experimental compact Mesh MILP, SCIP only",
+    "config": {
+      "gap_limit": 0,
+      "seeds": [
+        0
+      ]
+    }
+  },
+  "production_policy": {
+    "gap_limit": 0.0,
+    "seed": 0,
+    "seed_policy": "first configured benchmark seed; deterministic production default"
+  },
+  "specialization_module": null,
+  "runtime": {
+    "python": "3.10.12",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "packages": {
+      "pyscipopt": "6.3.0",
+      "jsonschema": "4.26.0"
+    },
+    "scip": "10.0.2",
+    "unpinned_packages": []
+  },
+  "sha256": {
+    "README.md": "4ddced1091752abaf7de309023007f0960afd7d5254d9148c353de92f2ab3350",
+    "candidate/domain.json": "a36904a4fb97f47d822c0fea7b2375364b8a31abe515f29727b4c2bd1045605d",
+    "candidate/mapping.py": "86be934120f2afae8c755066e38b92c73664efa0ffec21183b579fc51b331e6f",
+    "candidate/model.py": "8f8c8a675cd08eca812fb644e5a6a4da04e3036f5bae27f40a0ec1e215a3189a",
+    "candidate/settings.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "policy.json": "074aa387df32938123ad37c7060b6aab09cba2c64ac3dff7f796bec3e3b9fb81",
+    "reference/domain.json": "53142a019c196fa390464c6605563226ab0147703ea074f30b1788d5515e733a",
+    "reference/mapping.py": "e7dbaee15efa641225e1c6c881c16167da5c6c7cb0b89363a522d13fcbeccf59",
+    "reference/model.py": "b5cf320ae2fd664a0819f0c6c4ede392a088366ce9d11ef67dd31fd2dbd1ce9b",
+    "reference/settings.json": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f",
+    "requirements.txt": "36faecf66ea71ebd0395045db62e14a116017a0f80f27ab48e2c4c0f38baa5d7",
+    "runtime_worker.py": "df6554b8d7ac967ecdebc0cb6a752b5f0d5869a3d9bef0122ba8b4facb35577e",
+    "solve.py": "3a98b79ad3fe8b62fd1078bfd5bdc38f79cc2590698bb31822eb231ac67eb446"
+  }
+}

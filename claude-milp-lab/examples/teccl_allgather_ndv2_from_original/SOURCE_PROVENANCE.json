@@ -1,0 +1,35 @@
+{
+  "source_repository": "https://github.com/microsoft/TE-CCL",
+  "local_source": "D:\\teccl\\TE-CCL-main",
+  "source_files_sha256": {
+    "teccl/input_data.py": "2591e83139f25b70d81813cdbfc4b878385b39c2a76ebfd021ca8b075a28c890",
+    "teccl/scip_backend.py": "1ee7ba84993ee44a6f29b9f14ed0a2b5bdfae56b7d912ce554a9f173f8e0011d",
+    "teccl/topologies/topology.py": "c14b1d0321011d65d8f7ecdaf014111065f9e2df2b72e4f1cd32f3d2493ca9c5",
+    "teccl/topologies/mesh.py": "e7757c2a385cd4173b57d2b0ccefba7d09a2567803174463f73b3e97d50597e1",
+    "teccl/topologies/dgx1.py": "a20275dd8dba6e7073bc4ccee6449d3be87183347fe70c63e3b9a37c2be21650",
+    "teccl/topologies/ndv2.py": "26ddb1436b4894807f8b04658f0098695b9c144de0f872655c81d654f1551e54",
+    "teccl/topologies/dgx2.py": "b36373f2b23b60f9de0b902f49d330799cda1885c3ce9477d9dfdc0a0ec86e5b",
+    "teccl/solvers/base_formulation.py": "1ddede6066a7c1a04ae27e077ba599e916ae31314529d86f53f63f8c3566dfc4",
+    "teccl/solvers/allgather.py": "3d7f7c0ea69fda1961a4ad431df12765efb1d02041323b4a2a7fa24556290701"
+  },
+  "method": "AST extraction of original build-only methods; NumPy zero arrays replaced with equivalent nested lists; no constraint/objective rewriting",
+  "semantics": "explicit-horizon AllGather subproblem, not outer iterative makespan search",
+  "supported_objectives": [
+    1,
+    2,
+    3
+  ],
+  "unsupported": [
+    "A*",
+    "AlltoAll",
+    "previous-round buffers",
+    "automatic horizon",
+    "scheduler postprocessing",
+    "file warmstarts"
+  ],
+  "preserved_quirks": [
+    "Mesh +/-1 links cross row boundaries",
+    "NDv2 two-chassis node0 is a switch",
+    "DGX2 hardcoded two-chassis topology"
+  ]
+}

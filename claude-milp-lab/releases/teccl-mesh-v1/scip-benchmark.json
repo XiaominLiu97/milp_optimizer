@@ -1,0 +1,318 @@
+[
+  {
+    "chunks": 1,
+    "epochs": 7,
+    "checked": true,
+    "medians": {
+      "old": {
+        "ms": 591.1729810031829,
+        "scip_ms": 15.649
+      },
+      "compact": {
+        "ms": 504.88038600451546,
+        "scip_ms": 1.8639999999999999
+      }
+    },
+    "end_to_end_speedup": 1.1709169090159421,
+    "scip_speedup": 8.395386266094421,
+    "runs": [
+      {
+        "old": {
+          "ms": 622.9072330024792,
+          "scip_ms": 28.756,
+          "status": "optimal",
+          "verified_optimal": true,
+          "objective": -8200.0,
+          "variables": 518,
+          "constraints": 782
+        },
+        "compact": {
+          "ms": 504.88038600451546,
+          "scip_ms": 1.8639999999999999,
+          "status": "optimal",
+          "verified_optimal": true,
+          "objective": -8200.0,
+          "variables": 334,
+          "constraints": 416
+        }
+      },
+      {
+        "compact": {
+          "ms": 499.29545800114283,
+          "scip_ms": 1.8139999999999998,
+          "status": "optimal",
+          "verified_optimal": true,
+          "objective": -8200.0,
+          "variables": 334,
+          "constraints": 416
+        },
+        "old": {
+          "ms": 589.5048620004673,
+          "scip_ms": 15.469999999999999,
+          "status": "optimal",
+          "verified_optimal": true,
+          "objective": -8200.0,
+          "variables": 518,
+          "constraints": 782
+        }
+      },
+      {
+        "old": {
+          "ms": 591.1729810031829,
+          "scip_ms": 15.649,
+          "status": "optimal",
+          "verified_optimal": true,
+          "objective": -8200.0,
+          "variables": 518,
+          "constraints": 782
+        },
+        "compact": {
+          "ms": 507.3387940065004,
+          "scip_ms": 1.94,
+          "status": "optimal",
+          "verified_optimal": true,
+          "objective": -8200.0,
+          "variables": 334,
+          "constraints": 416
+        }
+      }
+    ]
+  },
+  {
+    "chunks": 2,
+    "epochs": 8,
+    "checked": true,
+    "medians": {
+      "old": {
+        "ms": 668.7390959996264,
+        "scip_ms": 88.26299999999999
+      },
+      "compact": {
+        "ms": 542.5392290053423,
+        "scip_ms": 32.889
+      }
+    },
+    "end_to_end_speedup": 1.2326096625780427,
+    "scip_speedup": 2.6836632308674626,
+    "runs": [
+      {
+        "compact": {
+          "ms": 542.5392290053423,
+          "scip_ms": 33.76,
+          "status": "optimal",
+          "verified_optimal": true,
+          "objective": -17400.0,
+          "variables": 760,
+          "constraints": 864
+        },
+        "old": {
+          "ms": 668.7390959996264,
+          "scip_ms": 90.678,
+          "status": "optimal",
+          "verified_optimal": true,
+          "objective": -17400.0,
+          "variables": 1184,
+          "constraints": 1704
+        }
+      },
+      {
+        "old": {
+          "ms": 687.6430259944755,
+          "scip_ms": 88.26299999999999,
+          "status": "optimal",
+          "verified_optimal": true,
+          "objective": -17400.0,
+          "variables": 1184,
+          "constraints": 1704
+        },
+        "compact": {
+          "ms": 533.8434369987226,
+          "scip_ms": 32.482,
+          "status": "optimal",
+          "verified_optimal": true,
+          "objective": -17400.0,
+          "variables": 760,
+          "constraints": 864
+        }
+      },
+      {
+        "compact": {
+          "ms": 548.8514930038946,
+          "scip_ms": 32.889,
+          "status": "optimal",
+          "verified_optimal": true,
+          "objective": -17400.0,
+          "variables": 760,
+          "constraints": 864
+        },
+        "old": {
+          "ms": 663.084505002189,
+          "scip_ms": 84.026,
+          "status": "optimal",
+          "verified_optimal": true,
+          "objective": -17400.0,
+          "variables": 1184,
+          "constraints": 1704
+        }
+      }
+    ]
+  },
+  {
+    "chunks": 3,
+    "epochs": 6,
+    "checked": true,
+    "medians": {
+      "old": {
+        "ms": 863.3673379954416,
+        "scip_ms": 254.83
+      },
+      "compact": {
+        "ms": 549.6553079938167,
+        "scip_ms": 34.329
+      }
+    },
+    "end_to_end_speedup": 1.5707432011284317,
+    "scip_speedup": 7.423169914649422,
+    "runs": [
+      {
+        "old": {
+          "ms": 863.3673379954416,
+          "scip_ms": 253.65299999999996,
+          "status": "optimal",
+          "verified_optimal": true,
+          "objective": -16600.0,
+          "variables": 1332,
+          "constraints": 1896
+        },
+        "compact": {
+          "ms": 548.2168339949567,
+          "scip_ms": 34.329,
+          "status": "optimal",
+          "verified_optimal": true,
+          "objective": -16600.0,
+          "variables": 864,
+          "constraints": 960
+        }
+      },
+      {
+        "compact": {
+          "ms": 549.6553079938167,
+          "scip_ms": 34.089,
+          "status": "optimal",
+          "verified_optimal": true,
+          "objective": -16600.0,
+          "variables": 864,
+          "constraints": 960
+        },
+        "old": {
+          "ms": 849.8641299956944,
+          "scip_ms": 254.83,
+          "status": "optimal",
+          "verified_optimal": true,
+          "objective": -16600.0,
+          "variables": 1332,
+          "constraints": 1896
+        }
+      },
+      {
+        "old": {
+          "ms": 865.5812780052656,
+          "scip_ms": 264.205,
+          "status": "optimal",
+          "verified_optimal": true,
+          "objective": -16600.0,
+          "variables": 1332,
+          "constraints": 1896
+        },
+        "compact": {
+          "ms": 562.9261969952495,
+          "scip_ms": 35.872,
+          "status": "optimal",
+          "verified_optimal": true,
+          "objective": -16600.0,
+          "variables": 864,
+          "constraints": 960
+        }
+      }
+    ]
+  },
+  {
+    "chunks": 4,
+    "epochs": 7,
+    "checked": true,
+    "medians": {
+      "old": {
+        "ms": 1317.6650180030265,
+        "scip_ms": 665.0459999999999
+      },
+      "compact": {
+        "ms": 1130.1086059975205,
+        "scip_ms": 561.682
+      }
+    },
+    "end_to_end_speedup": 1.1659631746985542,
+    "scip_speedup": 1.18402583668339,
+    "runs": [
+      {
+        "compact": {
+          "ms": 1130.1086059975205,
+          "scip_ms": 573.836,
+          "status": "optimal",
+          "verified_optimal": true,
+          "objective": -24000.0,
+          "variables": 1336,
+          "constraints": 1454
+        },
+        "old": {
+          "ms": 1315.580267997575,
+          "scip_ms": 662.327,
+          "status": "optimal",
+          "verified_optimal": true,
+          "objective": -24000.0,
+          "variables": 2072,
+          "constraints": 2918
+        }
+      },
+      {
+        "old": {
+          "ms": 1328.9171509968583,
+          "scip_ms": 696.3589999999999,
+          "status": "optimal",
+          "verified_optimal": true,
+          "objective": -24000.0,
+          "variables": 2072,
+          "constraints": 2918
+        },
+        "compact": {
+          "ms": 1197.2740460041678,
+          "scip_ms": 557.3159999999999,
+          "status": "optimal",
+          "verified_optimal": true,
+          "objective": -24000.0,
+          "variables": 1336,
+          "constraints": 1454
+        }
+      },
+      {
+        "compact": {
+          "ms": 1102.3417690012138,
+          "scip_ms": 561.682,
+          "status": "optimal",
+          "verified_optimal": true,
+          "objective": -24000.0,
+          "variables": 1336,
+          "constraints": 1454
+        },
+        "old": {
+          "ms": 1317.6650180030265,
+          "scip_ms": 665.0459999999999,
+          "status": "optimal",
+          "verified_optimal": true,
+          "objective": -24000.0,
+          "variables": 2072,
+          "constraints": 2918
+        }
+      }
+    ]
+  }
+]

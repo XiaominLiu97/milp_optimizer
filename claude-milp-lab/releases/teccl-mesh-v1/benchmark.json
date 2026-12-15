@@ -1,0 +1,693 @@
+{
+  "repetitions": 3,
+  "time_limit": 20,
+  "session_open_ms": 143.21227400068892,
+  "target": 100,
+  "inputs": [
+    {
+      "chunks": 1,
+      "epochs": 7,
+      "epoch_multiplier": 1,
+      "old_ms": 600.56198300299,
+      "new_ms": 0.4293340025469661,
+      "speedup": 1398.8223141895053,
+      "backend": "teccl_mesh_exact",
+      "checked": true,
+      "runs": [
+        {
+          "old": {
+            "ms": 691.9233200023882,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -8200.0,
+            "vars": 518,
+            "nodes": 1,
+            "backend": "SCIP",
+            "inner_solve_ms": 43.71,
+            "mapped_count": 518
+          },
+          "new": {
+            "ms": 0.4293340025469661,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -8200,
+            "vars": 518,
+            "nodes": 0,
+            "backend": "teccl_mesh_exact",
+            "inner_solve_ms": 0.1734489997033961,
+            "mapped_count": 518
+          },
+          "independent_original_scip_check": {
+            "ms": 419.34165400016354,
+            "passed": true,
+            "objective": -8200.0
+          }
+        },
+        {
+          "new": {
+            "ms": 0.46984399523353204,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -8200,
+            "vars": 518,
+            "nodes": 0,
+            "backend": "teccl_mesh_exact",
+            "inner_solve_ms": 0.15864099987084046,
+            "mapped_count": 518
+          },
+          "old": {
+            "ms": 600.56198300299,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -8200.0,
+            "vars": 518,
+            "nodes": 1,
+            "backend": "SCIP",
+            "inner_solve_ms": 29.991999999999997,
+            "mapped_count": 518
+          }
+        },
+        {
+          "old": {
+            "ms": 574.2264550062828,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -8200.0,
+            "vars": 518,
+            "nodes": 1,
+            "backend": "SCIP",
+            "inner_solve_ms": 16.191999999999997,
+            "mapped_count": 518
+          },
+          "new": {
+            "ms": 0.42356899939477444,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -8200,
+            "vars": 518,
+            "nodes": 0,
+            "backend": "teccl_mesh_exact",
+            "inner_solve_ms": 0.16327600314980373,
+            "mapped_count": 518
+          }
+        }
+      ]
+    },
+    {
+      "chunks": 2,
+      "epochs": 8,
+      "epoch_multiplier": 1,
+      "old_ms": 688.303912000265,
+      "new_ms": 0.5028400046285242,
+      "speedup": 1368.8328407934712,
+      "backend": "teccl_mesh_exact",
+      "checked": true,
+      "runs": [
+        {
+          "new": {
+            "ms": 0.5028400046285242,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -17400,
+            "vars": 1184,
+            "nodes": 0,
+            "backend": "teccl_mesh_exact",
+            "inner_solve_ms": 0.3102449991274625,
+            "mapped_count": 1184
+          },
+          "independent_original_scip_check": {
+            "ms": 29.06154100492131,
+            "passed": true,
+            "objective": -17400.0
+          },
+          "old": {
+            "ms": 679.7817159967963,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -17400.0,
+            "vars": 1184,
+            "nodes": 1,
+            "backend": "SCIP",
+            "inner_solve_ms": 95.72999999999999,
+            "mapped_count": 1184
+          }
+        },
+        {
+          "old": {
+            "ms": 690.4092609984218,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -17400.0,
+            "vars": 1184,
+            "nodes": 1,
+            "backend": "SCIP",
+            "inner_solve_ms": 89.056,
+            "mapped_count": 1184
+          },
+          "new": {
+            "ms": 0.5651070023304783,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -17400,
+            "vars": 1184,
+            "nodes": 0,
+            "backend": "teccl_mesh_exact",
+            "inner_solve_ms": 0.3061910028918646,
+            "mapped_count": 1184
+          }
+        },
+        {
+          "new": {
+            "ms": 0.4509509963099845,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -17400,
+            "vars": 1184,
+            "nodes": 0,
+            "backend": "teccl_mesh_exact",
+            "inner_solve_ms": 0.281127002381254,
+            "mapped_count": 1184
+          },
+          "old": {
+            "ms": 688.303912000265,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -17400.0,
+            "vars": 1184,
+            "nodes": 1,
+            "backend": "SCIP",
+            "inner_solve_ms": 89.67399999999999,
+            "mapped_count": 1184
+          }
+        }
+      ]
+    },
+    {
+      "chunks": 3,
+      "epochs": 6,
+      "epoch_multiplier": 1,
+      "old_ms": 859.2736620048527,
+      "new_ms": 0.6142439960967749,
+      "speedup": 1398.9125941240343,
+      "backend": "teccl_mesh_exact",
+      "checked": true,
+      "runs": [
+        {
+          "old": {
+            "ms": 875.4742889941554,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -16600.0,
+            "vars": 1332,
+            "nodes": 1,
+            "backend": "SCIP",
+            "inner_solve_ms": 256.7,
+            "mapped_count": 1332
+          },
+          "new": {
+            "ms": 0.6142439960967749,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -16600,
+            "vars": 1332,
+            "nodes": 0,
+            "backend": "teccl_mesh_exact",
+            "inner_solve_ms": 0.3487979993224144,
+            "mapped_count": 1332
+          },
+          "independent_original_scip_check": {
+            "ms": 30.645236998680048,
+            "passed": true,
+            "objective": -16600.0
+          }
+        },
+        {
+          "new": {
+            "ms": 0.5977090040687472,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -16600,
+            "vars": 1332,
+            "nodes": 0,
+            "backend": "teccl_mesh_exact",
+            "inner_solve_ms": 0.35784200008492917,
+            "mapped_count": 1332
+          },
+          "old": {
+            "ms": 856.478817993775,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -16600.0,
+            "vars": 1332,
+            "nodes": 1,
+            "backend": "SCIP",
+            "inner_solve_ms": 251.45499999999998,
+            "mapped_count": 1332
+          }
+        },
+        {
+          "old": {
+            "ms": 859.2736620048527,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -16600.0,
+            "vars": 1332,
+            "nodes": 1,
+            "backend": "SCIP",
+            "inner_solve_ms": 257.7,
+            "mapped_count": 1332
+          },
+          "new": {
+            "ms": 0.6163979996927083,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -16600,
+            "vars": 1332,
+            "nodes": 0,
+            "backend": "teccl_mesh_exact",
+            "inner_solve_ms": 0.35143100103596225,
+            "mapped_count": 1332
+          }
+        }
+      ]
+    },
+    {
+      "chunks": 3,
+      "epochs": 8,
+      "epoch_multiplier": 1,
+      "old_ms": 1177.3314109959756,
+      "new_ms": 0.7082160009304062,
+      "speedup": 1662.390301051201,
+      "backend": "teccl_mesh_exact",
+      "checked": true,
+      "runs": [
+        {
+          "new": {
+            "ms": 0.7082160009304062,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -23800,
+            "vars": 1776,
+            "nodes": 0,
+            "backend": "teccl_mesh_exact",
+            "inner_solve_ms": 0.5006970022805035,
+            "mapped_count": 1776
+          },
+          "independent_original_scip_check": {
+            "ms": 42.46181900089141,
+            "passed": true,
+            "objective": -23800.0
+          },
+          "old": {
+            "ms": 1192.8010529954918,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -23800.0,
+            "vars": 1776,
+            "nodes": 1,
+            "backend": "SCIP",
+            "inner_solve_ms": 579.217,
+            "mapped_count": 1776
+          }
+        },
+        {
+          "old": {
+            "ms": 1177.3314109959756,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -23800.0,
+            "vars": 1776,
+            "nodes": 1,
+            "backend": "SCIP",
+            "inner_solve_ms": 573.53,
+            "mapped_count": 1776
+          },
+          "new": {
+            "ms": 0.7662830030312762,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -23800,
+            "vars": 1776,
+            "nodes": 0,
+            "backend": "teccl_mesh_exact",
+            "inner_solve_ms": 0.4946569970343262,
+            "mapped_count": 1776
+          }
+        },
+        {
+          "new": {
+            "ms": 0.5849049994139932,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -23800,
+            "vars": 1776,
+            "nodes": 0,
+            "backend": "teccl_mesh_exact",
+            "inner_solve_ms": 0.3972590056946501,
+            "mapped_count": 1776
+          },
+          "old": {
+            "ms": 1176.033361996815,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -23800.0,
+            "vars": 1776,
+            "nodes": 1,
+            "backend": "SCIP",
+            "inner_solve_ms": 570.1149999999999,
+            "mapped_count": 1776
+          }
+        }
+      ]
+    },
+    {
+      "chunks": 4,
+      "epochs": 7,
+      "epoch_multiplier": 1,
+      "old_ms": 1310.4463479976403,
+      "new_ms": 0.7593929985887371,
+      "speedup": 1725.6497629461765,
+      "backend": "teccl_mesh_exact",
+      "checked": true,
+      "runs": [
+        {
+          "old": {
+            "ms": 1310.4463479976403,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -24000.0,
+            "vars": 2072,
+            "nodes": 1,
+            "backend": "SCIP",
+            "inner_solve_ms": 681.125,
+            "mapped_count": 2072
+          },
+          "new": {
+            "ms": 0.7515850011259317,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -24000,
+            "vars": 2072,
+            "nodes": 0,
+            "backend": "teccl_mesh_exact",
+            "inner_solve_ms": 0.48796999908518046,
+            "mapped_count": 2072
+          },
+          "independent_original_scip_check": {
+            "ms": 37.96067199436948,
+            "passed": true,
+            "objective": -24000.0
+          }
+        },
+        {
+          "new": {
+            "ms": 0.9264740001526661,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -24000,
+            "vars": 2072,
+            "nodes": 0,
+            "backend": "teccl_mesh_exact",
+            "inner_solve_ms": 0.5100759954075329,
+            "mapped_count": 2072
+          },
+          "old": {
+            "ms": 1290.344911001739,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -24000.0,
+            "vars": 2072,
+            "nodes": 1,
+            "backend": "SCIP",
+            "inner_solve_ms": 659.216,
+            "mapped_count": 2072
+          }
+        },
+        {
+          "old": {
+            "ms": 1337.2815280017676,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -24000.0,
+            "vars": 2072,
+            "nodes": 1,
+            "backend": "SCIP",
+            "inner_solve_ms": 675.7109999999999,
+            "mapped_count": 2072
+          },
+          "new": {
+            "ms": 0.7593929985887371,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -24000,
+            "vars": 2072,
+            "nodes": 0,
+            "backend": "teccl_mesh_exact",
+            "inner_solve_ms": 0.4908480041194707,
+            "mapped_count": 2072
+          }
+        }
+      ]
+    },
+    {
+      "chunks": 4,
+      "epochs": 9,
+      "epoch_multiplier": 1,
+      "old_ms": 1363.6142410032335,
+      "new_ms": 0.8495980000589043,
+      "speedup": 1605.0111239770945,
+      "backend": "teccl_mesh_exact",
+      "checked": true,
+      "runs": [
+        {
+          "new": {
+            "ms": 0.8495980000589043,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -33600,
+            "vars": 2664,
+            "nodes": 0,
+            "backend": "teccl_mesh_exact",
+            "inner_solve_ms": 0.6446159968618304,
+            "mapped_count": 2664
+          },
+          "independent_original_scip_check": {
+            "ms": 46.874530002241954,
+            "passed": true,
+            "objective": -33600.0
+          },
+          "old": {
+            "ms": 1324.280191998696,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -33600.0,
+            "vars": 2664,
+            "nodes": 1,
+            "backend": "SCIP",
+            "inner_solve_ms": 696.28,
+            "mapped_count": 2664
+          }
+        },
+        {
+          "old": {
+            "ms": 1363.6142410032335,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -33600.0,
+            "vars": 2664,
+            "nodes": 1,
+            "backend": "SCIP",
+            "inner_solve_ms": 704.743,
+            "mapped_count": 2664
+          },
+          "new": {
+            "ms": 0.9279459991375916,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -33600,
+            "vars": 2664,
+            "nodes": 0,
+            "backend": "teccl_mesh_exact",
+            "inner_solve_ms": 0.6324479982140474,
+            "mapped_count": 2664
+          }
+        },
+        {
+          "new": {
+            "ms": 0.761718001740519,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -33600,
+            "vars": 2664,
+            "nodes": 0,
+            "backend": "teccl_mesh_exact",
+            "inner_solve_ms": 0.562604000151623,
+            "mapped_count": 2664
+          },
+          "old": {
+            "ms": 1558.4886340002413,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -33600.0,
+            "vars": 2664,
+            "nodes": 1,
+            "backend": "SCIP",
+            "inner_solve_ms": 747.2529999999999,
+            "mapped_count": 2664
+          }
+        }
+      ]
+    },
+    {
+      "chunks": 1,
+      "epochs": 7,
+      "epoch_multiplier": 2,
+      "old_ms": 581.3323249967652,
+      "new_ms": 402.2139139997307,
+      "speedup": 1.44533121496427,
+      "backend": "SCIP",
+      "checked": true,
+      "runs": [
+        {
+          "old": {
+            "ms": 581.3323249967652,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -8200.0,
+            "vars": 518,
+            "nodes": 1,
+            "backend": "SCIP",
+            "inner_solve_ms": 14.978,
+            "mapped_count": 518
+          },
+          "new": {
+            "ms": 402.2139139997307,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -8200.0,
+            "vars": 518,
+            "nodes": 1,
+            "backend": "SCIP",
+            "inner_solve_ms": 15.201999999999998,
+            "mapped_count": 518
+          },
+          "independent_original_scip_check": {
+            "ms": 21.83981099369703,
+            "passed": true,
+            "objective": -8200.0
+          }
+        },
+        {
+          "new": {
+            "ms": 410.5064859977574,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -8200.0,
+            "vars": 518,
+            "nodes": 1,
+            "backend": "SCIP",
+            "inner_solve_ms": 14.681,
+            "mapped_count": 518
+          },
+          "old": {
+            "ms": 580.9530970000196,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -8200.0,
+            "vars": 518,
+            "nodes": 1,
+            "backend": "SCIP",
+            "inner_solve_ms": 14.456999999999999,
+            "mapped_count": 518
+          }
+        },
+        {
+          "old": {
+            "ms": 602.2853359972942,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -8200.0,
+            "vars": 518,
+            "nodes": 1,
+            "backend": "SCIP",
+            "inner_solve_ms": 16.2,
+            "mapped_count": 518
+          },
+          "new": {
+            "ms": 390.10952100215945,
+            "status": "optimal",
+            "verified_optimal": true,
+            "objective": -8200.0,
+            "vars": 518,
+            "nodes": 1,
+            "backend": "SCIP",
+            "inner_solve_ms": 14.655,
+            "mapped_count": 518
+          }
+        }
+      ]
+    }
+  ],
+  "comparison": "previous exported Python solve vs persistent no-cache specialized Python API, returns full variable map",
+  "cache": {
+    "hits": 0,
+    "misses": 21,
+    "entries": 0,
+    "bytes": 0
+  },
+  "family": {
+    "all_verified": true,
+    "geomean": 1520.0033362793476,
+    "minimum": 1368.8328407934712,
+    "all_meet_100x": true
+  },
+  "cold_cli": {
+    "case": [
+      2,
+      8,
+      1
+    ],
+    "runs": [
+      {
+        "old": {
+          "ms": 1004.624191999028,
+          "verified_optimal": true,
+          "objective": -17400.0
+        },
+        "new": {
+          "ms": 405.45499700237997,
+          "verified_optimal": true,
+          "objective": -17400
+        }
+      },
+      {
+        "new": {
+          "ms": 407.8460050004651,
+          "verified_optimal": true,
+          "objective": -17400
+        },
+        "old": {
+          "ms": 1017.4793859987403,
+          "verified_optimal": true,
+          "objective": -17400.0
+        }
+      },
+      {
+        "old": {
+          "ms": 1011.5072760017938,
+          "verified_optimal": true,
+          "objective": -17400.0
+        },
+        "new": {
+          "ms": 394.75978999689687,
+          "verified_optimal": true,
+          "objective": -17400
+        }
+      }
+    ],
+    "old_ms": 1011.5072760017938,
+    "new_ms": 405.45499700237997,
+    "comparable": true,
+    "speedup": 2.4947461086436094
+  }
+}

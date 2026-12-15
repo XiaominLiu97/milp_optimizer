@@ -1,0 +1,25 @@
+{
+  "TopologyParams": {
+    "name": "DGX1",
+    "chassis": 1,
+    "chunk_size": 0.0625,
+    "side_length": 3,
+    "latency_us": 20,
+    "link_overrides": [
+      {
+        "src": 0,
+        "dst": 1,
+        "latency_us": 500,
+        "bandwidth_GBps": 60
+      }
+    ]
+  },
+  "InstanceParams": {
+    "num_chunks": 1,
+    "num_epochs": 8,
+    "objective_type": 3,
+    "solution_method": 1,
+    "epoch_type": 3,
+    "epoch_duration": 0.0025
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "source_run": "/mnt/d/teccl/claude-milp-lab/runs/exact-team/20261209T040257Z-9a8b28e0",
+  "source": "real Claude Code formulation proposal, not manually patched",
+  "known_defect": "original-model verification rejects switch auxiliary mapping",
+  "action": "one mapping-only live agent repair, then full train/validation/new test gates",
+  "test_inputs": "Mesh h10 / NDv2 h14; input-disjoint from previous live test runs"
+}

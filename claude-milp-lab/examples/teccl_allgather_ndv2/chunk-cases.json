@@ -1,0 +1,10 @@
+{
+  "base": "params.json",
+  "description": "Offline design probes. Override TopologyParams.chunk_size (GB) and InstanceParams.num_chunks independently; inherit every other field. These cases are visible development examples, not held-out performance measurements.",
+  "cases": [
+    {"id": "reference", "chunk_size": 0.0625, "num_chunks": 1},
+    {"id": "size-only", "chunk_size": 0.03125, "num_chunks": 1},
+    {"id": "count-only", "chunk_size": 0.0625, "num_chunks": 2},
+    {"id": "joint", "chunk_size": 0.03125, "num_chunks": 2}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "source": "examples/teccl_allgather",
+  "source_hashes": {
+    "domain.json": "a36904a4fb97f47d822c0fea7b2375364b8a31abe515f29727b4c2bd1045605d",
+    "mapping.py": "0a8ed60e3900e96d7fb309299a3d5176b617f5c7bfd5a44fd28787f6c5e94f0b",
+    "model.py": "22b2e936936e04057b919dbec4cf8895363572ef6c498cff5497f6d87659a4d4",
+    "settings.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+  },
+  "purpose": "Recovery from a pinned real agent proposal; see RECOVERY_PROVENANCE.json",
+  "previously_seen_family": true,
+  "holdout_scope": "Input-disjoint within this experiment; not an unseen-topology generalization claim",
+  "reference_semantics": "Original switch 0, 15 endpoints, 210 nonlocal demands per chunk on NDv2 chassis=2"
+}

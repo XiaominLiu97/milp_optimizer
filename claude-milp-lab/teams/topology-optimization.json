@@ -1,0 +1,336 @@
+{
+  "version": 1,
+  "name": "TECCL 按拓扑隔离的精确优化团队",
+  "nodes": [
+    {
+      "id": "diagnostic",
+      "label": "诊断与实验设计",
+      "role": "diagnostic",
+      "enabled": true,
+      "prompt": "Read frozen semantics and measured train rows. Separate build, presolve, first incumbent, proof, mapping and wall time. Rank falsifiable hypotheses. Identify applicable max projection and fixed-min rules; protect switch symmetry and copy branches. Return a concrete next experiment with completion criteria, no files. Read prior history before proposing again. Use training evidence only. Do not request held-out instances or measurements. Preserve correctness throughout the original parameter domain.",
+      "reference": "# 拓扑隔离实验的方法论\n\n本参考仅提供通用数学规则和优化流程，不注入其他拓扑的历史实测、历史候选代码或缓存解。适用的整个输入域仍由原始源码和 schema 定义；源码包含其他拓扑构造函数，不能声称完全没见过它们的结构。\n\n## 数据边界\n\n提案和审查只接收训练实例及其测量。验证集由控制器选择候选，详细测量和失败实例不反馈给提案 agent；选中的候选仍构成间接验证反馈。最终测试在选定候选后进行，结果不得触发继续优化。reporter 可以解释最终验收。未看到其他拓扑的运行数据，不代表变换只需对训练拓扑正确。\n\n## MILP 流程\n\n先读 `diagnostic.mapping_contract`：它来自冻结原模型的训练解，只提供名称、数量和索引范围，不提供答案值。各维范围不能当作笛卡尔积：逐个核对原模型创建变量的分支。`buffer_s_i_c_k` 的四个索引与 `flow_s_i_j_c_k` 的五个索引分别解析；按实际 buffer 名枚举候选辅助变量，再按原分支筛选。完成条件是名称集合、数值、目标和原约束全部通过。\n\n修复由控制器最多调用三次；每次只修改 mapping.py，接收最新源码和最新训练错误。重复内容停止。修复成功后仍需独立审查；只有训练校验和审查都通过的候选才能被下游继承。修复失败时保留证据，SCIP 路径回退到本轮开始时已验证的 champion。\n\n独立审查的反例也进入同一个三次预算：检查 `diagnostic.independent_review`，修复后重新做训练校验与审查；审查批准之前不结束修复。若反例要求改动 formulation，当前 mapping-only 修复应拒绝并回退，另轮提出新模型。\n\n运行时接口：加载器在模块加载期间支持同目录导入。需要原拓扑元数据时，在 mapping.py 顶层 `from model import describe`，再由 `describe(params)['switch_indices']` 获取真实交换节点；保留原 describe 和构造函数。不要把 buffer 是否存在当作节点类型，所有节点都创建 buffer。该辅助函数只构造元数据而不求解；开销仍计入映射耗时。\n\n1. 冻结原目标、可行域、变量域和所有拓扑分支，区分建模成本与证明成本。\n2. 从实际编码识别一个可证明的局部变换，写出原解投影和新解提升。审查实际 SCIP 变量类型，不从变量声明猜测 indicator 的存在。\n3. 只用于上界的 `a=max(f_i), a<=b` 可以投影成每个 `f_i<=b`，恢复 `a=max(f_i)`。前提是原辅助量无其他用途、边界允许该恢复。`b=1,f1=f2=1` 的合法复制反例要求保留逐出流上界，不能改成流量求和。\n4. `incoming=max(outgoing)` 的等式分支、非复制节点的求和分支不能套用上述投影。原封不动保留未证明的分支。第一轮只做 max 上界投影；固定为一的 min、TOTAL_DEMAND 等其他变换保留到独立实验。\n5. 映射从实际 buffer/flow 名称恢复索引与 max 值；开关和节点类型由完整拓扑构造过程决定，不能根据 incumbent 值猜测。保留未消除变量，严格匹配原始变量名称集合。\n6. 在训练集上做目标、可行性、最优性和耗时差分；失败后只利用训练证据修复。控制器在不同拓扑上独立验证。精度、Gap、种子、预算与线程保持一致。\n\n## SCIP backend 流程\n\n读取 `upstream_fallback` 时，将提供的 champion 作为独立优化起点。参数与 backend 各自试验，不继承被拒绝代码；下游成果仍须通过原模型校验、独立审查、验证选择和最终测试。模型调用成功、正确性通过、性能晋级是三个不同状态。\n\n1. 读当前版本和实际 SCIP 日志，分离 presolve、首次可行解、界改进、证明与完整进程耗时。\n2. 参数 agent 每次提出一个稀疏、可归因且版本有效的假设；执行真实训练试验，未改善返回 no-change。不能改变预算、精度、随机种子、线程或停止条件。\n3. backend agent 核对 configure 生命周期和起始解来源。只有输入契约允许且生产环境可获得的初始解才可使用；必须完整赋值、原模型可行性检查，再交入解池。构造及检查成本计入端到端耗时。\n4. 热启动只是提供 incumbent，SCIP 仍必须执行完整精确搜索。不可硬编码答案、固定全局变量、用启发式替代 MILP，或在 configure 中提前 optimize。没有合法 start 来源时返回有依据的 no-change。\n5. 验证有效、无效和缺失 start 的行为，并分别报告 cold/warm 数据。两边都证明最优才计算完成时间提速，超时行单列。\n\n## 独立审查与报告\n\nverifier 检查所有变换分支和完整变量映射，不因训练求解成功就批准整个输入域。区分 agent 审查与机械校验。reporter 报告数据划分、最终选择、失败与无改动；不把训练收益称为跨拓扑泛化结果，不把超时当作已完成时间，不保证达到指定倍数。\n",
+      "skills": [],
+      "tuning_mode": "parameters",
+      "ldst": {
+        "trials": 2,
+        "max_edits": 2
+      },
+      "evolution": {
+        "generations": 2,
+        "population_size": 2,
+        "islands": 2,
+        "repair_attempts": 1
+      },
+      "upstream_failure_policy": "skip",
+      "workspace": "diagnostic",
+      "model": "",
+      "context": [
+        "sources",
+        "original_sources",
+        "candidate_sources",
+        "instances",
+        "measurements",
+        "reference_measurements",
+        "diagnostic",
+        "history",
+        "upstream",
+        "proposal",
+        "objective",
+        "solver_versions",
+        "release",
+        "reference_material",
+        "loop_state"
+      ],
+      "source_files": [
+        "domain.json",
+        "mapping.py",
+        "model.py",
+        "settings.json",
+        "solver.py"
+      ],
+      "depends_on": [],
+      "base_from": "champion",
+      "position": {
+        "x": 80,
+        "y": 180
+      }
+    },
+    {
+      "id": "milp_projection",
+      "label": "MILP 等价重构",
+      "role": "formulation",
+      "enabled": true,
+      "prompt": "Apply only the mathematically verified upper-bound max projection this round. Replace aux=max(outgoing), b>=aux by one b>=flow per outgoing arc for ordinary nodes and nonsymmetric copying switches. Keep symmetric equality, no-copy sum branches, fixed-min and TOTAL_DEMAND unchanged. Prove projection and lifting; b=1,f1=f2=1 must remain legal. Reconstruct eliminated auxiliaries from actual solved flows and buffer indices, identifying switch semantics from the complete original topology constructor. Do not guess node counts or infer switches from solution values. Use concise source edits and a complete mapping. No historical seed, no held-out measurements. Code must be valid throughout the declared parameter domain, not specialized to the supplied training topology. Read diagnostic.mapping_contract for observed original variable names and distinct index ranges. Enumerate (s,i,c,k) from actual buffer names; parse flow as (s,i,j,c,k). Create an auxiliary only when the original node_constraint_helper creates it. Use the existing describe(params) helper for switch_indices; import describe from model at module scope in mapping.py. The loader supports sibling imports during module loading. Keep original topology/describe helpers unchanged. For removed upper-bound max auxiliaries compute max of outgoing flows with zero for absent arcs. Trace original constructor branches for switch membership. Retain all untouched branch variables. Before returning, trace each index and comprehension variable through the complete mapping function.",
+      "reference": "# 拓扑隔离实验的方法论\n\n本参考仅提供通用数学规则和优化流程，不注入其他拓扑的历史实测、历史候选代码或缓存解。适用的整个输入域仍由原始源码和 schema 定义；源码包含其他拓扑构造函数，不能声称完全没见过它们的结构。\n\n## 数据边界\n\n提案和审查只接收训练实例及其测量。验证集由控制器选择候选，详细测量和失败实例不反馈给提案 agent；选中的候选仍构成间接验证反馈。最终测试在选定候选后进行，结果不得触发继续优化。reporter 可以解释最终验收。未看到其他拓扑的运行数据，不代表变换只需对训练拓扑正确。\n\n## MILP 流程\n\n先读 `diagnostic.mapping_contract`：它来自冻结原模型的训练解，只提供名称、数量和索引范围，不提供答案值。各维范围不能当作笛卡尔积：逐个核对原模型创建变量的分支。`buffer_s_i_c_k` 的四个索引与 `flow_s_i_j_c_k` 的五个索引分别解析；按实际 buffer 名枚举候选辅助变量，再按原分支筛选。完成条件是名称集合、数值、目标和原约束全部通过。\n\n修复由控制器最多调用三次；每次只修改 mapping.py，接收最新源码和最新训练错误。重复内容停止。修复成功后仍需独立审查；只有训练校验和审查都通过的候选才能被下游继承。修复失败时保留证据，SCIP 路径回退到本轮开始时已验证的 champion。\n\n独立审查的反例也进入同一个三次预算：检查 `diagnostic.independent_review`，修复后重新做训练校验与审查；审查批准之前不结束修复。若反例要求改动 formulation，当前 mapping-only 修复应拒绝并回退，另轮提出新模型。\n\n运行时接口：加载器在模块加载期间支持同目录导入。需要原拓扑元数据时，在 mapping.py 顶层 `from model import describe`，再由 `describe(params)['switch_indices']` 获取真实交换节点；保留原 describe 和构造函数。不要把 buffer 是否存在当作节点类型，所有节点都创建 buffer。该辅助函数只构造元数据而不求解；开销仍计入映射耗时。\n\n1. 冻结原目标、可行域、变量域和所有拓扑分支，区分建模成本与证明成本。\n2. 从实际编码识别一个可证明的局部变换，写出原解投影和新解提升。审查实际 SCIP 变量类型，不从变量声明猜测 indicator 的存在。\n3. 只用于上界的 `a=max(f_i), a<=b` 可以投影成每个 `f_i<=b`，恢复 `a=max(f_i)`。前提是原辅助量无其他用途、边界允许该恢复。`b=1,f1=f2=1` 的合法复制反例要求保留逐出流上界，不能改成流量求和。\n4. `incoming=max(outgoing)` 的等式分支、非复制节点的求和分支不能套用上述投影。原封不动保留未证明的分支。第一轮只做 max 上界投影；固定为一的 min、TOTAL_DEMAND 等其他变换保留到独立实验。\n5. 映射从实际 buffer/flow 名称恢复索引与 max 值；开关和节点类型由完整拓扑构造过程决定，不能根据 incumbent 值猜测。保留未消除变量，严格匹配原始变量名称集合。\n6. 在训练集上做目标、可行性、最优性和耗时差分；失败后只利用训练证据修复。控制器在不同拓扑上独立验证。精度、Gap、种子、预算与线程保持一致。\n\n## SCIP backend 流程\n\n读取 `upstream_fallback` 时，将提供的 champion 作为独立优化起点。参数与 backend 各自试验，不继承被拒绝代码；下游成果仍须通过原模型校验、独立审查、验证选择和最终测试。模型调用成功、正确性通过、性能晋级是三个不同状态。\n\n1. 读当前版本和实际 SCIP 日志，分离 presolve、首次可行解、界改进、证明与完整进程耗时。\n2. 参数 agent 每次提出一个稀疏、可归因且版本有效的假设；执行真实训练试验，未改善返回 no-change。不能改变预算、精度、随机种子、线程或停止条件。\n3. backend agent 核对 configure 生命周期和起始解来源。只有输入契约允许且生产环境可获得的初始解才可使用；必须完整赋值、原模型可行性检查，再交入解池。构造及检查成本计入端到端耗时。\n4. 热启动只是提供 incumbent，SCIP 仍必须执行完整精确搜索。不可硬编码答案、固定全局变量、用启发式替代 MILP，或在 configure 中提前 optimize。没有合法 start 来源时返回有依据的 no-change。\n5. 验证有效、无效和缺失 start 的行为，并分别报告 cold/warm 数据。两边都证明最优才计算完成时间提速，超时行单列。\n\n## 独立审查与报告\n\nverifier 检查所有变换分支和完整变量映射，不因训练求解成功就批准整个输入域。区分 agent 审查与机械校验。reporter 报告数据划分、最终选择、失败与无改动；不把训练收益称为跨拓扑泛化结果，不把超时当作已完成时间，不保证达到指定倍数。\n",
+      "skills": [],
+      "tuning_mode": "parameters",
+      "ldst": {
+        "trials": 2,
+        "max_edits": 2
+      },
+      "evolution": {
+        "generations": 2,
+        "population_size": 2,
+        "islands": 2,
+        "repair_attempts": 1
+      },
+      "upstream_failure_policy": "skip",
+      "workspace": "milp_projection",
+      "model": "",
+      "context": [
+        "sources",
+        "original_sources",
+        "candidate_sources",
+        "instances",
+        "measurements",
+        "reference_measurements",
+        "diagnostic",
+        "history",
+        "upstream",
+        "proposal",
+        "objective",
+        "solver_versions",
+        "release",
+        "reference_material",
+        "loop_state"
+      ],
+      "source_files": [
+        "domain.json",
+        "mapping.py",
+        "model.py",
+        "settings.json",
+        "solver.py"
+      ],
+      "depends_on": [
+        "diagnostic"
+      ],
+      "base_from": "champion",
+      "position": {
+        "x": 330,
+        "y": 180
+      }
+    },
+    {
+      "id": "scip_parameters",
+      "label": "SCIP 日志驱动调优",
+      "role": "tuning",
+      "enabled": true,
+      "prompt": "Follow the SCIP methodology and the supplied LDST phase. Inspect the inherited formulation measurements; propose a sparse version-valid settings change tied to a specific bottleneck. Test one hypothesis per trial, use measured rejection feedback, and retain default settings when unsupported. Never change budgets, precision, seeds, threads or stop-on-first-solution behavior. Return settings.json only. Use training evidence only. Do not request held-out instances or measurements. Preserve correctness throughout the original parameter domain. If upstream_fallback is present, optimize the supplied verified champion independently. Use its source and measurements as the base; explain no-change when no supported improvement exists.",
+      "reference": "# 拓扑隔离实验的方法论\n\n本参考仅提供通用数学规则和优化流程，不注入其他拓扑的历史实测、历史候选代码或缓存解。适用的整个输入域仍由原始源码和 schema 定义；源码包含其他拓扑构造函数，不能声称完全没见过它们的结构。\n\n## 数据边界\n\n提案和审查只接收训练实例及其测量。验证集由控制器选择候选，详细测量和失败实例不反馈给提案 agent；选中的候选仍构成间接验证反馈。最终测试在选定候选后进行，结果不得触发继续优化。reporter 可以解释最终验收。未看到其他拓扑的运行数据，不代表变换只需对训练拓扑正确。\n\n## MILP 流程\n\n先读 `diagnostic.mapping_contract`：它来自冻结原模型的训练解，只提供名称、数量和索引范围，不提供答案值。各维范围不能当作笛卡尔积：逐个核对原模型创建变量的分支。`buffer_s_i_c_k` 的四个索引与 `flow_s_i_j_c_k` 的五个索引分别解析；按实际 buffer 名枚举候选辅助变量，再按原分支筛选。完成条件是名称集合、数值、目标和原约束全部通过。\n\n修复由控制器最多调用三次；每次只修改 mapping.py，接收最新源码和最新训练错误。重复内容停止。修复成功后仍需独立审查；只有训练校验和审查都通过的候选才能被下游继承。修复失败时保留证据，SCIP 路径回退到本轮开始时已验证的 champion。\n\n独立审查的反例也进入同一个三次预算：检查 `diagnostic.independent_review`，修复后重新做训练校验与审查；审查批准之前不结束修复。若反例要求改动 formulation，当前 mapping-only 修复应拒绝并回退，另轮提出新模型。\n\n运行时接口：加载器在模块加载期间支持同目录导入。需要原拓扑元数据时，在 mapping.py 顶层 `from model import describe`，再由 `describe(params)['switch_indices']` 获取真实交换节点；保留原 describe 和构造函数。不要把 buffer 是否存在当作节点类型，所有节点都创建 buffer。该辅助函数只构造元数据而不求解；开销仍计入映射耗时。\n\n1. 冻结原目标、可行域、变量域和所有拓扑分支，区分建模成本与证明成本。\n2. 从实际编码识别一个可证明的局部变换，写出原解投影和新解提升。审查实际 SCIP 变量类型，不从变量声明猜测 indicator 的存在。\n3. 只用于上界的 `a=max(f_i), a<=b` 可以投影成每个 `f_i<=b`，恢复 `a=max(f_i)`。前提是原辅助量无其他用途、边界允许该恢复。`b=1,f1=f2=1` 的合法复制反例要求保留逐出流上界，不能改成流量求和。\n4. `incoming=max(outgoing)` 的等式分支、非复制节点的求和分支不能套用上述投影。原封不动保留未证明的分支。第一轮只做 max 上界投影；固定为一的 min、TOTAL_DEMAND 等其他变换保留到独立实验。\n5. 映射从实际 buffer/flow 名称恢复索引与 max 值；开关和节点类型由完整拓扑构造过程决定，不能根据 incumbent 值猜测。保留未消除变量，严格匹配原始变量名称集合。\n6. 在训练集上做目标、可行性、最优性和耗时差分；失败后只利用训练证据修复。控制器在不同拓扑上独立验证。精度、Gap、种子、预算与线程保持一致。\n\n## SCIP backend 流程\n\n读取 `upstream_fallback` 时，将提供的 champion 作为独立优化起点。参数与 backend 各自试验，不继承被拒绝代码；下游成果仍须通过原模型校验、独立审查、验证选择和最终测试。模型调用成功、正确性通过、性能晋级是三个不同状态。\n\n1. 读当前版本和实际 SCIP 日志，分离 presolve、首次可行解、界改进、证明与完整进程耗时。\n2. 参数 agent 每次提出一个稀疏、可归因且版本有效的假设；执行真实训练试验，未改善返回 no-change。不能改变预算、精度、随机种子、线程或停止条件。\n3. backend agent 核对 configure 生命周期和起始解来源。只有输入契约允许且生产环境可获得的初始解才可使用；必须完整赋值、原模型可行性检查，再交入解池。构造及检查成本计入端到端耗时。\n4. 热启动只是提供 incumbent，SCIP 仍必须执行完整精确搜索。不可硬编码答案、固定全局变量、用启发式替代 MILP，或在 configure 中提前 optimize。没有合法 start 来源时返回有依据的 no-change。\n5. 验证有效、无效和缺失 start 的行为，并分别报告 cold/warm 数据。两边都证明最优才计算完成时间提速，超时行单列。\n\n## 独立审查与报告\n\nverifier 检查所有变换分支和完整变量映射，不因训练求解成功就批准整个输入域。区分 agent 审查与机械校验。reporter 报告数据划分、最终选择、失败与无改动；不把训练收益称为跨拓扑泛化结果，不把超时当作已完成时间，不保证达到指定倍数。\n",
+      "skills": [],
+      "tuning_mode": "ldst",
+      "ldst": {
+        "trials": 2,
+        "max_edits": 2
+      },
+      "evolution": {
+        "generations": 2,
+        "population_size": 2,
+        "islands": 2,
+        "repair_attempts": 1
+      },
+      "upstream_failure_policy": "champion",
+      "workspace": "scip_parameters",
+      "model": "",
+      "context": [
+        "sources",
+        "original_sources",
+        "candidate_sources",
+        "instances",
+        "measurements",
+        "reference_measurements",
+        "diagnostic",
+        "history",
+        "upstream",
+        "proposal",
+        "objective",
+        "solver_versions",
+        "release",
+        "reference_material",
+        "loop_state"
+      ],
+      "source_files": [
+        "domain.json",
+        "mapping.py",
+        "model.py",
+        "settings.json",
+        "solver.py"
+      ],
+      "depends_on": [
+        "milp_projection"
+      ],
+      "base_from": "milp_projection",
+      "position": {
+        "x": 580,
+        "y": 180
+      }
+    },
+    {
+      "id": "scip_backend",
+      "label": "SCIP 接口与热启动",
+      "role": "heuristic",
+      "enabled": true,
+      "prompt": "This is an exact SCIP backend agent; the internal heuristic role is only the solver.py file permission. Follow the SCIP methodology. Audit configure lifecycle, original-variable access and warm-start provenance. A feasible start is only an incumbent; full SCIP search must continue. Propose solver.py only when this params contract supplies a lawful production source or an algorithm with counted construction cost. Do not invent file access, cache a benchmark answer, call optimize, or fix global variables. If the supplied contract has no usable start and no supported improvement, return approve=true and files=[], describing the missing precondition and next measurable experiment. Avoid generic parameter changes reserved for scip_parameters. Use training evidence only. Do not request held-out instances or measurements. Preserve correctness throughout the original parameter domain. If upstream_fallback is present, optimize the supplied verified champion independently. Use its source and measurements as the base; explain no-change when no supported improvement exists.",
+      "reference": "# 拓扑隔离实验的方法论\n\n本参考仅提供通用数学规则和优化流程，不注入其他拓扑的历史实测、历史候选代码或缓存解。适用的整个输入域仍由原始源码和 schema 定义；源码包含其他拓扑构造函数，不能声称完全没见过它们的结构。\n\n## 数据边界\n\n提案和审查只接收训练实例及其测量。验证集由控制器选择候选，详细测量和失败实例不反馈给提案 agent；选中的候选仍构成间接验证反馈。最终测试在选定候选后进行，结果不得触发继续优化。reporter 可以解释最终验收。未看到其他拓扑的运行数据，不代表变换只需对训练拓扑正确。\n\n## MILP 流程\n\n先读 `diagnostic.mapping_contract`：它来自冻结原模型的训练解，只提供名称、数量和索引范围，不提供答案值。各维范围不能当作笛卡尔积：逐个核对原模型创建变量的分支。`buffer_s_i_c_k` 的四个索引与 `flow_s_i_j_c_k` 的五个索引分别解析；按实际 buffer 名枚举候选辅助变量，再按原分支筛选。完成条件是名称集合、数值、目标和原约束全部通过。\n\n修复由控制器最多调用三次；每次只修改 mapping.py，接收最新源码和最新训练错误。重复内容停止。修复成功后仍需独立审查；只有训练校验和审查都通过的候选才能被下游继承。修复失败时保留证据，SCIP 路径回退到本轮开始时已验证的 champion。\n\n独立审查的反例也进入同一个三次预算：检查 `diagnostic.independent_review`，修复后重新做训练校验与审查；审查批准之前不结束修复。若反例要求改动 formulation，当前 mapping-only 修复应拒绝并回退，另轮提出新模型。\n\n运行时接口：加载器在模块加载期间支持同目录导入。需要原拓扑元数据时，在 mapping.py 顶层 `from model import describe`，再由 `describe(params)['switch_indices']` 获取真实交换节点；保留原 describe 和构造函数。不要把 buffer 是否存在当作节点类型，所有节点都创建 buffer。该辅助函数只构造元数据而不求解；开销仍计入映射耗时。\n\n1. 冻结原目标、可行域、变量域和所有拓扑分支，区分建模成本与证明成本。\n2. 从实际编码识别一个可证明的局部变换，写出原解投影和新解提升。审查实际 SCIP 变量类型，不从变量声明猜测 indicator 的存在。\n3. 只用于上界的 `a=max(f_i), a<=b` 可以投影成每个 `f_i<=b`，恢复 `a=max(f_i)`。前提是原辅助量无其他用途、边界允许该恢复。`b=1,f1=f2=1` 的合法复制反例要求保留逐出流上界，不能改成流量求和。\n4. `incoming=max(outgoing)` 的等式分支、非复制节点的求和分支不能套用上述投影。原封不动保留未证明的分支。第一轮只做 max 上界投影；固定为一的 min、TOTAL_DEMAND 等其他变换保留到独立实验。\n5. 映射从实际 buffer/flow 名称恢复索引与 max 值；开关和节点类型由完整拓扑构造过程决定，不能根据 incumbent 值猜测。保留未消除变量，严格匹配原始变量名称集合。\n6. 在训练集上做目标、可行性、最优性和耗时差分；失败后只利用训练证据修复。控制器在不同拓扑上独立验证。精度、Gap、种子、预算与线程保持一致。\n\n## SCIP backend 流程\n\n读取 `upstream_fallback` 时，将提供的 champion 作为独立优化起点。参数与 backend 各自试验，不继承被拒绝代码；下游成果仍须通过原模型校验、独立审查、验证选择和最终测试。模型调用成功、正确性通过、性能晋级是三个不同状态。\n\n1. 读当前版本和实际 SCIP 日志，分离 presolve、首次可行解、界改进、证明与完整进程耗时。\n2. 参数 agent 每次提出一个稀疏、可归因且版本有效的假设；执行真实训练试验，未改善返回 no-change。不能改变预算、精度、随机种子、线程或停止条件。\n3. backend agent 核对 configure 生命周期和起始解来源。只有输入契约允许且生产环境可获得的初始解才可使用；必须完整赋值、原模型可行性检查，再交入解池。构造及检查成本计入端到端耗时。\n4. 热启动只是提供 incumbent，SCIP 仍必须执行完整精确搜索。不可硬编码答案、固定全局变量、用启发式替代 MILP，或在 configure 中提前 optimize。没有合法 start 来源时返回有依据的 no-change。\n5. 验证有效、无效和缺失 start 的行为，并分别报告 cold/warm 数据。两边都证明最优才计算完成时间提速，超时行单列。\n\n## 独立审查与报告\n\nverifier 检查所有变换分支和完整变量映射，不因训练求解成功就批准整个输入域。区分 agent 审查与机械校验。reporter 报告数据划分、最终选择、失败与无改动；不把训练收益称为跨拓扑泛化结果，不把超时当作已完成时间，不保证达到指定倍数。\n",
+      "skills": [],
+      "tuning_mode": "parameters",
+      "ldst": {
+        "trials": 2,
+        "max_edits": 2
+      },
+      "evolution": {
+        "generations": 2,
+        "population_size": 2,
+        "islands": 2,
+        "repair_attempts": 1
+      },
+      "upstream_failure_policy": "champion",
+      "workspace": "scip_backend",
+      "model": "",
+      "context": [
+        "sources",
+        "original_sources",
+        "candidate_sources",
+        "instances",
+        "measurements",
+        "reference_measurements",
+        "diagnostic",
+        "history",
+        "upstream",
+        "proposal",
+        "objective",
+        "solver_versions",
+        "release",
+        "reference_material",
+        "loop_state"
+      ],
+      "source_files": [
+        "domain.json",
+        "mapping.py",
+        "model.py",
+        "settings.json",
+        "solver.py"
+      ],
+      "depends_on": [
+        "milp_projection"
+      ],
+      "base_from": "milp_projection",
+      "position": {
+        "x": 830,
+        "y": 180
+      }
+    },
+    {
+      "id": "verifier",
+      "label": "独立等价性验证",
+      "role": "verifier",
+      "enabled": true,
+      "prompt": "Independently check every transformed branch, both projection and lifting, original-variable completeness, original objective, parameter domain and exact search. Inspect mapping against absent flow variables and switched/no-copy/symmetric cases. Search for a counterexample. Verify that measured statuses and comparison eligibility match the claim. Reject unsupported claims with actionable proof or mapping obligations; empirical tests alone are not a formal equivalence proof. No files. Use training evidence only. Do not request held-out instances or measurements. Preserve correctness throughout the original parameter domain.",
+      "reference": "# 拓扑隔离实验的方法论\n\n本参考仅提供通用数学规则和优化流程，不注入其他拓扑的历史实测、历史候选代码或缓存解。适用的整个输入域仍由原始源码和 schema 定义；源码包含其他拓扑构造函数，不能声称完全没见过它们的结构。\n\n## 数据边界\n\n提案和审查只接收训练实例及其测量。验证集由控制器选择候选，详细测量和失败实例不反馈给提案 agent；选中的候选仍构成间接验证反馈。最终测试在选定候选后进行，结果不得触发继续优化。reporter 可以解释最终验收。未看到其他拓扑的运行数据，不代表变换只需对训练拓扑正确。\n\n## MILP 流程\n\n先读 `diagnostic.mapping_contract`：它来自冻结原模型的训练解，只提供名称、数量和索引范围，不提供答案值。各维范围不能当作笛卡尔积：逐个核对原模型创建变量的分支。`buffer_s_i_c_k` 的四个索引与 `flow_s_i_j_c_k` 的五个索引分别解析；按实际 buffer 名枚举候选辅助变量，再按原分支筛选。完成条件是名称集合、数值、目标和原约束全部通过。\n\n修复由控制器最多调用三次；每次只修改 mapping.py，接收最新源码和最新训练错误。重复内容停止。修复成功后仍需独立审查；只有训练校验和审查都通过的候选才能被下游继承。修复失败时保留证据，SCIP 路径回退到本轮开始时已验证的 champion。\n\n独立审查的反例也进入同一个三次预算：检查 `diagnostic.independent_review`，修复后重新做训练校验与审查；审查批准之前不结束修复。若反例要求改动 formulation，当前 mapping-only 修复应拒绝并回退，另轮提出新模型。\n\n运行时接口：加载器在模块加载期间支持同目录导入。需要原拓扑元数据时，在 mapping.py 顶层 `from model import describe`，再由 `describe(params)['switch_indices']` 获取真实交换节点；保留原 describe 和构造函数。不要把 buffer 是否存在当作节点类型，所有节点都创建 buffer。该辅助函数只构造元数据而不求解；开销仍计入映射耗时。\n\n1. 冻结原目标、可行域、变量域和所有拓扑分支，区分建模成本与证明成本。\n2. 从实际编码识别一个可证明的局部变换，写出原解投影和新解提升。审查实际 SCIP 变量类型，不从变量声明猜测 indicator 的存在。\n3. 只用于上界的 `a=max(f_i), a<=b` 可以投影成每个 `f_i<=b`，恢复 `a=max(f_i)`。前提是原辅助量无其他用途、边界允许该恢复。`b=1,f1=f2=1` 的合法复制反例要求保留逐出流上界，不能改成流量求和。\n4. `incoming=max(outgoing)` 的等式分支、非复制节点的求和分支不能套用上述投影。原封不动保留未证明的分支。第一轮只做 max 上界投影；固定为一的 min、TOTAL_DEMAND 等其他变换保留到独立实验。\n5. 映射从实际 buffer/flow 名称恢复索引与 max 值；开关和节点类型由完整拓扑构造过程决定，不能根据 incumbent 值猜测。保留未消除变量，严格匹配原始变量名称集合。\n6. 在训练集上做目标、可行性、最优性和耗时差分；失败后只利用训练证据修复。控制器在不同拓扑上独立验证。精度、Gap、种子、预算与线程保持一致。\n\n## SCIP backend 流程\n\n读取 `upstream_fallback` 时，将提供的 champion 作为独立优化起点。参数与 backend 各自试验，不继承被拒绝代码；下游成果仍须通过原模型校验、独立审查、验证选择和最终测试。模型调用成功、正确性通过、性能晋级是三个不同状态。\n\n1. 读当前版本和实际 SCIP 日志，分离 presolve、首次可行解、界改进、证明与完整进程耗时。\n2. 参数 agent 每次提出一个稀疏、可归因且版本有效的假设；执行真实训练试验，未改善返回 no-change。不能改变预算、精度、随机种子、线程或停止条件。\n3. backend agent 核对 configure 生命周期和起始解来源。只有输入契约允许且生产环境可获得的初始解才可使用；必须完整赋值、原模型可行性检查，再交入解池。构造及检查成本计入端到端耗时。\n4. 热启动只是提供 incumbent，SCIP 仍必须执行完整精确搜索。不可硬编码答案、固定全局变量、用启发式替代 MILP，或在 configure 中提前 optimize。没有合法 start 来源时返回有依据的 no-change。\n5. 验证有效、无效和缺失 start 的行为，并分别报告 cold/warm 数据。两边都证明最优才计算完成时间提速，超时行单列。\n\n## 独立审查与报告\n\nverifier 检查所有变换分支和完整变量映射，不因训练求解成功就批准整个输入域。区分 agent 审查与机械校验。reporter 报告数据划分、最终选择、失败与无改动；不把训练收益称为跨拓扑泛化结果，不把超时当作已完成时间，不保证达到指定倍数。\n",
+      "skills": [],
+      "tuning_mode": "parameters",
+      "ldst": {
+        "trials": 2,
+        "max_edits": 2
+      },
+      "evolution": {
+        "generations": 2,
+        "population_size": 2,
+        "islands": 2,
+        "repair_attempts": 1
+      },
+      "upstream_failure_policy": "skip",
+      "workspace": "verifier",
+      "model": "",
+      "context": [
+        "sources",
+        "original_sources",
+        "candidate_sources",
+        "instances",
+        "measurements",
+        "reference_measurements",
+        "diagnostic",
+        "history",
+        "upstream",
+        "proposal",
+        "objective",
+        "solver_versions",
+        "release",
+        "reference_material",
+        "loop_state"
+      ],
+      "source_files": [
+        "domain.json",
+        "mapping.py",
+        "model.py",
+        "settings.json",
+        "solver.py"
+      ],
+      "depends_on": [
+        "milp_projection",
+        "scip_parameters",
+        "scip_backend"
+      ],
+      "base_from": "champion",
+      "position": {
+        "x": 1080,
+        "y": 180
+      }
+    },
+    {
+      "id": "reporter",
+      "label": "实测与退步报告",
+      "role": "reporter",
+      "enabled": true,
+      "prompt": "Reconcile release, history and measured records. Report live versus demo, selected versus rejected variants, frozen hashes, train/validation/test separation, all regressions and censored timeouts. Separate SCIP seconds, full pipeline seconds and offline LLM cost. Count a speedup only on paired equal-quality completed solves. Clearly state whether the 100x target is attained. No files; report results even when baseline remains selected.",
+      "reference": "# 拓扑隔离实验的方法论\n\n本参考仅提供通用数学规则和优化流程，不注入其他拓扑的历史实测、历史候选代码或缓存解。适用的整个输入域仍由原始源码和 schema 定义；源码包含其他拓扑构造函数，不能声称完全没见过它们的结构。\n\n## 数据边界\n\n提案和审查只接收训练实例及其测量。验证集由控制器选择候选，详细测量和失败实例不反馈给提案 agent；选中的候选仍构成间接验证反馈。最终测试在选定候选后进行，结果不得触发继续优化。reporter 可以解释最终验收。未看到其他拓扑的运行数据，不代表变换只需对训练拓扑正确。\n\n## MILP 流程\n\n先读 `diagnostic.mapping_contract`：它来自冻结原模型的训练解，只提供名称、数量和索引范围，不提供答案值。各维范围不能当作笛卡尔积：逐个核对原模型创建变量的分支。`buffer_s_i_c_k` 的四个索引与 `flow_s_i_j_c_k` 的五个索引分别解析；按实际 buffer 名枚举候选辅助变量，再按原分支筛选。完成条件是名称集合、数值、目标和原约束全部通过。\n\n修复由控制器最多调用三次；每次只修改 mapping.py，接收最新源码和最新训练错误。重复内容停止。修复成功后仍需独立审查；只有训练校验和审查都通过的候选才能被下游继承。修复失败时保留证据，SCIP 路径回退到本轮开始时已验证的 champion。\n\n独立审查的反例也进入同一个三次预算：检查 `diagnostic.independent_review`，修复后重新做训练校验与审查；审查批准之前不结束修复。若反例要求改动 formulation，当前 mapping-only 修复应拒绝并回退，另轮提出新模型。\n\n运行时接口：加载器在模块加载期间支持同目录导入。需要原拓扑元数据时，在 mapping.py 顶层 `from model import describe`，再由 `describe(params)['switch_indices']` 获取真实交换节点；保留原 describe 和构造函数。不要把 buffer 是否存在当作节点类型，所有节点都创建 buffer。该辅助函数只构造元数据而不求解；开销仍计入映射耗时。\n\n1. 冻结原目标、可行域、变量域和所有拓扑分支，区分建模成本与证明成本。\n2. 从实际编码识别一个可证明的局部变换，写出原解投影和新解提升。审查实际 SCIP 变量类型，不从变量声明猜测 indicator 的存在。\n3. 只用于上界的 `a=max(f_i), a<=b` 可以投影成每个 `f_i<=b`，恢复 `a=max(f_i)`。前提是原辅助量无其他用途、边界允许该恢复。`b=1,f1=f2=1` 的合法复制反例要求保留逐出流上界，不能改成流量求和。\n4. `incoming=max(outgoing)` 的等式分支、非复制节点的求和分支不能套用上述投影。原封不动保留未证明的分支。第一轮只做 max 上界投影；固定为一的 min、TOTAL_DEMAND 等其他变换保留到独立实验。\n5. 映射从实际 buffer/flow 名称恢复索引与 max 值；开关和节点类型由完整拓扑构造过程决定，不能根据 incumbent 值猜测。保留未消除变量，严格匹配原始变量名称集合。\n6. 在训练集上做目标、可行性、最优性和耗时差分；失败后只利用训练证据修复。控制器在不同拓扑上独立验证。精度、Gap、种子、预算与线程保持一致。\n\n## SCIP backend 流程\n\n读取 `upstream_fallback` 时，将提供的 champion 作为独立优化起点。参数与 backend 各自试验，不继承被拒绝代码；下游成果仍须通过原模型校验、独立审查、验证选择和最终测试。模型调用成功、正确性通过、性能晋级是三个不同状态。\n\n1. 读当前版本和实际 SCIP 日志，分离 presolve、首次可行解、界改进、证明与完整进程耗时。\n2. 参数 agent 每次提出一个稀疏、可归因且版本有效的假设；执行真实训练试验，未改善返回 no-change。不能改变预算、精度、随机种子、线程或停止条件。\n3. backend agent 核对 configure 生命周期和起始解来源。只有输入契约允许且生产环境可获得的初始解才可使用；必须完整赋值、原模型可行性检查，再交入解池。构造及检查成本计入端到端耗时。\n4. 热启动只是提供 incumbent，SCIP 仍必须执行完整精确搜索。不可硬编码答案、固定全局变量、用启发式替代 MILP，或在 configure 中提前 optimize。没有合法 start 来源时返回有依据的 no-change。\n5. 验证有效、无效和缺失 start 的行为，并分别报告 cold/warm 数据。两边都证明最优才计算完成时间提速，超时行单列。\n\n## 独立审查与报告\n\nverifier 检查所有变换分支和完整变量映射，不因训练求解成功就批准整个输入域。区分 agent 审查与机械校验。reporter 报告数据划分、最终选择、失败与无改动；不把训练收益称为跨拓扑泛化结果，不把超时当作已完成时间，不保证达到指定倍数。\n",
+      "skills": [],
+      "tuning_mode": "parameters",
+      "ldst": {
+        "trials": 2,
+        "max_edits": 2
+      },
+      "evolution": {
+        "generations": 2,
+        "population_size": 2,
+        "islands": 2,
+        "repair_attempts": 1
+      },
+      "upstream_failure_policy": "skip",
+      "workspace": "reporter",
+      "model": "",
+      "context": [
+        "sources",
+        "original_sources",
+        "candidate_sources",
+        "instances",
+        "measurements",
+        "reference_measurements",
+        "diagnostic",
+        "history",
+        "upstream",
+        "proposal",
+        "objective",
+        "solver_versions",
+        "release",
+        "reference_material",
+        "loop_state"
+      ],
+      "source_files": [
+        "domain.json",
+        "mapping.py",
+        "model.py",
+        "settings.json",
+        "solver.py"
+      ],
+      "depends_on": [
+        "verifier"
+      ],
+      "base_from": "champion",
+      "position": {
+        "x": 1330,
+        "y": 180
+      }
+    }
+  ]
+}
