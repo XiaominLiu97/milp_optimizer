@@ -1,0 +1,58 @@
+{
+  "case": "ndv2_2_a2a_h60",
+  "input": {
+    "TopologyParams": {
+      "name": "NDv2",
+      "option": 1,
+      "chassis": 2,
+      "chunk_size": 0.0625
+    },
+    "GurobiParams": {
+      "time_limit": 0.03333333333333333,
+      "feasibility_tol": 0.0001,
+      "intfeas_tol": 0.0001,
+      "optimality_tol": 0.0001,
+      "output_flag": 0,
+      "log_file": "",
+      "log_to_console": 0,
+      "mip_gap": 0.0001,
+      "mip_focus": 1,
+      "crossover": -1,
+      "method": -1,
+      "heuristics": 0.3
+    },
+    "InstanceParams": {
+      "collective": 2,
+      "num_chunks": 1,
+      "epoch_type": 2,
+      "epoch_duration": -1,
+      "num_epochs": 60,
+      "alpha_threshold": 0.1,
+      "switch_copy": true,
+      "debug": false,
+      "debug_output_file": "",
+      "objective_type": 3,
+      "solution_method": 1,
+      "schedule_output_file": "/mnt/d/teccl/TE-CCL-main/results/topology_bench/ndv2_2_a2a_h60.schedule.json",
+      "epoch_multiplier": 1
+    }
+  },
+  "subproblems": [
+    {
+      "status": "optimal",
+      "seconds": 15.171968,
+      "valid": true
+    }
+  ],
+  "reference": "teccl/examples/experiments/output_provided/NDv2_output/2_chassis/AlltoAll/Slow/1GB.json",
+  "github_seconds": 471.04510402679443,
+  "github_epochs": 59,
+  "github_ms": 295.0,
+  "scip_seconds": 18.38412117958069,
+  "scip_epochs": 59,
+  "scip_ms": 295.0,
+  "same_demands": true,
+  "demand_count": 210,
+  "same_ms": true,
+  "elapsed_s": 18.43334588099998
+}

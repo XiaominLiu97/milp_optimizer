@@ -1,0 +1,10 @@
+{
+  "reference": "teccl/examples/experiments/output_provided/NDv2_output/4_chassis/AllGather/Slow/1GB.json",
+  "route_hops": 1040,
+  "note": "All archived sends fixed; feasibility validation, not independent synthesis.",
+  "status": "optimal",
+  "valid": true,
+  "epochs": 26,
+  "matches": true,
+  "demands": 992
+}

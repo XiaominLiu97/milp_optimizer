@@ -1,0 +1,88 @@
+{
+  "upstream_commit": "c128bf241e5b8bf6ce816b2fe5b8000baacb7c44",
+  "switch_nodes": [
+    0
+  ],
+  "demand_nodes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "demand_count": 210,
+  "demands_identical": true,
+  "metrics_identical": true,
+  "metrics": {
+    "1-Epoch_Duration": 0.005,
+    "3-Epochs_Required": 10,
+    "4-Collective_Finish_Time": 0.05,
+    "5-Algo_Bandwidth": 20.0
+  },
+  "github_solver_time": 4.5802271366119385,
+  "scip_scheduler_time": 51.307941913604736,
+  "scip_optimization_seconds": 41.619296999999996,
+  "exact_flow_lists_identical": false,
+  "models": [
+    {
+      "file": "model_000.json",
+      "status": "sollimit",
+      "solve_seconds": 8.57805,
+      "solution_valid": true,
+      "horizon": 15,
+      "one_less_epoch_constraint": false
+    },
+    {
+      "file": "model_001.json",
+      "status": "sollimit",
+      "solve_seconds": 27.00647,
+      "solution_valid": true,
+      "horizon": 11,
+      "one_less_epoch_constraint": true
+    },
+    {
+      "file": "model_002.json",
+      "status": "infeasible",
+      "solve_seconds": 0.032639999999999995,
+      "solution_valid": null,
+      "horizon": 5,
+      "one_less_epoch_constraint": true
+    },
+    {
+      "file": "model_003.json",
+      "status": "infeasible",
+      "solve_seconds": 1.497538,
+      "solution_valid": null,
+      "horizon": 8,
+      "one_less_epoch_constraint": true
+    },
+    {
+      "file": "model_004.json",
+      "status": "infeasible",
+      "solve_seconds": 1.9451269999999998,
+      "solution_valid": null,
+      "horizon": 9,
+      "one_less_epoch_constraint": true
+    },
+    {
+      "file": "model_005.json",
+      "status": "infeasible",
+      "solve_seconds": 2.559472,
+      "solution_valid": null,
+      "horizon": 10,
+      "one_less_epoch_constraint": true
+    }
+  ],
+  "optimality_evidence": "Feasible finish at 10 epochs; model_005 proves infeasibility with all demands required by the end of epoch index 8 (9 epochs), using the unmodified upstream switch semantics. No manually supplied objective bound.",
+  "timing_note": "Scheduler time includes model construction, search and diagnostic CIP/SOL export; not an isolated solver benchmark."
+}
