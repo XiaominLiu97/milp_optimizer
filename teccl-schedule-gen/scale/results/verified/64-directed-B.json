@@ -1,0 +1,1 @@
+{"scip_checked": true, "deliveries": 4032, "candidate_counts": [192, 304, 541, 770, 992, 1189, 1362, 1502, 1606, 1687, 1727, 1761, 1719, 1615, 1482, 1261, 988, 782, 588, 398, 209, 11], "peak": 1761, "attention_pairs": 30517798, "optimal_slots": 22, "flow_sha256": "46d8e670c6d3eb846a0cc958a35eb9ab28e419657420ef38a118fbf73af21dba"}
