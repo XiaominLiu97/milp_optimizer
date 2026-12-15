@@ -1,0 +1,182 @@
+[
+  {
+    "name": "fixed",
+    "chunks": 1,
+    "h": 3,
+    "status": "infeasible",
+    "objective": null,
+    "model": {},
+    "actions": {}
+  },
+  {
+    "name": "milp",
+    "chunks": 1,
+    "h": 3,
+    "status": "infeasible",
+    "objective": null,
+    "model": {
+      "project": 7,
+      "form": 2,
+      "pack": 0,
+      "strength": 9,
+      "symmetry": 0
+    },
+    "actions": {}
+  },
+  {
+    "name": "scip",
+    "chunks": 1,
+    "h": 3,
+    "status": "infeasible",
+    "objective": null,
+    "model": {},
+    "actions": {
+      "prop": 0,
+      "sepa": 0,
+      "branch": 0,
+      "presol": 0,
+      "heur": 0
+    }
+  },
+  {
+    "name": "joint",
+    "chunks": 1,
+    "h": 3,
+    "status": "infeasible",
+    "objective": null,
+    "model": {
+      "project": 7,
+      "form": 2,
+      "pack": 0,
+      "strength": 9,
+      "symmetry": 0
+    },
+    "actions": {
+      "prop": 0,
+      "sepa": 0,
+      "branch": 0,
+      "presol": 0,
+      "heur": 0
+    }
+  },
+  {
+    "name": "fixed",
+    "chunks": 1,
+    "h": 9,
+    "status": "optimal",
+    "objective": -9100.0,
+    "model": {},
+    "actions": {}
+  },
+  {
+    "name": "milp",
+    "chunks": 1,
+    "h": 9,
+    "status": "optimal",
+    "objective": -9100.0,
+    "model": {
+      "project": 22,
+      "form": 12,
+      "pack": 80,
+      "strength": 24,
+      "symmetry": 0
+    },
+    "actions": {}
+  },
+  {
+    "name": "scip",
+    "chunks": 1,
+    "h": 9,
+    "status": "optimal",
+    "objective": -9100.0,
+    "model": {},
+    "actions": {
+      "prop": 0,
+      "sepa": 0,
+      "branch": 0,
+      "presol": 5,
+      "heur": 0
+    }
+  },
+  {
+    "name": "joint",
+    "chunks": 1,
+    "h": 9,
+    "status": "optimal",
+    "objective": -9100.0,
+    "model": {
+      "project": 22,
+      "form": 12,
+      "pack": 80,
+      "strength": 24,
+      "symmetry": 0
+    },
+    "actions": {
+      "prop": 0,
+      "sepa": 0,
+      "branch": 0,
+      "presol": 5,
+      "heur": 0
+    }
+  },
+  {
+    "name": "fixed",
+    "chunks": 2,
+    "h": 10,
+    "status": "optimal",
+    "objective": -19200.0,
+    "model": {},
+    "actions": {}
+  },
+  {
+    "name": "milp",
+    "chunks": 2,
+    "h": 10,
+    "status": "optimal",
+    "objective": -19200.0,
+    "model": {
+      "project": 44,
+      "form": 24,
+      "pack": 200,
+      "strength": 48,
+      "symmetry": 4
+    },
+    "actions": {}
+  },
+  {
+    "name": "scip",
+    "chunks": 2,
+    "h": 10,
+    "status": "optimal",
+    "objective": -19200.0,
+    "model": {},
+    "actions": {
+      "prop": 31,
+      "sepa": 4,
+      "branch": 0,
+      "presol": 10,
+      "heur": 1
+    }
+  },
+  {
+    "name": "joint",
+    "chunks": 2,
+    "h": 10,
+    "status": "optimal",
+    "objective": -19199.999999999996,
+    "model": {
+      "project": 44,
+      "form": 24,
+      "pack": 200,
+      "strength": 48,
+      "symmetry": 4
+    },
+    "actions": {
+      "prop": 33,
+      "sepa": 0,
+      "branch": 0,
+      "presol": 10,
+      "heur": 1
+    }
+  }
+]

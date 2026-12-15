@@ -1,0 +1,299 @@
+{
+  "status": "optimal",
+  "mode": "accelerated",
+  "seed": 0,
+  "features": {
+    "nodes": 4,
+    "switches": 0,
+    "links": 10,
+    "chunks": 2,
+    "epochs": 10,
+    "min_epoch_capacity": 1.8064516129032262,
+    "max_epoch_capacity": 1.8064516129032262,
+    "max_latency_epochs": 0.183,
+    "min_degree": 2,
+    "max_degree": 3,
+    "objective": 3,
+    "switch_copy": 1,
+    "switch_to_gpu_link_on": 0,
+    "symmetry": 0,
+    "one_less_epoch": 0,
+    "alpha_threshold": 0.1
+  },
+  "effective_topology": {
+    "topology": "Mesh",
+    "nodes": 4,
+    "switch_indices": [],
+    "demand_endpoints": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "nonlocal_demands": 24,
+    "epoch_duration": 0.001,
+    "num_epochs": 10,
+    "capacity": [
+      [
+        0,
+        1806.451612903226,
+        1806.451612903226,
+        0
+      ],
+      [
+        1806.451612903226,
+        0,
+        1806.451612903226,
+        1806.451612903226
+      ],
+      [
+        1806.451612903226,
+        1806.451612903226,
+        0,
+        1806.451612903226
+      ],
+      [
+        0,
+        1806.451612903226,
+        1806.451612903226,
+        0
+      ]
+    ],
+    "alpha": [
+      [
+        -1,
+        0.000183,
+        0.000183,
+        -1
+      ],
+      [
+        0.000183,
+        -1,
+        0.000183,
+        0.000183
+      ],
+      [
+        0.000183,
+        0.000183,
+        -1,
+        0.000183
+      ],
+      [
+        -1,
+        0.000183,
+        0.000183,
+        -1
+      ]
+    ],
+    "objective_type": 3
+  },
+  "effective_topology_sha256": "c4d93e7d3a20d225861d831676e978baceafb1eaad9f0604936ecd55df03f16a",
+  "settings": {},
+  "policy_reason": "frozen_v7_auto",
+  "selection": {
+    "profile": "fixed",
+    "generation": "first",
+    "formulation": "inventory",
+    "operators": [],
+    "settings": {},
+    "codesign": false
+  },
+  "selection_seconds": 2.738000148383435e-06,
+  "warm_start": {
+    "accepted": false,
+    "attempts": [],
+    "reason": "disabled",
+    "policy": "off"
+  },
+  "preparation_seconds": 0.0657222830000137,
+  "solve_seconds": 0.03329,
+  "nodes": 1,
+  "depth": 0,
+  "n_vars": 628,
+  "n_cons": 562,
+  "formulation": "inventory",
+  "lp_iterations": 10,
+  "primal_bound": -19800.0,
+  "dual_bound": -19800.0,
+  "policy_stats": {},
+  "operator_stats": {},
+  "model_stats": {},
+  "feasible": true,
+  "objective": -19800.0,
+  "gap": 0.0,
+  "verification_errors": [],
+  "early_flows_removed": 96,
+  "original_objective": -19800.0,
+  "schedule": [
+    {
+      "src": 0,
+      "via": 0,
+      "dst": 1,
+      "chunk": 0,
+      "epoch": 0
+    },
+    {
+      "src": 0,
+      "via": 0,
+      "dst": 1,
+      "chunk": 1,
+      "epoch": 1
+    },
+    {
+      "src": 0,
+      "via": 0,
+      "dst": 2,
+      "chunk": 0,
+      "epoch": 1
+    },
+    {
+      "src": 0,
+      "via": 0,
+      "dst": 2,
+      "chunk": 1,
+      "epoch": 0
+    },
+    {
+      "src": 1,
+      "via": 1,
+      "dst": 0,
+      "chunk": 0,
+      "epoch": 0
+    },
+    {
+      "src": 1,
+      "via": 1,
+      "dst": 0,
+      "chunk": 1,
+      "epoch": 1
+    },
+    {
+      "src": 3,
+      "via": 1,
+      "dst": 0,
+      "chunk": 0,
+      "epoch": 2
+    },
+    {
+      "src": 1,
+      "via": 1,
+      "dst": 2,
+      "chunk": 0,
+      "epoch": 0
+    },
+    {
+      "src": 1,
+      "via": 1,
+      "dst": 2,
+      "chunk": 1,
+      "epoch": 1
+    },
+    {
+      "src": 0,
+      "via": 1,
+      "dst": 3,
+      "chunk": 0,
+      "epoch": 2
+    },
+    {
+      "src": 1,
+      "via": 1,
+      "dst": 3,
+      "chunk": 0,
+      "epoch": 0
+    },
+    {
+      "src": 1,
+      "via": 1,
+      "dst": 3,
+      "chunk": 1,
+      "epoch": 1
+    },
+    {
+      "src": 2,
+      "via": 2,
+      "dst": 0,
+      "chunk": 0,
+      "epoch": 1
+    },
+    {
+      "src": 2,
+      "via": 2,
+      "dst": 0,
+      "chunk": 1,
+      "epoch": 0
+    },
+    {
+      "src": 3,
+      "via": 2,
+      "dst": 0,
+      "chunk": 1,
+      "epoch": 2
+    },
+    {
+      "src": 2,
+      "via": 2,
+      "dst": 1,
+      "chunk": 0,
+      "epoch": 0
+    },
+    {
+      "src": 2,
+      "via": 2,
+      "dst": 1,
+      "chunk": 1,
+      "epoch": 1
+    },
+    {
+      "src": 0,
+      "via": 2,
+      "dst": 3,
+      "chunk": 1,
+      "epoch": 2
+    },
+    {
+      "src": 2,
+      "via": 2,
+      "dst": 3,
+      "chunk": 0,
+      "epoch": 0
+    },
+    {
+      "src": 2,
+      "via": 2,
+      "dst": 3,
+      "chunk": 1,
+      "epoch": 1
+    },
+    {
+      "src": 3,
+      "via": 3,
+      "dst": 1,
+      "chunk": 0,
+      "epoch": 0
+    },
+    {
+      "src": 3,
+      "via": 3,
+      "dst": 1,
+      "chunk": 1,
+      "epoch": 1
+    },
+    {
+      "src": 3,
+      "via": 3,
+      "dst": 2,
+      "chunk": 0,
+      "epoch": 1
+    },
+    {
+      "src": 3,
+      "via": 3,
+      "dst": 2,
+      "chunk": 1,
+      "epoch": 0
+    }
+  ],
+  "pipeline_seconds": 0.15097144099991056,
+  "one_shot_seconds": 0.16421447200013972
+}

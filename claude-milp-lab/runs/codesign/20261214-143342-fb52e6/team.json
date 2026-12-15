@@ -1,0 +1,77 @@
+{
+  "version": 7,
+  "claude": {
+    "timeout_seconds": 165,
+    "max_retries": 0,
+    "max_turns": 3,
+    "max_output_tokens": 2300,
+    "max_budget_usd": 2
+  },
+  "nodes": {
+    "lead": {
+      "role": "diagnostic",
+      "title": "总控 · 联合实验",
+      "prompt": "Lead joint MILP and SCIP optimization. Give specific design guidance for both tracks from the training evidence only. On second round choose the two most promising specialists to rewrite. Put exactly two lowercase names separated by comma in assumptions[0]: one of project,form,pack,symmetry,strength and one of presol,heur,prop,sepa,branch,trigger. Approve exploration with no files."
+    },
+    "prop": {
+      "role": "heuristic",
+      "title": "事件传播专家",
+      "prompt": "Design a fast incremental consequence kernel for changed network bounds. def propose(rows, rhs): rows are (id, signed integer coefficient, local lb, local ub) binary values. Return list of (id, int forced_value) implied by sum coef*x<=rhs. Skip already fixed variables. Constraints include multiple transmissions into distinct destinations sharing one activation, or a flow window. Never output guesses. For every free variable, see whether the minimal sum conditional on setting it to 0 or 1 exceeds rhs. Minimum uses upper bound if coefficient is negative. Called often, minimize allocations. On [(0,1,1,1),(1,-1,0,1)], rhs=0 require [(1,1)]. Rows are dirty sender prefix implications: sum of binary sends minus inventory <=0. Use sign structure for sparse inference, avoid work under slack."
+    },
+    "sepa": {
+      "role": "heuristic",
+      "title": "时空割专家",
+      "prompt": "Invent an LP-guided directed TIME EXPANDED CUT algorithm. def propose(rows): each row (u,v,send,arrival,LPvalue,source,dest,deadline) is a flow of the same chunk in a pure GPU graph. Decide your own integer threshold T_i for intermediate GPUs. Return a dict mapping intermediate node id to integer time >=0. Absent nodes mean -1. Host fixes T_source=-1, T_dest=deadline, enforces for every crossing: sum flows with send>T_u AND arrival<=T_v >= dest_buffer[deadline]. Valid by first crossing proof on any source-to-dest path. To separate, REDUCE total positive LP weight crossing boundary. Example: if u is only predecessor of dest and sends twice to dest before deadline, try T_u equal to latest of these send times to replace repeated fractional forwards by incoming edges. Always try at least one intermediate when available. Nodes and time are zero-based. No access to variables besides numeric LP snapshot. Design NEW inequalities by deciding their coefficients via the boundary. Consider minimum weighted crossing by reverse sweeps over incoming v=dest or greedy boundary improvements, avoid many weak cuts. You may return a LIST of up to 3 DIFFERENT label dictionaries or a single dict. One proposed label map must satisfy the test. Iterate by for u,v,t,a,x,s,d,D in rows."
+    },
+    "branch": {
+      "role": "heuristic",
+      "title": "网络分支专家",
+      "prompt": "Implement def propose(rows): choose and return one id from NONEMPTY list (id,u,v,send,delay,capacity,load,frac,pseudo,slack). Eligible LP fractional binary flows only. load=sum LP value on that directed link-time among eligible candidates, frac=distance to integer, pseudo=pseudocost, slack=horizon minus arrival. Invent a fast bottleneck branching algorithm e.g. aggregate pressure across directed cuts or endpoints and rolling windows. O(n) work. Denominators guarded, slack may be negative. Only return an integer candidate ID. Native SCIP can handle later nodes. Prefer high signal from upstream/downstream saturation and implied bottlenecks. Use for k,u,v,t,delay,cap,load,frac,pseudo,slack in rows."
+    },
+    "review": {
+      "role": "verifier",
+      "title": "数学复核",
+      "prompt": "Review the actual pure algorithms under supplied GUARANTEED adapter preconditions. Assess validity and algorithmic risks, not performance. The adapter builds all constraints, certifies every deduction and filters ids. Missed opportunities do not make experimental trials unsound. Return files=[], approve if safe to measure. Trigger can only skip or limit work. Separator returns one dict or up to 3 dicts, each verified by the adapter. Be brief."
+    },
+    "trigger": {
+      "role": "heuristic",
+      "title": "自适应触发策略",
+      "prompt": "Invent executable def propose(rows): read a SINGLE feature tuple r=rows[0] with indices 0 kind (1 bound propagation,2 temporal cuts,3 branching), 1 depth, 2 nodes processed, 3 cumulative LP iterations, 4 current fractional candidates or dirty row count, 5 any incumbent (0/1), 6 relative gap (1 if none), 7 this plugin opportunities including now, 8 previous enabled calls, 9 previous actual successful actions, 10 number chunks, 11 horizon, 12 min link capacity, 13 max delay, 14 LP iterations since previous opportunity, 15 consecutive enabled calls with zero actions. Return one integer work budget 0..8. 0 skip now and let native SCIP continue. 1..8 enable, controls effort (branch always executes once). Develop a genuinely dynamic trigger using search feedback, cost, network structure and past productivity. Avoid always on/off. Allow useful activity in EACH family. No type hints or ternary expressions. No instance IDs or time limits. Enable on first plausible opportunities, sometimes defer even successful branching at depths 1..9."
+    },
+    "project": {
+      "role": "heuristic",
+      "title": "变量消除",
+      "prompt": "Implement def propose(rows): For one remote inventory timeline, rows=(t,incomingCountAtT,outgoingCountAtT,earliest,H,degree), t=1..H-1. Return a list of integer times to eliminate binary B[t] by exact affine substitution. Prefer cheap expressions, keep valuable gates for branching and cuts. Eliminate at least one on a 5-period series. Use simple loops. Treat empty input as empty output except single-row scalar."
+    },
+    "form": {
+      "role": "heuristic",
+      "title": "等价表达式",
+      "prompt": "Implement def propose(rows): For projected B[t], choose an exact affine representation. Rows=(t,countInThroughT,countInAfterT,outgoingCountAtT,H). Return list of integer times where you choose complement 1-sum(later incoming), remaining use prefix sum(earlier or equal incoming). Terminal sum=1 guaranteed. Control matrix density and scaling. Use simple loops. Treat empty input as empty output except single-row scalar."
+    },
+    "pack": {
+      "role": "heuristic",
+      "title": "约束重构",
+      "prompt": "Implement def propose(rows): For possible sends of ONE chunk from ONE relay over ONE directed link rows=(t,lag,capacity,H,earliestRelay). Return dict {endTime:startTime} to replace individual x[end]<=B[end] by sum(x[start..end])<=B[end]. Each end kept, must include itself, absent means singleton. Valid since receiver receives once. Design strong sparse aggregation windows. Use simple loops. Treat empty input as empty output except single-row scalar."
+    },
+    "symmetry": {
+      "role": "heuristic",
+      "title": "对称性消除",
+      "prompt": "Implement def propose(rows): Rows=(nodeID,earliest,indegree,outdegree,H,totalOutgoingCapacity) for all REMOTE destinations of one source. Return dict {nodeID:nonnegative integer weight <=1000}, at least one positive. Host orders interchangeable chunks of this source by nondecreasing weighted sum of first arrival times. Prefer key that breaks symmetry cheaply. Use simple loops. Treat empty input as empty output except single-row scalar."
+    },
+    "strength": {
+      "role": "heuristic",
+      "title": "松弛增强",
+      "prompt": "Implement def propose(rows): Rows=(t,earliest,H,degree,incomingCountAtT,possibleFirstHopCount) for one remote node, t=1..H-1. Return list of up to 2 deadlines t for static valid inequalities B[d,t]<=sum(source sends whose arrival+shortest remaining distance<=t). Select informative deadlines sparsely. Use simple loops. Treat empty input as empty output except single-row scalar."
+    },
+    "presol": {
+      "role": "heuristic",
+      "title": "预求解",
+      "prompt": "Implement def propose(rows): Rows=(id,sendTime,earliestAvoidingReceiver,lag,H,capacity) of flow candidates with sendTime < earliestAvoidingReceiver (certified impossible: sender can only have received via receiver which cannot receive twice). Select ids for permanent zero fixes. Return list of integer ids. Consider cost of chain effects. Use simple loops. Treat empty input as empty output except single-row scalar."
+    },
+    "heur": {
+      "role": "heuristic",
+      "title": "原始启发式",
+      "prompt": "Implement def propose(rows): Given a SINGLE numeric tuple rows[0]=(early,degree,fanout,remaining,delay,capacity), return a finite scalar priority (larger first) for feasible greedy delivery actions in an allgather schedule. Balance first arrivals with relay opportunities and bottlenecks. Host checks entire solution in SCIP. Use simple loops. Treat empty input as empty output except single-row scalar."
+    }
+  }
+}

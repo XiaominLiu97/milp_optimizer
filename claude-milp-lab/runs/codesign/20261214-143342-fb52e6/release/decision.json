@@ -1,0 +1,34 @@
+{
+  "generation": "first",
+  "manifest": "a8ed1f491426828898883056e4bf45df61753cc04e5576be14a85fbdcbfb040c",
+  "promote": false,
+  "operators": [
+    "presol",
+    "heur",
+    "prop",
+    "sepa",
+    "branch"
+  ],
+  "shapes": [
+    [
+      "DGX1",
+      2,
+      8
+    ],
+    [
+      "DGX1",
+      2,
+      9
+    ],
+    [
+      "Mesh",
+      6,
+      11
+    ],
+    [
+      "Mesh",
+      6,
+      12
+    ]
+  ]
+}

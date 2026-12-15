@@ -1,0 +1,14 @@
+{
+  "first": {
+    "rows": 3276,
+    "contradictions": 2256,
+    "forced": 2046,
+    "missed": 0
+  },
+  "second": {
+    "rows": 3276,
+    "contradictions": 2256,
+    "forced": 2046,
+    "missed": 0
+  }
+}

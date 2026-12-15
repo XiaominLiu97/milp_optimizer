@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TE-CCL V7 · 联合设计实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#12344a;font:15px/1.6 "Microsoft YaHei",sans-serif}
+main,header div{max-width:1280px;margin:auto;padding:18px 4%}header{background:#113448;color:white}
+h1,h2,h3{margin:6px 0}h1{font-size:29px}h2{font-size:21px;margin-top:20px}h3{font-size:17px}
+p{margin:6px 0}small{font-size:13px}code,pre{font:14px/1.5 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+aside,article{background:white;border:1px solid #dae4ea;padding:17px;margin-top:10px;overflow:auto}
+aside{border-left:4px solid #127861}section{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+select{background:white;border:1px solid #adbfcd;padding:6px;color:inherit;font:inherit}
+table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid #e6ecef}th:first-child,td:first-child{text-align:left}th{font-weight:600;background:#eef3f6}summary{cursor:pointer;padding:6px 0}
+details{border-top:1px solid #e1e8ed;margin-top:4px}summary b{float:right}
+.good{color:#006f57}.bad{color:#ac4029}.dim{color:#5b7281}progress{width:100%;accent-color:#58dac1}
+#log{max-height:255px;overflow:auto;font-size:14px}header p{color:#a9dcd8}
+@media(max-width:820px){section{grid-template-columns:1fr}article{min-width:0}h1{font-size:23px}}
+</style>
+<header><div><h1>TE-CCL V7　MILP 与 SCIP 联合设计</h1><p id="status">等待实验数据</p><progress id="progress"></progress></div></header>
+<main>
+<div id="decision"></div>
+<h2>13 个 Agent 如何协作</h2>
+<p>总控分配任务，两组专家提交可执行算法，数学复核通过后由 Python 控制器运行四组对照。只有训练结果回传给总控。</p>
+<aside id="lead"></aside><section><article id="model"></article><article id="solver"></article></section>
+<aside id="review"></aside>
+<h2>配对实验结果</h2><p id="intro"></p>
+<article id="scores"></article>
+<h2>逐例核对　<select id="stage" aria-label="阶段"></select> <select id="top" aria-label="拓扑"><option value="">全部拓扑</option><option>Mesh</option><option>DGX1</option></select></h2>
+<article id="pairs"></article>
+<section><article id="modelstats"></article><article id="ops"></article></section>
+<h2>运行记录</h2><article id="log"></article>
+</main>
+<script src="runs/codesign/latest.js"></script>
+<script>
+const $=id=>document.getElementById(id), esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const stages={first:'首轮初筛',second:'次轮初筛',train:'其余训练',validation:'验证',test:'测试'}
+const arms=['fixed','milp','scip','joint'],names=['基线','仅 MILP','仅 SCIP','联合']
+const fmt=x=>Number(x).toFixed(3), ratio=x=>'<strong class="'+(x>1?'good':x<1?'bad':'dim')+'">'+fmt(x)+'×</strong>'
+function table(head,rows){return '<table><tr>'+head.map(t=>'<th>'+t+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table>'}
+function render(s){
+ if(!s)return
+ const p=s.progress||{},a=s.audit,d=s.design,rounds=s.rounds||{},R=s.results
+ const roles=k=>{
+  const logs=Object.entries(s.agents).filter(([id])=>id.split('_')[1]===k)
+  const accepted=Object.entries(rounds).filter(([g,b])=>b.rewritten.includes(k))
+  const last=logs.at(-1)?.[1]?.status
+  const label=last==='running'?'生成中':last==='failed'?'调用失败':accepted.length?'已纳入复核版本':last==='approved'?'已返回':'待处理'
+  return '<details><summary>'+esc(s.team[k].title)+' <b class="good">'+label+'</b></summary>'+
+    logs.map(([key,v])=>'<p><small>'+esc(key)+' · '+esc(v.status)+'</small> '+esc(v.summary)+'</p>').join('')+
+    accepted.map(([g,b])=>'<pre>'+stages[g]+'\n'+esc(b.programs[k])+'</pre>').join('')+'</details>'
+ }
+ $('status').textContent=s.id+'　'+({complete:'审计完成',failed:'暂停',running:'运行中'}[s.status]||s.status)+'　'+(p.stage?stages[p.stage]+' '+p.done+'/'+p.total+'　'+p.item:'')+'　'+new Date(s.updated).toLocaleString('zh-CN')
+ if(p.total){$('progress').max=p.total;$('progress').value=p.done}
+ $('lead').innerHTML=roles('lead')+(rounds.second?'<p>次轮改写　'+rounds.second.rewritten.map(k=>esc(s.team[k].title)).join('、')+'</p>':'')
+ $('model').innerHTML='<h3>5 个 MILP 专家</h3>'+['project','form','pack','symmetry','strength'].map(roles).join('')
+ $('solver').innerHTML='<h3>6 个 SCIP 专家</h3>'+['presol','prop','sepa','heur','branch','trigger'].map(roles).join('')
+ $('review').innerHTML=roles('review')
+ if(a)$('decision').innerHTML='<aside><h3>'+(a.promote?'通过上线门槛':'默认保留基线')+'　测试联合成本比 '+ratio(R.test.joint.reward)+'</h3><p>按实例重采样的 95% 区间为 '+a.ci.map(fmt).join(' 至 ')+'。在新 MILP 上加入后端的增量为 '+ratio(a.backend_increment)+'，在新后端上加入 MILP 的增量为 '+ratio(a.milp_increment)+'。</p><p>共 '+a.total+' 次求解，冻结'+stages[a.generation]+'版本。联合组与基线共同证明 '+R.test.joint.solved+' 对，联合组更快 '+R.test.joint.wins+' 对。</p></aside>'
+ $('intro').textContent='基线为 V4 库存模型。各列为配对成本比的几何平均值，超过 1 表示获益。完成证明按端到端秒数计，超时按两倍时限加准备时间计。后端增量以仅改 MILP 为对照。'
+ const scores=Object.entries(R).map(([k,v])=>[stages[k],v])
+ if(a){scores.splice(3,0,['冻结代全部训练',a.training]);scores.push(...Object.entries(a.bytop),...Object.entries(a.byseed))}
+ $('scores').innerHTML=table(['阶段','配对','仅 MILP','仅 SCIP','联合','后端增量','基线证明','联合证明'],scores.map(([k,r])=>[k,r.fixed.n,ratio(r.milp.reward),ratio(r.scip.reward),ratio(r.joint.reward),ratio(r.joint.reward/r.milp.reward),r.fixed.proofs,r.joint.proofs]))
+ let prior=$('stage').value
+ $('stage').innerHTML=Object.keys(R).reverse().map(k=>'<option value="'+k+'">'+stages[k]+'</option>').join('')
+ if(prior in R)$('stage').value=prior
+ function detail(){
+   let k=$('stage').value,top=$('top').value
+   if(!R[k])return
+   const cases=Object.values(d.splits).flat()
+   let rows=Object.values(s.history||{}).filter(x=>x.stage===k&&x.id.startsWith(top))
+   $('pairs').innerHTML=table(['实例','种子','块数','时延 μs','带宽倍率',...names,'联合比值','深度变化'],rows.map(x=>{
+     let {TopologyParams:t,InstanceParams:i}=cases.find(c=>c.id===x.id).params,b=x.entries
+     return [esc(x.id),x.seed,i.num_chunks,t.latency_us,t.bandwidth_scale,...arms.map(y=>fmt(b[y].seconds)+(b[y].status==='timelimit'?' 超时':b[y].status==='infeasible'?' 不可行':'')),ratio(b.joint.reward),b.fixed.depth+' → '+b.joint.depth]
+   }))+'<p class="dim">各组显示实际流水线秒数。比值按上方规则计分。时延与带宽为输入参数，个别链路有单独覆盖。</p>'
+   const mm=a?.model
+   $('modelstats').innerHTML='<h3>测试联合组的模型改写次数</h3>'+(mm?table(['操作','总计'],Object.entries(mm).map(([key,n])=>[esc(s.team[key].title),n])):'等待审计')
+   $('ops').innerHTML='<h3>'+stages[k]+'联合组插件记录（全部拓扑）</h3>'+table(['算子','调用','跳过','动作','错误'],Object.entries(R[k].joint.operators).map(([op,v])=>[op,v.calls,v.skipped,v.actions,v.errors]))
+ }
+ $('stage').onchange=$('top').onchange=detail;detail()
+ $('log').innerHTML=s.events.slice().reverse().map(e=>'<div>'+new Date(e.time).toLocaleTimeString()+'　'+esc(e.stage)+'　'+esc(e.detail)+'</div>').join('')
+}
+render(window.snapshot)
+if(window.snapshot?.status!=='complete')setInterval(()=>{const script=document.createElement('script');script.src='runs/codesign/latest.js?'+Date.now();script.onload=()=>{render(window.snapshot);script.remove()};document.head.appendChild(script)},5000)
+</script></html>

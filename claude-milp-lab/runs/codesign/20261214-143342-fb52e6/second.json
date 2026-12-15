@@ -1,0 +1,160 @@
+{
+  "rewritten": [
+    "form",
+    "prop"
+  ],
+  "programs": {
+    "project": "def propose(rows):\n    out=[]\n    n=len(rows)\n    if n==1:\n        t=int(rows[0][0])\n        out.append(t)\n        return out\n    if n<2:\n        return out\n    best=-1\n    bs=-1\n    i=0\n    for r in rows:\n        e=int(r[3])\n        H=int(r[4])\n        d=int(r[5])\n        w=d-e\n        if w<1:\n            w=1\n        s=e*H//w+i\n        if s>bs:\n            bs=s\n            best=i\n        i=i+1\n    r=rows[best]\n    t=int(r[0])\n    if t>=0:\n        out.append(t)\n    if bs>2*n:\n        j=0\n        for q in rows:\n            u=int(q[0])\n            if u!=t:\n                out.append(u)\n                break\n            j=j+1\n    return out\n",
+    "form": "def propose(rows):\n    out = []\n    n = len(rows)\n    if n < 1:\n        return out\n    if n == 1:\n        out.append(rows[0][0])\n        return out\n    c = []\n    for r in rows:\n        t = r[0]\n        post = r[2]\n        h = r[4]\n        if h <= 0:\n            continue\n        if post + r[1] <= 0:\n            continue\n        c.append((post, t))\n    m = len(c)\n    if m < 1:\n        out.append(rows[n - 1][0])\n        return out\n    for i in range(m):\n        k = i\n        for q in range(i + 1, m):\n            if c[q][0] < c[k][0]:\n                k = q\n        tmp = c[i]\n        c[i] = c[k]\n        c[k] = tmp\n    lim = m // 2\n    if lim < 1:\n        lim = 1\n    for u in range(lim):\n        out.append(c[u][1])\n    return out\n",
+    "pack": "def propose(rows):\n    out = {}\n    n = len(rows)\n    if n == 0:\n        return out\n    for i in range(n):\n        r = rows[i]\n        t = int(r[0])\n        lag = int(r[1])\n        h = int(r[3])\n        e = int(r[4])\n        if lag < 1 or t < e:\n            continue\n        span = h - lag + 1\n        if span < 2:\n            continue\n        lo = t % lag\n        s = lo\n        if s < e:\n            s = e\n        if s > t:\n            s = t\n        if s < t:\n            out[t] = s\n            mid = s + (t - s) // 2\n            if mid < t:\n                out[mid] = s\n                q = mid + (t - mid) // 2\n                if q < t and lag == 1:\n                    out[q] = mid + 1\n        else:\n            if t not in out:\n                out[t] = t\n    if n == 1 and len(out) == 0:\n        t0 = int(rows[0][0])\n        out[t0] = t0\n    return out\n",
+    "symmetry": "def propose(rows):\n    n = len(rows)\n    if n == 0:\n        return {}\n    if n == 1:\n        return {rows[0][0]: 1}\n    keys = []\n    for r in rows:\n        keys.append((r[1], r[2], r[3], r[4], r[5], r[0]))\n    weights = []\n    for i in range(n):\n        c = 0\n        ki = keys[i]\n        for j in range(n):\n            if i != j:\n                kj = keys[j]\n                if kj < ki:\n                    c = c + 1\n        weights.append(c + 1)\n    result = {}\n    for i in range(n):\n        result[rows[i][0]] = weights[i]\n    return result\n",
+    "strength": "def propose(rows):\n    n = len(rows)\n    if n == 0:\n        return []\n    if n == 1:\n        return [rows[0][0]]\n    best_diff = None\n    cand_diff = None\n    best_hop = None\n    cand_hop = None\n    for i in range(n):\n        row = rows[i]\n        t = row[0]\n        incoming = row[4]\n        first_hop = row[5]\n        diff = incoming - first_hop\n        if best_diff is None or diff > best_diff:\n            best_diff = diff\n            cand_diff = t\n        if best_hop is None or first_hop > best_hop:\n            best_hop = first_hop\n            cand_hop = t\n    if cand_diff == cand_hop:\n        return [cand_diff]\n    return [cand_diff, cand_hop]\n",
+    "presol": "def propose(rows):\n    out = []\n    seen = {}\n    for r in rows:\n        i = int(r[0])\n        if seen.get(i) is not None:\n            continue\n        seen[i] = 1\n        t = float(r[1])\n        e = float(r[2])\n        h = float(r[4])\n        cap = float(r[5])\n        if h <= 0 or cap <= 0:\n            out.append(i)\n            continue\n        if e <= t:\n            continue\n        d = e - t\n        if d > h + 1:\n            out.append(i)\n            continue\n        if d * d > 1000000:\n            continue\n        out.append(i)\n    return out\n",
+    "heur": "def propose(rows):\n    if len(rows) == 0:\n        return 0\n    r = rows[0]\n    early = r[0]\n    degree = r[1]\n    fanout = r[2]\n    remaining = r[3]\n    delay = r[4]\n    capacity = r[5]\n    top = degree * fanout * (capacity + 1)\n    bot = (early + delay + 1) * (remaining + 1)\n    if bot == 0:\n        bot = 1\n    return top / bot\n",
+    "prop": "def propose(rows, rhs):\n    out = []\n    n = len(rows)\n    mn = 0\n    for j in range(n):\n        s = rows[j]\n        c = s[1]\n        if c < 0:\n            mn = mn + c * s[3]\n        else:\n            mn = mn + c * s[2]\n    sl = rhs - mn\n    if sl < 0:\n        return out\n    for i in range(n):\n        r = rows[i]\n        l = r[2]\n        u = r[3]\n        if l == u:\n            continue\n        c = r[1]\n        if c < 0:\n            cur = c * u\n        else:\n            cur = c * l\n        g0 = -cur\n        if g0 > sl:\n            out.append((r[0], 1))\n            continue\n        g1 = c - cur\n        if g1 > sl:\n            out.append((r[0], 0))\n    return out\n",
+    "sepa": "def propose(rows):\n    lab={}\n    n=len(rows)\n    if n==0:\n        return lab\n    D=rows[0][7]\n    dst=rows[0][6]\n    src=rows[0][5]\n    for i in range(n):\n        r=rows[i]\n        u=r[0]\n        v=r[1]\n        t=r[2]\n        a=r[3]\n        x=r[4]\n        if u==src or u==dst or v!=dst:\n            continue\n        if a>D or t<0:\n            continue\n        g=lab.get(u,-1)\n        if t>g:\n            lab[u]=t\n    if len(lab)==0:\n        for i in range(n):\n            r=rows[i]\n            u=r[0]\n            v=r[1]\n            t=r[2]\n            a=r[3]\n            if u==src or u==dst or v==dst:\n                continue\n            if a<=D and t>=0:\n                lab[u]=t\n                break\n    return lab\n",
+    "branch": "def propose(rows):\n    U = {}\n    V = {}\n    W = {}\n    for k,u,v,t,delay,cap,load,frac,pseudo,slack in rows:\n        U[u] = U.get(u, 0) + load\n        V[v] = V.get(v, 0) + load\n        W[t] = W.get(t, 0) + load\n    best = rows[0][0]\n    b = -1.0\n    for k,u,v,t,delay,cap,load,frac,pseudo,slack in rows:\n        c = cap\n        if c < 1.0:\n            c = 1.0\n        s = (frac + 0.001) * (pseudo + 0.001)\n        s = s * (load / c + U.get(u, 0) + V.get(v, 0) + W.get(t, 0) + 1.0)\n        d = slack + 2.0\n        if d < 1.0:\n            d = 1.0\n        s = s / d\n        if s > b:\n            b = s\n            best = k\n    return best\n",
+    "trigger": "def propose(rows):\n    r = rows[0]\n    kind = r[0]\n    depth = r[1]\n    nodes = r[2]\n    lpit = r[3]\n    dirty = r[4]\n    inc = r[5]\n    gap = r[6]\n    opp = r[7]\n    prev_calls = r[8]\n    acts = r[9]\n    chunks = r[10]\n    cap = r[12]\n    delay = r[13]\n    since = r[14]\n    zeros = r[15]\n    if opp < 1:\n        return 0\n    rate = acts + 1.0\n    rate = rate / (prev_calls + 1.0)\n    cost = since + 1.0\n    tight = min(1.0, float(chunks * delay) / (cap + 1.0))\n    if kind == 1:\n        if depth > 14 and gap >= 0.4:\n            return 0\n        if zeros >= 3 and gap >= 0.25:\n            return 0\n        b = 2 + int(dirty > 12)\n        b = b + int(gap > 0.5)\n        b = b + int(tight > 0.5)\n        return b\n    if kind == 2:\n        if gap < 0.0009:\n            return 0\n        if zeros >= 4 and cost > 900.0 and rate < 0.5:\n            return 0\n        p = 2 + int(nodes > 150)\n        p = p + int(dirty > 10)\n        p = p + int(tight > 0.6)\n        p = p + int(gap > 0.3)\n        if p > 6:\n            p = 6\n        return p\n    q = 3 + int(depth > 6)\n    q = q + int(cost > 400.0)\n    q = q + int(gap > 0.4)\n    if depth <= 9:\n        m = nodes % 4\n        if m == 2:\n            return 0\n        if m == 3 and rate < 0.6:\n            return 0\n    else:\n        if zeros >= 3:\n            return 0\n    if q > 6:\n        q = 6\n    return q\n"
+  },
+  "feedback": {
+    "scores": {
+      "milp": {
+        "reward": 0.7554,
+        "proofs": 1,
+        "lost": 1,
+        "nodes": 14,
+        "lp": 45033,
+        "variables": 7758,
+        "constraints": 7277,
+        "preparation": 0.148,
+        "changes": {
+          "project": 464,
+          "form": 256,
+          "pack": 3508,
+          "strength": 512,
+          "symmetry": 48
+        },
+        "plugins": {}
+      },
+      "joint": {
+        "reward": 0.5505,
+        "proofs": 1,
+        "lost": 1,
+        "nodes": 40,
+        "lp": 54250,
+        "variables": 7758,
+        "constraints": 7277,
+        "preparation": 0.217,
+        "changes": {
+          "project": 464,
+          "form": 256,
+          "pack": 3508,
+          "strength": 512,
+          "symmetry": 48
+        },
+        "plugins": {
+          "prop": [
+            10015,
+            51,
+            9940,
+            0.0761,
+            0
+          ],
+          "sepa": [
+            61,
+            16,
+            0,
+            0.0193,
+            0
+          ],
+          "branch": [
+            38,
+            24,
+            14,
+            0.0261,
+            0
+          ],
+          "presol": [
+            3,
+            74,
+            0,
+            0.0154,
+            0
+          ],
+          "heur": [
+            4,
+            1,
+            0,
+            0.0141,
+            0
+          ]
+        }
+      },
+      "fixed": {
+        "reward": 1.0,
+        "proofs": 2,
+        "lost": 0,
+        "nodes": 66,
+        "lp": 20283,
+        "variables": 8222,
+        "constraints": 7181,
+        "preparation": 0.111,
+        "changes": {},
+        "plugins": {}
+      },
+      "scip": {
+        "reward": 1.2524,
+        "proofs": 2,
+        "lost": 0,
+        "nodes": 188,
+        "lp": 25971,
+        "variables": 8222,
+        "constraints": 7181,
+        "preparation": 0.143,
+        "changes": {},
+        "plugins": {
+          "prop": [
+            4624,
+            84,
+            4389,
+            0.055,
+            0
+          ],
+          "sepa": [
+            78,
+            15,
+            0,
+            0.018,
+            0
+          ],
+          "branch": [
+            141,
+            86,
+            55,
+            0.0518,
+            0
+          ],
+          "presol": [
+            3,
+            74,
+            0,
+            0.0149,
+            0
+          ],
+          "heur": [
+            4,
+            2,
+            0,
+            0.0107,
+            0
+          ]
+        }
+      }
+    },
+    "plugin_columns": "calls,actions,skips,seconds,errors",
+    "backend_incremental": 0.7287,
+    "model_incremental": 0.4395,
+    "objective": "Recover lost proofs and improve cold joint speed. Rewrite one MILP algorithm, one backend. Reduce unhelpful work, including choosing sparse or no additional rows if hurts. Pure GPU graph. No instance id."
+  },
+  "brief": "证据对比：fixed/scip 均 2 证明、0 丢失；milp 与 joint 各丢 1 证明，joint 40 节点、LP 45033→54250、准备 0.217，明显劣于 milp-only(0.148) 与 scip-only(0.143)。milp 改动中 pack 占 3508、strength 512，是主要无效工作量来源；scip 的 prop 高效（4624 次调用、84 动作、4389 跳过），joint 的 prop 几乎空转（10015 调用仅 51 动作）。建议第二轮回写：form 精简 pack/strength 行、改稀疏或按需加行并补上联合可行域完整性；prop 复用 scip 的高跳过低耗模式，去掉 switch 图分支。"
+}
