@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "sha256": {
+    "policy.json": "959289384f9fb78b9db6dc5661df746595ac83d8c70f6a8dc303b9660c78a25a",
+    "requirements.txt": "ce63f8483893b15d8ce21e2cf14372491d703d9458e1753c106e75d826337fa6",
+    "runtime_worker.py": "1bf09c58ca33375ff85dee4e09385e9bd9765d5a607a722c6e2573113b415fac",
+    "schedule-bank.json": "31c3f8fe93fa54309b6126c4f08afc2c9877b8c89456bf37eb8433aa4cebe33f",
+    "scip_selector.py": "62ed14aaaa249dc5603e0bbb3355709cbd81b3dd47e44155f828ed098df18c47",
+    "scip_starts.py": "8db394b4bfc34befdfd74b29dcb8bf933b0f37a31136f526c170f3139d0d0e96",
+    "solve.py": "d791040aa21d51f860db97ec22112da58054fddbd4f692c3a25049e1d8857bb1",
+    "candidate/domain.json": "e48d2c8918d81ffb6a6216110c84db679e16e95d8efd218bac9bb81f92546a6a",
+    "candidate/mapping.py": "af8c8c76d2fdc9dd76e80afb268a87233d49021b15607e0405298e887a93bef1",
+    "candidate/model.py": "1b9d579e18ab0b72850afef516e364d49f2049ac30432bb3ad47497c169b1e1e",
+    "candidate/settings.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "reference/domain.json": "e48d2c8918d81ffb6a6216110c84db679e16e95d8efd218bac9bb81f92546a6a",
+    "reference/mapping.py": "0a8ed60e3900e96d7fb309299a3d5176b617f5c7bfd5a44fd28787f6c5e94f0b",
+    "reference/model.py": "15a2834d0518c2db373c826a2310d80cb55601f0501a8cdfd73f91e6f7c92079",
+    "reference/settings.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "project": "examples/teccl_full_pipeline_v1",
+  "team": "teams/full-pipeline.json",
+  "live_config": "teams/exact-recipes.live.json",
+  "full_config": "teams/exact-recipes.config.json"
+}

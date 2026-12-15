@@ -1,0 +1,730 @@
+{
+  "version": 1,
+  "training": [
+    {
+      "id": "train-mesh-0",
+      "params": {
+        "TopologyParams": {
+          "name": "Mesh",
+          "chassis": 1,
+          "side_length": 3,
+          "chunk_size": 0.0625,
+          "bandwidth_scale": 0.75,
+          "latency_us": 20
+        },
+        "InstanceParams": {
+          "num_chunks": 1,
+          "num_epochs": 8,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 3,
+          "epoch_duration": 0.001
+        }
+      }
+    },
+    {
+      "id": "train-mesh-1",
+      "params": {
+        "TopologyParams": {
+          "name": "Mesh",
+          "chassis": 1,
+          "side_length": 3,
+          "chunk_size": 0.0625,
+          "bandwidth_scale": 1.0,
+          "latency_us": 200
+        },
+        "InstanceParams": {
+          "num_chunks": 1,
+          "num_epochs": 10,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 3,
+          "epoch_duration": 0.001
+        }
+      }
+    },
+    {
+      "id": "train-mesh-2",
+      "params": {
+        "TopologyParams": {
+          "name": "Mesh",
+          "chassis": 1,
+          "side_length": 3,
+          "chunk_size": 0.0625,
+          "bandwidth_scale": 1.5,
+          "latency_us": 600
+        },
+        "InstanceParams": {
+          "num_chunks": 1,
+          "num_epochs": 12,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 3,
+          "epoch_duration": 0.001
+        }
+      }
+    },
+    {
+      "id": "train-mesh-3",
+      "params": {
+        "TopologyParams": {
+          "name": "Mesh",
+          "chassis": 1,
+          "side_length": 3,
+          "chunk_size": 0.0625,
+          "bandwidth_scale": 1.0,
+          "latency_us": 20
+        },
+        "InstanceParams": {
+          "num_chunks": 2,
+          "num_epochs": 10,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 3,
+          "epoch_duration": 0.001
+        }
+      }
+    },
+    {
+      "id": "train-mesh-4",
+      "params": {
+        "TopologyParams": {
+          "name": "Mesh",
+          "chassis": 1,
+          "side_length": 3,
+          "chunk_size": 0.0625,
+          "bandwidth_scale": 1.5,
+          "latency_us": 200
+        },
+        "InstanceParams": {
+          "num_chunks": 2,
+          "num_epochs": 12,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 3,
+          "epoch_duration": 0.001
+        }
+      }
+    },
+    {
+      "id": "train-mesh-5",
+      "params": {
+        "TopologyParams": {
+          "name": "Mesh",
+          "chassis": 1,
+          "side_length": 4,
+          "chunk_size": 0.0625,
+          "bandwidth_scale": 0.8,
+          "latency_us": 400
+        },
+        "InstanceParams": {
+          "num_chunks": 1,
+          "num_epochs": 14,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 3,
+          "epoch_duration": 0.001
+        }
+      }
+    },
+    {
+      "id": "train-mesh-6",
+      "params": {
+        "TopologyParams": {
+          "name": "Mesh",
+          "chassis": 1,
+          "side_length": 4,
+          "chunk_size": 0.0625,
+          "bandwidth_scale": 1.2,
+          "latency_us": 50
+        },
+        "InstanceParams": {
+          "num_chunks": 1,
+          "num_epochs": 10,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 3,
+          "epoch_duration": 0.001
+        }
+      }
+    },
+    {
+      "id": "train-mesh-7",
+      "params": {
+        "TopologyParams": {
+          "name": "Mesh",
+          "chassis": 1,
+          "side_length": 3,
+          "chunk_size": 0.0625,
+          "bandwidth_scale": 2.0,
+          "latency_us": 600
+        },
+        "InstanceParams": {
+          "num_chunks": 2,
+          "num_epochs": 14,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 3,
+          "epoch_duration": 0.001
+        }
+      }
+    },
+    {
+      "id": "train-dgx1-0",
+      "params": {
+        "TopologyParams": {
+          "name": "DGX1",
+          "chassis": 1,
+          "side_length": 3,
+          "chunk_size": 0.0625,
+          "bandwidth_scale": 0.75,
+          "latency_us": 20
+        },
+        "InstanceParams": {
+          "num_chunks": 1,
+          "num_epochs": 8,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 3,
+          "epoch_duration": 0.0025
+        }
+      }
+    },
+    {
+      "id": "train-dgx1-1",
+      "params": {
+        "TopologyParams": {
+          "name": "DGX1",
+          "chassis": 1,
+          "side_length": 3,
+          "chunk_size": 0.0625,
+          "bandwidth_scale": 1.0,
+          "latency_us": 200
+        },
+        "InstanceParams": {
+          "num_chunks": 1,
+          "num_epochs": 10,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 3,
+          "epoch_duration": 0.0025
+        }
+      }
+    },
+    {
+      "id": "train-dgx1-2",
+      "params": {
+        "TopologyParams": {
+          "name": "DGX1",
+          "chassis": 1,
+          "side_length": 3,
+          "chunk_size": 0.0625,
+          "bandwidth_scale": 1.5,
+          "latency_us": 600
+        },
+        "InstanceParams": {
+          "num_chunks": 1,
+          "num_epochs": 12,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 3,
+          "epoch_duration": 0.0025
+        }
+      }
+    },
+    {
+      "id": "train-dgx1-3",
+      "params": {
+        "TopologyParams": {
+          "name": "DGX1",
+          "chassis": 1,
+          "side_length": 3,
+          "chunk_size": 0.0625,
+          "bandwidth_scale": 1.0,
+          "latency_us": 20
+        },
+        "InstanceParams": {
+          "num_chunks": 2,
+          "num_epochs": 10,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 3,
+          "epoch_duration": 0.0025
+        }
+      }
+    },
+    {
+      "id": "train-dgx1-4",
+      "params": {
+        "TopologyParams": {
+          "name": "DGX1",
+          "chassis": 1,
+          "side_length": 3,
+          "chunk_size": 0.0625,
+          "bandwidth_scale": 1.5,
+          "latency_us": 200
+        },
+        "InstanceParams": {
+          "num_chunks": 2,
+          "num_epochs": 12,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 3,
+          "epoch_duration": 0.0025
+        }
+      }
+    },
+    {
+      "id": "train-dgx1-5",
+      "params": {
+        "TopologyParams": {
+          "name": "DGX1",
+          "chassis": 1,
+          "side_length": 3,
+          "chunk_size": 0.0625,
+          "bandwidth_scale": 0.8,
+          "latency_us": 400
+        },
+        "InstanceParams": {
+          "num_chunks": 1,
+          "num_epochs": 14,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 3,
+          "epoch_duration": 0.0025
+        }
+      }
+    },
+    {
+      "id": "train-dgx1-6",
+      "params": {
+        "TopologyParams": {
+          "name": "DGX1",
+          "chassis": 1,
+          "side_length": 3,
+          "chunk_size": 0.0625,
+          "bandwidth_scale": 1.2,
+          "latency_us": 50
+        },
+        "InstanceParams": {
+          "num_chunks": 1,
+          "num_epochs": 10,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 3,
+          "epoch_duration": 0.0025
+        }
+      }
+    },
+    {
+      "id": "train-dgx1-7",
+      "params": {
+        "TopologyParams": {
+          "name": "DGX1",
+          "chassis": 1,
+          "side_length": 3,
+          "chunk_size": 0.0625,
+          "bandwidth_scale": 2.0,
+          "latency_us": 600
+        },
+        "InstanceParams": {
+          "num_chunks": 2,
+          "num_epochs": 14,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 3,
+          "epoch_duration": 0.0025
+        }
+      }
+    }
+  ],
+  "validation": [
+    {
+      "id": "validation-ndv2-0",
+      "params": {
+        "TopologyParams": {
+          "name": "NDv2",
+          "chassis": 1,
+          "side_length": 3,
+          "chunk_size": 0.0625,
+          "bandwidth_scale": 0.8,
+          "latency_us": 200
+        },
+        "InstanceParams": {
+          "num_chunks": 1,
+          "num_epochs": 10,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 3,
+          "epoch_duration": 0.005
+        }
+      }
+    },
+    {
+      "id": "validation-ndv2-1",
+      "params": {
+        "TopologyParams": {
+          "name": "NDv2",
+          "chassis": 2,
+          "side_length": 3,
+          "chunk_size": 0.0625,
+          "bandwidth_scale": 1.0,
+          "latency_us": 20
+        },
+        "InstanceParams": {
+          "num_chunks": 1,
+          "num_epochs": 11,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 3,
+          "epoch_duration": 0.005
+        }
+      }
+    },
+    {
+      "id": "validation-ndv2-2",
+      "params": {
+        "TopologyParams": {
+          "name": "NDv2",
+          "chassis": 2,
+          "side_length": 3,
+          "chunk_size": 0.0625,
+          "bandwidth_scale": 1.25,
+          "latency_us": 800
+        },
+        "InstanceParams": {
+          "num_chunks": 1,
+          "num_epochs": 12,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 3,
+          "epoch_duration": 0.005
+        }
+      }
+    },
+    {
+      "id": "validation-ndv2-3",
+      "params": {
+        "TopologyParams": {
+          "name": "NDv2",
+          "chassis": 1,
+          "side_length": 3,
+          "chunk_size": 0.0625,
+          "bandwidth_scale": 1.5,
+          "latency_us": 600
+        },
+        "InstanceParams": {
+          "num_chunks": 2,
+          "num_epochs": 12,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 3,
+          "epoch_duration": 0.005
+        }
+      }
+    }
+  ],
+  "configuration_test": [
+    {
+      "id": "config-mesh-small",
+      "params": {
+        "TopologyParams": {
+          "name": "Mesh",
+          "chassis": 1,
+          "side_length": 2,
+          "chunk_size": 0.0625,
+          "bandwidth_scale": 0.9,
+          "latency_us": 350
+        },
+        "InstanceParams": {
+          "num_chunks": 2,
+          "num_epochs": 11,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 3,
+          "epoch_duration": 0.001
+        }
+      }
+    },
+    {
+      "id": "config-mesh-large",
+      "params": {
+        "TopologyParams": {
+          "name": "Mesh",
+          "chassis": 1,
+          "side_length": 4,
+          "chunk_size": 0.0625,
+          "bandwidth_scale": 1.35,
+          "latency_us": 300
+        },
+        "InstanceParams": {
+          "num_chunks": 1,
+          "num_epochs": 13,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 3,
+          "epoch_duration": 0.001
+        }
+      }
+    },
+    {
+      "id": "config-dgx1-chunks",
+      "params": {
+        "TopologyParams": {
+          "name": "DGX1",
+          "chassis": 1,
+          "side_length": 3,
+          "chunk_size": 0.0625,
+          "bandwidth_scale": 1.3,
+          "latency_us": 350
+        },
+        "InstanceParams": {
+          "num_chunks": 2,
+          "num_epochs": 11,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 3,
+          "epoch_duration": 0.0025
+        }
+      }
+    },
+    {
+      "id": "config-dgx1-latency",
+      "params": {
+        "TopologyParams": {
+          "name": "DGX1",
+          "chassis": 1,
+          "side_length": 3,
+          "chunk_size": 0.0625,
+          "bandwidth_scale": 0.9,
+          "latency_us": 900
+        },
+        "InstanceParams": {
+          "num_chunks": 1,
+          "num_epochs": 13,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 3,
+          "epoch_duration": 0.0025
+        }
+      }
+    }
+  ],
+  "topology_test": [
+    {
+      "id": "test-dgx2-0",
+      "params": {
+        "TopologyParams": {
+          "name": "DGX2",
+          "chassis": 2,
+          "side_length": 3,
+          "chunk_size": 0.0625,
+          "bandwidth_scale": 0.9,
+          "latency_us": 300
+        },
+        "InstanceParams": {
+          "num_chunks": 1,
+          "num_epochs": 10,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 3,
+          "epoch_duration": 0.005
+        }
+      }
+    },
+    {
+      "id": "test-dgx2-1",
+      "params": {
+        "TopologyParams": {
+          "name": "DGX2",
+          "chassis": 2,
+          "side_length": 3,
+          "chunk_size": 0.0625,
+          "bandwidth_scale": 1.1,
+          "latency_us": 200
+        },
+        "InstanceParams": {
+          "num_chunks": 1,
+          "num_epochs": 10,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 3,
+          "epoch_duration": 0.005
+        }
+      }
+    },
+    {
+      "id": "test-dgx2-2",
+      "params": {
+        "TopologyParams": {
+          "name": "DGX2",
+          "chassis": 2,
+          "side_length": 3,
+          "chunk_size": 0.0625,
+          "bandwidth_scale": 1.35,
+          "latency_us": 700
+        },
+        "InstanceParams": {
+          "num_chunks": 1,
+          "num_epochs": 12,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 3,
+          "epoch_duration": 0.005
+        }
+      }
+    },
+    {
+      "id": "test-dgx2-3",
+      "params": {
+        "TopologyParams": {
+          "name": "DGX2",
+          "chassis": 2,
+          "side_length": 3,
+          "chunk_size": 0.0625,
+          "bandwidth_scale": 1.6,
+          "latency_us": 1100
+        },
+        "InstanceParams": {
+          "num_chunks": 2,
+          "num_epochs": 12,
+          "objective_type": 3,
+          "solution_method": 1,
+          "epoch_type": 3,
+          "epoch_duration": 0.005
+        }
+      }
+    }
+  ],
+  "topology_groups": {
+    "train": [
+      "Mesh",
+      "DGX1"
+    ],
+    "validation": [
+      "NDv2"
+    ],
+    "test": [
+      "DGX2"
+    ]
+  },
+  "profiles": {
+    "default": {},
+    "rins_5": {
+      "heuristics/rins/freq": 5
+    },
+    "rins_off": {
+      "heuristics/rins/freq": -1
+    },
+    "pump_off": {
+      "heuristics/feaspump/freq": -1
+    },
+    "pump_5": {
+      "heuristics/feaspump/freq": 5
+    },
+    "presolve_5": {
+      "presolving/maxrounds": 5
+    },
+    "presolve_10": {
+      "presolving/maxrounds": 10
+    },
+    "presolve_0": {
+      "presolving/maxrounds": 0
+    },
+    "rootcuts_0": {
+      "separating/maxroundsroot": 0
+    },
+    "rootcuts_10": {
+      "separating/maxroundsroot": 10
+    },
+    "rootcuts_30": {
+      "separating/maxroundsroot": 30
+    },
+    "treecuts_0": {
+      "separating/maxrounds": 0
+    },
+    "cuts_lean": {
+      "separating/maxroundsroot": 10,
+      "separating/maxrounds": 1
+    },
+    "pscost": {
+      "branching/pscost/priority": 100000
+    },
+    "reliable_1": {
+      "branching/relpscost/maxreliable": 1.0
+    },
+    "reliable_10": {
+      "branching/relpscost/maxreliable": 10.0
+    },
+    "score_sum": {
+      "branching/scorefunc": "s"
+    },
+    "prefer_binary": {
+      "branching/preferbinary": true
+    },
+    "lp_dual": {
+      "lp/initalgorithm": "d",
+      "lp/resolvealgorithm": "d"
+    },
+    "lp_primal": {
+      "lp/initalgorithm": "p",
+      "lp/resolvealgorithm": "p"
+    },
+    "symmetry_off": {
+      "misc/usesymmetry": 0
+    },
+    "conflict_off": {
+      "conflict/enable": false
+    },
+    "lean_search": {
+      "separating/maxroundsroot": 10,
+      "heuristics/feaspump/freq": -1,
+      "heuristics/rins/freq": 5
+    },
+    "primal_search": {
+      "heuristics/feaspump/freq": 5,
+      "heuristics/rins/freq": 5,
+      "branching/preferbinary": true
+    }
+  },
+  "screen_ids": [
+    "train-mesh-0",
+    "train-mesh-3",
+    "train-mesh-5",
+    "train-mesh-6",
+    "train-dgx1-0",
+    "train-dgx1-3",
+    "train-dgx1-5",
+    "train-dgx1-6"
+  ],
+  "screen_seed": 0,
+  "screen_limit": 6,
+  "finalist_count": 3,
+  "refine_seeds": [
+    1,
+    2,
+    3
+  ],
+  "refine_limit": 12,
+  "evaluation_seeds": [
+    11,
+    23,
+    37,
+    51,
+    71
+  ],
+  "evaluation_limit": 20,
+  "gate": {
+    "minimum_speedup": 1.1,
+    "minimum_case_win_fraction": 0.6,
+    "maximum_case_slowdown": 1.5,
+    "bootstrap_lower": 1.0
+  },
+  "warm_start": "off",
+  "gap": 0,
+  "threads": 1,
+  "test_bank_read_only": true,
+  "scope": "PAPER objective, explicit horizon. Topology families held out within this run; all constructors existed in prior development.",
+  "selection_rule": "Screen 24 fixed profiles, then at most 6 compatible pair combinations of the best 4 non-default profiles; refine top 3 on all training cases; select exactly one before validation; no retries against validation or test.",
+  "deployment_rule": "One global profile only if training and validation gates pass; otherwise defaults. Always report locked challenger on test, separately from deployment."
+}

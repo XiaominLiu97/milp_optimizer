@@ -1,0 +1,392 @@
+{
+  "version": 1,
+  "name": "TECCL 完整离线优化团队",
+  "workflow": "exact_recipes_v1",
+  "nodes": [
+    {
+      "id": "diagnostic",
+      "label": "源码定位",
+      "role": "diagnostic",
+      "enabled": true,
+      "prompt": "This workflow uses reviewed exact transformation templates distilled from prior expert work.\nYour task is a small decision, not writing an entire implementation. Do not claim you invented the template.\nRead only your supplied evidence. Do not infer topology IDs, node counts or held-out performance.\nReturn a concise structured response. Use summary for the conclusion with concrete source evidence,\nassumptions for required mathematical conditions, risks for counterexamples or unsupported branches.\nNo files except settings.json for the backend experiment role. A decision-only approve=true authorizes\nthe named template; it is not an empty code proposal. approve=false must identify a concrete unmet condition.\nIdentify the three expensive source constructs from the supplied cards.\nProduce a short work order: construct -> relevant domain condition -> exact recipe. Distinguish active\ntraining branches from dormant branches. Do not reject a domain-preserving recipe merely because the\ntraining workload does not exercise it. No implementation or speculative timing claims. files=[].\nFull-pipeline contract: use only supplied training evidence. The controller runs the broad parameter search and feature-selector calibration after the MILP stage. Treat deployment as pending until the final pipeline release. The reporter summarizes completed stages without modifying artifacts or selection rules.",
+      "reference": "",
+      "skills": [],
+      "tuning_mode": "parameters",
+      "ldst": {
+        "trials": 10,
+        "max_edits": 5
+      },
+      "evolution": {
+        "generations": 2,
+        "population_size": 2,
+        "islands": 2,
+        "repair_attempts": 1
+      },
+      "upstream_failure_policy": "skip",
+      "workspace": "diagnostic",
+      "model": "",
+      "context": [
+        "sources",
+        "original_sources",
+        "candidate_sources",
+        "instances",
+        "measurements",
+        "reference_measurements",
+        "diagnostic",
+        "history",
+        "upstream",
+        "proposal",
+        "objective",
+        "solver_versions",
+        "release",
+        "reference_material",
+        "loop_state"
+      ],
+      "source_files": [
+        "domain.json",
+        "mapping.py",
+        "model.py",
+        "settings.json",
+        "solver.py"
+      ],
+      "depends_on": [],
+      "base_from": "champion",
+      "position": {
+        "x": 80,
+        "y": 100
+      }
+    },
+    {
+      "id": "max_projection",
+      "label": "max 投影",
+      "role": "formulation",
+      "enabled": true,
+      "prompt": "This workflow uses reviewed exact transformation templates distilled from prior expert work.\nYour task is a small decision, not writing an entire implementation. Do not claim you invented the template.\nRead only your supplied evidence. Do not infer topology IDs, node counts or held-out performance.\nReturn a concise structured response. Use summary for the conclusion with concrete source evidence,\nassumptions for required mathematical conditions, risks for counterexamples or unsupported branches.\nNo files except settings.json for the backend experiment role. A decision-only approve=true authorizes\nthe named template; it is not an empty code proposal. approve=false must identify a concrete unmet condition.\nAudit only max_projection.\nCheck both directions: existence of continuous auxiliary a=max(binary outgoing) with a<=availability is equivalent\nto every outgoing<=availability. GPUs have persistent buffers; copying switches use their existing\nlatency expression. Keep symmetric-copy and noncopy branches exactly as in the supplied replacement.\nThe compiler restores eliminated auxiliaries using actual flow names and original topology metadata.\nCheck no eliminated auxiliary has other objective/constraint uses. Cite the exact retained branch guards.\nRead checked_evidence.branch_table FIRST. In the symmetry=true switch branch the max auxiliary and\nequality remain in the final else block. Do not confuse it with the preceding elif not symmetry.\nFor any alleged counterexample, plug its numbers into both original and proposed inequalities.\nFor example incoming=0, outgoing=1 violates incoming>=outgoing; it is not a feasible projected point.\nReturn files=[]; approve the supplied rule only if these conditions hold.\nFull-pipeline contract: use only supplied training evidence. The controller runs the broad parameter search and feature-selector calibration after the MILP stage. Treat deployment as pending until the final pipeline release. The reporter summarizes completed stages without modifying artifacts or selection rules.",
+      "reference": "",
+      "skills": [],
+      "tuning_mode": "parameters",
+      "ldst": {
+        "trials": 10,
+        "max_edits": 5
+      },
+      "evolution": {
+        "generations": 2,
+        "population_size": 2,
+        "islands": 2,
+        "repair_attempts": 1
+      },
+      "upstream_failure_policy": "skip",
+      "workspace": "max_projection",
+      "model": "",
+      "context": [
+        "sources",
+        "original_sources",
+        "candidate_sources",
+        "instances",
+        "measurements",
+        "reference_measurements",
+        "diagnostic",
+        "history",
+        "upstream",
+        "proposal",
+        "objective",
+        "solver_versions",
+        "release",
+        "reference_material",
+        "loop_state"
+      ],
+      "source_files": [
+        "domain.json",
+        "mapping.py",
+        "model.py",
+        "settings.json",
+        "solver.py"
+      ],
+      "depends_on": [
+        "diagnostic"
+      ],
+      "base_from": "champion",
+      "position": {
+        "x": 270,
+        "y": 280
+      }
+    },
+    {
+      "id": "fixed_min",
+      "label": "min 固定值消除",
+      "role": "formulation",
+      "enabled": true,
+      "prompt": "This workflow uses reviewed exact transformation templates distilled from prior expert work.\nYour task is a small decision, not writing an entire implementation. Do not claim you invented the template.\nRead only your supplied evidence. Do not infer topology IDs, node counts or held-out performance.\nReturn a concise structured response. Use summary for the conclusion with concrete source evidence,\nassumptions for required mathematical conditions, risks for counterexamples or unsupported branches.\nNo files except settings.json for the backend experiment role. A decision-only approve=true authorizes\nthe named template; it is not an empty code proposal. approve=false must identify a concrete unmet condition.\nAudit only fixed_min.\nFor a nonempty collection of binary demand variables, min(d)==1 iff every d==1. Preserve the original\nepoch offset, demanded-pair filtering and switch_to_gpu_link_on guard. Auxiliary is restored as min(d).\nCheck consumers and the supplied replacement, including inactive training branches. files=[].\nFull-pipeline contract: use only supplied training evidence. The controller runs the broad parameter search and feature-selector calibration after the MILP stage. Treat deployment as pending until the final pipeline release. The reporter summarizes completed stages without modifying artifacts or selection rules.",
+      "reference": "",
+      "skills": [],
+      "tuning_mode": "parameters",
+      "ldst": {
+        "trials": 10,
+        "max_edits": 5
+      },
+      "evolution": {
+        "generations": 2,
+        "population_size": 2,
+        "islands": 2,
+        "repair_attempts": 1
+      },
+      "upstream_failure_policy": "skip",
+      "workspace": "fixed_min",
+      "model": "",
+      "context": [
+        "sources",
+        "original_sources",
+        "candidate_sources",
+        "instances",
+        "measurements",
+        "reference_measurements",
+        "diagnostic",
+        "history",
+        "upstream",
+        "proposal",
+        "objective",
+        "solver_versions",
+        "release",
+        "reference_material",
+        "loop_state"
+      ],
+      "source_files": [
+        "domain.json",
+        "mapping.py",
+        "model.py",
+        "settings.json",
+        "solver.py"
+      ],
+      "depends_on": [
+        "diagnostic"
+      ],
+      "base_from": "champion",
+      "position": {
+        "x": 460,
+        "y": 460
+      }
+    },
+    {
+      "id": "demand_and",
+      "label": "完成度 AND 重写",
+      "role": "formulation",
+      "enabled": true,
+      "prompt": "This workflow uses reviewed exact transformation templates distilled from prior expert work.\nYour task is a small decision, not writing an entire implementation. Do not claim you invented the template.\nRead only your supplied evidence. Do not infer topology IDs, node counts or held-out performance.\nReturn a concise structured response. Use summary for the conclusion with concrete source evidence,\nassumptions for required mathematical conditions, risks for counterexamples or unsupported branches.\nNo files except settings.json for the backend experiment role. A decision-only approve=true authorizes\nthe named template; it is not an empty code proposal. approve=false must identify a concrete unmet condition.\nAudit only demand_and.\nFor N binary demands d, max(sum(d)-N+1,0) equals their Boolean AND. The binary min hull yields the same\ninteger feasible objective and a tighter relaxation. Preserve objective sense, coefficients and epoch\nweights. Other objective branches must be unchanged. Mapping reconstructs old objective auxiliaries,\nselector binaries and indicator slacks; do not invent their names. files=[].\nFull-pipeline contract: use only supplied training evidence. The controller runs the broad parameter search and feature-selector calibration after the MILP stage. Treat deployment as pending until the final pipeline release. The reporter summarizes completed stages without modifying artifacts or selection rules.",
+      "reference": "",
+      "skills": [],
+      "tuning_mode": "parameters",
+      "ldst": {
+        "trials": 10,
+        "max_edits": 5
+      },
+      "evolution": {
+        "generations": 2,
+        "population_size": 2,
+        "islands": 2,
+        "repair_attempts": 1
+      },
+      "upstream_failure_policy": "skip",
+      "workspace": "demand_and",
+      "model": "",
+      "context": [
+        "sources",
+        "original_sources",
+        "candidate_sources",
+        "instances",
+        "measurements",
+        "reference_measurements",
+        "diagnostic",
+        "history",
+        "upstream",
+        "proposal",
+        "objective",
+        "solver_versions",
+        "release",
+        "reference_material",
+        "loop_state"
+      ],
+      "source_files": [
+        "domain.json",
+        "mapping.py",
+        "model.py",
+        "settings.json",
+        "solver.py"
+      ],
+      "depends_on": [
+        "diagnostic"
+      ],
+      "base_from": "champion",
+      "position": {
+        "x": 650,
+        "y": 100
+      }
+    },
+    {
+      "id": "scip_parameters",
+      "label": "SCIP 有界实验",
+      "role": "tuning",
+      "enabled": true,
+      "prompt": "This workflow uses reviewed exact transformation templates distilled from prior expert work.\nYour task is a small decision, not writing an entire implementation. Do not claim you invented the template.\nRead only your supplied evidence. Do not infer topology IDs, node counts or held-out performance.\nReturn a concise structured response. Use summary for the conclusion with concrete source evidence,\nassumptions for required mathematical conditions, risks for counterexamples or unsupported branches.\nNo files except settings.json for the backend experiment role. A decision-only approve=true authorizes\nthe named template; it is not an empty code proposal. approve=false must identify a concrete unmet condition.\nChoose at most ONE justified SCIP settings experiment from training evidence.\nFirst account for the structural reduction. Default cold-start SCIP is a valid decision if no parameter\nchange has evidence. No warm start without a verified feasible incumbent; no objective/gap/time/seed\nchanges, no heuristic replacement, no variable fixing. Return files=[] to retain defaults, or exactly\none settings.json with at most two standard SCIP parameter edits. A separate benchmark accepts or\nrejects the experiment; never assume tuning improves performance.\nFull-pipeline contract: use only supplied training evidence. The controller runs the broad parameter search and feature-selector calibration after the MILP stage. Treat deployment as pending until the final pipeline release. The reporter summarizes completed stages without modifying artifacts or selection rules.",
+      "reference": "",
+      "skills": [],
+      "tuning_mode": "parameters",
+      "ldst": {
+        "trials": 10,
+        "max_edits": 5
+      },
+      "evolution": {
+        "generations": 2,
+        "population_size": 2,
+        "islands": 2,
+        "repair_attempts": 1
+      },
+      "upstream_failure_policy": "skip",
+      "workspace": "scip_parameters",
+      "model": "",
+      "context": [
+        "sources",
+        "original_sources",
+        "candidate_sources",
+        "instances",
+        "measurements",
+        "reference_measurements",
+        "diagnostic",
+        "history",
+        "upstream",
+        "proposal",
+        "objective",
+        "solver_versions",
+        "release",
+        "reference_material",
+        "loop_state"
+      ],
+      "source_files": [
+        "domain.json",
+        "mapping.py",
+        "model.py",
+        "settings.json",
+        "solver.py"
+      ],
+      "depends_on": [
+        "max_projection",
+        "fixed_min",
+        "demand_and"
+      ],
+      "base_from": "champion",
+      "position": {
+        "x": 840,
+        "y": 280
+      }
+    },
+    {
+      "id": "verifier",
+      "label": "组合独立复核",
+      "role": "verifier",
+      "enabled": true,
+      "prompt": "This workflow uses reviewed exact transformation templates distilled from prior expert work.\nYour task is a small decision, not writing an entire implementation. Do not claim you invented the template.\nRead only your supplied evidence. Do not infer topology IDs, node counts or held-out performance.\nReturn a concise structured response. Use summary for the conclusion with concrete source evidence,\nassumptions for required mathematical conditions, risks for counterexamples or unsupported branches.\nNo files except settings.json for the backend experiment role. A decision-only approve=true authorizes\nthe named template; it is not an empty code proposal. approve=false must identify a concrete unmet condition.\nIndependently audit the selected exact recipes, their compatibility and lifting rules.\nUse the before/after methods, unchanged-source binding, mapping source, and original-model training\nvalidation. Do not require dormant branches to appear in training; reason about their supplied source.\nReject an actual counterexample or missing required check, not imagined names inconsistent with source.\nEmpirical checks are not a formal proof. files=[]; approve only the concrete compiled candidate.\nFull-pipeline contract: use only supplied training evidence. The controller runs the broad parameter search and feature-selector calibration after the MILP stage. Treat deployment as pending until the final pipeline release. The reporter summarizes completed stages without modifying artifacts or selection rules.",
+      "reference": "",
+      "skills": [],
+      "tuning_mode": "parameters",
+      "ldst": {
+        "trials": 10,
+        "max_edits": 5
+      },
+      "evolution": {
+        "generations": 2,
+        "population_size": 2,
+        "islands": 2,
+        "repair_attempts": 1
+      },
+      "upstream_failure_policy": "skip",
+      "workspace": "verifier",
+      "model": "",
+      "context": [
+        "sources",
+        "original_sources",
+        "candidate_sources",
+        "instances",
+        "measurements",
+        "reference_measurements",
+        "diagnostic",
+        "history",
+        "upstream",
+        "proposal",
+        "objective",
+        "solver_versions",
+        "release",
+        "reference_material",
+        "loop_state"
+      ],
+      "source_files": [
+        "domain.json",
+        "mapping.py",
+        "model.py",
+        "settings.json",
+        "solver.py"
+      ],
+      "depends_on": [
+        "scip_parameters"
+      ],
+      "base_from": "champion",
+      "position": {
+        "x": 1030,
+        "y": 460
+      }
+    },
+    {
+      "id": "reporter",
+      "label": "冻结结果报告",
+      "role": "reporter",
+      "enabled": true,
+      "prompt": "This workflow uses reviewed exact transformation templates distilled from prior expert work.\nYour task is a small decision, not writing an entire implementation. Do not claim you invented the template.\nRead only your supplied evidence. Do not infer topology IDs, node counts or held-out performance.\nReturn a concise structured response. Use summary for the conclusion with concrete source evidence,\nassumptions for required mathematical conditions, risks for counterexamples or unsupported branches.\nNo files except settings.json for the backend experiment role. A decision-only approve=true authorizes\nthe named template; it is not an empty code proposal. approve=false must identify a concrete unmet condition.\nSummarize actual release and measurements only.\nSeparate template knowledge from model decisions, training/validation/test, solve time/process time,\ncompleted optimum ratios/censored timeouts. No universal speedup or 100x claims. files=[].\nFull-pipeline contract: use only supplied training evidence. The controller runs the broad parameter search and feature-selector calibration after the MILP stage. Treat deployment as pending until the final pipeline release. The reporter summarizes completed stages without modifying artifacts or selection rules.",
+      "reference": "",
+      "skills": [],
+      "tuning_mode": "parameters",
+      "ldst": {
+        "trials": 10,
+        "max_edits": 5
+      },
+      "evolution": {
+        "generations": 2,
+        "population_size": 2,
+        "islands": 2,
+        "repair_attempts": 1
+      },
+      "upstream_failure_policy": "skip",
+      "workspace": "reporter",
+      "model": "",
+      "context": [
+        "sources",
+        "original_sources",
+        "candidate_sources",
+        "instances",
+        "measurements",
+        "reference_measurements",
+        "diagnostic",
+        "history",
+        "upstream",
+        "proposal",
+        "objective",
+        "solver_versions",
+        "release",
+        "reference_material",
+        "loop_state"
+      ],
+      "source_files": [
+        "domain.json",
+        "mapping.py",
+        "model.py",
+        "settings.json",
+        "solver.py"
+      ],
+      "depends_on": [
+        "verifier"
+      ],
+      "base_from": "champion",
+      "position": {
+        "x": 1220,
+        "y": 100
+      }
+    }
+  ]
+}

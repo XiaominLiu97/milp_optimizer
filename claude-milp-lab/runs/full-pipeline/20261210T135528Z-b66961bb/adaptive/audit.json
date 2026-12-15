@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "measurements": 196,
+  "statuses": {
+    "optimal": 176,
+    "infeasible": 10,
+    "timelimit": 10
+  },
+  "training_only_fit_reproduced": true,
+  "every_route_reproduced_from_features": true,
+  "complete_matrix": true,
+  "frozen_artifact_unchanged": true,
+  "no_completed_quality_mismatches": true,
+  "certified": true
+}

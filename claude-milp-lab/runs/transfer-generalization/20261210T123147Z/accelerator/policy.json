@@ -1,0 +1,60 @@
+{
+  "settings": {},
+  "feature_envelope": {
+    "nodes": [
+      8,
+      9
+    ],
+    "switches": [
+      0,
+      0
+    ],
+    "links": [
+      28,
+      32
+    ],
+    "chunks": [
+      1,
+      1
+    ],
+    "epochs": [
+      8,
+      10
+    ],
+    "min_epoch_capacity": [
+      1.0,
+      1.6
+    ],
+    "max_latency_epochs": [
+      0.007999999999999998,
+      0.019999999999999997
+    ]
+  },
+  "training_groups": [
+    "Mesh",
+    "DGX1"
+  ],
+  "selection": "default retained; no profile passed offline selection",
+  "recipes": [
+    "max_projection",
+    "fixed_min",
+    "demand_and"
+  ],
+  "source_candidate_sha256": {
+    "domain.json": "a36904a4fb97f47d822c0fea7b2375364b8a31abe515f29727b4c2bd1045605d",
+    "mapping.py": "af8c8c76d2fdc9dd76e80afb268a87233d49021b15607e0405298e887a93bef1",
+    "model.py": "9a871ccc95cec031945b81846d0abdf79047ebc1fa13eeb79c5f2be50fc4fedd",
+    "settings.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+  },
+  "warm_start_min_source_seconds": 0.31287549500120804,
+  "training_gate": {
+    "valid": true,
+    "speedup": 1.1214290081450233,
+    "accepted": true
+  },
+  "validation_gate": {
+    "valid": true,
+    "speedup": 1.0300950263258113,
+    "accepted": false
+  }
+}

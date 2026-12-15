@@ -1,0 +1,103 @@
+{
+  "default": {},
+  "rins_5": {
+    "heuristics/rins/freq": 5
+  },
+  "rins_off": {
+    "heuristics/rins/freq": -1
+  },
+  "pump_off": {
+    "heuristics/feaspump/freq": -1
+  },
+  "pump_5": {
+    "heuristics/feaspump/freq": 5
+  },
+  "presolve_5": {
+    "presolving/maxrounds": 5
+  },
+  "presolve_10": {
+    "presolving/maxrounds": 10
+  },
+  "presolve_0": {
+    "presolving/maxrounds": 0
+  },
+  "rootcuts_0": {
+    "separating/maxroundsroot": 0
+  },
+  "rootcuts_10": {
+    "separating/maxroundsroot": 10
+  },
+  "rootcuts_30": {
+    "separating/maxroundsroot": 30
+  },
+  "treecuts_0": {
+    "separating/maxrounds": 0
+  },
+  "cuts_lean": {
+    "separating/maxroundsroot": 10,
+    "separating/maxrounds": 1
+  },
+  "pscost": {
+    "branching/pscost/priority": 100000
+  },
+  "reliable_1": {
+    "branching/relpscost/maxreliable": 1.0
+  },
+  "reliable_10": {
+    "branching/relpscost/maxreliable": 10.0
+  },
+  "score_sum": {
+    "branching/scorefunc": "s"
+  },
+  "prefer_binary": {
+    "branching/preferbinary": true
+  },
+  "lp_dual": {
+    "lp/initalgorithm": "d",
+    "lp/resolvealgorithm": "d"
+  },
+  "lp_primal": {
+    "lp/initalgorithm": "p",
+    "lp/resolvealgorithm": "p"
+  },
+  "symmetry_off": {
+    "misc/usesymmetry": 0
+  },
+  "conflict_off": {
+    "conflict/enable": false
+  },
+  "lean_search": {
+    "separating/maxroundsroot": 10,
+    "heuristics/feaspump/freq": -1,
+    "heuristics/rins/freq": 5
+  },
+  "primal_search": {
+    "heuristics/feaspump/freq": 5,
+    "heuristics/rins/freq": 5,
+    "branching/preferbinary": true
+  },
+  "joint_rootcuts_0_presolve_5": {
+    "separating/maxroundsroot": 0,
+    "presolving/maxrounds": 5
+  },
+  "joint_rootcuts_0_conflict_off": {
+    "separating/maxroundsroot": 0,
+    "conflict/enable": false
+  },
+  "joint_presolve_5_lean_search": {
+    "presolving/maxrounds": 5,
+    "separating/maxroundsroot": 10,
+    "heuristics/feaspump/freq": -1,
+    "heuristics/rins/freq": 5
+  },
+  "joint_presolve_5_conflict_off": {
+    "presolving/maxrounds": 5,
+    "conflict/enable": false
+  },
+  "joint_lean_search_conflict_off": {
+    "separating/maxroundsroot": 10,
+    "heuristics/feaspump/freq": -1,
+    "heuristics/rins/freq": 5,
+    "conflict/enable": false
+  }
+}

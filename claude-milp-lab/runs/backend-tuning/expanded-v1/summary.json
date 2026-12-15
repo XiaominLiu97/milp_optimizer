@@ -1,0 +1,413 @@
+{
+  "challenger": "joint_rootcuts_0_presolve_5",
+  "settings": {
+    "separating/maxroundsroot": 0,
+    "presolving/maxrounds": 5
+  },
+  "deployment": "默认参数（候选未通过稳定性门槛）",
+  "certified": false,
+  "comparisons": {
+    "training": {
+      "cases": [
+        {
+          "id": "train-dgx1-0",
+          "all_pairs_proven_equal": true,
+          "paired_count": 3,
+          "baseline_seconds": 0.1800359339977149,
+          "candidate_seconds": 0.15968728000007104,
+          "speedup": 1.1274281457961761,
+          "baseline_scip": 0.054127999999999996,
+          "candidate_scip": 0.048947
+        },
+        {
+          "id": "train-dgx1-1",
+          "all_pairs_proven_equal": true,
+          "paired_count": 3,
+          "baseline_seconds": 0.17833569798676763,
+          "candidate_seconds": 0.1866108540125424,
+          "speedup": 0.955655548175035,
+          "baseline_scip": 0.024999,
+          "candidate_scip": 0.054431
+        },
+        {
+          "id": "train-dgx1-2",
+          "all_pairs_proven_equal": true,
+          "paired_count": 3,
+          "baseline_seconds": 0.19853854000393767,
+          "candidate_seconds": 0.22279692300071474,
+          "speedup": 0.8911188598565194,
+          "baseline_scip": 0.027847999999999998,
+          "candidate_scip": 0.060100999999999995
+        },
+        {
+          "id": "train-dgx1-3",
+          "all_pairs_proven_equal": true,
+          "paired_count": 3,
+          "baseline_seconds": 0.5613182749948464,
+          "candidate_seconds": 0.46112006799376104,
+          "speedup": 1.2172930955640844,
+          "baseline_scip": 0.318872,
+          "candidate_scip": 0.216799
+        },
+        {
+          "id": "train-dgx1-4",
+          "all_pairs_proven_equal": true,
+          "paired_count": 3,
+          "baseline_seconds": 0.7604164210060844,
+          "candidate_seconds": 0.658016815999872,
+          "speedup": 1.1556185229865497,
+          "baseline_scip": 0.45617399999999997,
+          "candidate_scip": 0.358765
+        },
+        {
+          "id": "train-dgx1-5",
+          "all_pairs_proven_equal": true,
+          "paired_count": 3,
+          "baseline_seconds": 0.29010638598992955,
+          "candidate_seconds": 0.24287229099718388,
+          "speedup": 1.194481201617575,
+          "baseline_scip": 0.061111,
+          "candidate_scip": 0.074364
+        },
+        {
+          "id": "train-dgx1-6",
+          "all_pairs_proven_equal": true,
+          "paired_count": 3,
+          "baseline_seconds": 0.17708933200628962,
+          "candidate_seconds": 0.21494909400644246,
+          "speedup": 0.8238663801996853,
+          "baseline_scip": 0.027552999999999998,
+          "candidate_scip": 0.057789999999999994
+        },
+        {
+          "id": "train-dgx1-7",
+          "all_pairs_proven_equal": true,
+          "paired_count": 3,
+          "baseline_seconds": 0.41600139600632247,
+          "candidate_seconds": 0.5696597970090806,
+          "speedup": 0.7302628659955991,
+          "baseline_scip": 0.081311,
+          "candidate_scip": 0.22172499999999998
+        },
+        {
+          "id": "train-mesh-0",
+          "all_pairs_proven_equal": true,
+          "paired_count": 3,
+          "baseline_seconds": 0.18551985399972182,
+          "candidate_seconds": 0.19811876400490291,
+          "speedup": 0.9364072854559636,
+          "baseline_scip": 0.057775999999999994,
+          "candidate_scip": 0.055694
+        },
+        {
+          "id": "train-mesh-1",
+          "all_pairs_proven_equal": true,
+          "paired_count": 3,
+          "baseline_seconds": 0.21655344701139256,
+          "candidate_seconds": 0.19879252699320205,
+          "speedup": 1.0893440024473247,
+          "baseline_scip": 0.049564,
+          "candidate_scip": 0.043544
+        },
+        {
+          "id": "train-mesh-2",
+          "all_pairs_proven_equal": true,
+          "paired_count": 3,
+          "baseline_seconds": 0.2022700410016114,
+          "candidate_seconds": 0.2332581829978153,
+          "speedup": 0.8671508900654767,
+          "baseline_scip": 0.032484,
+          "candidate_scip": 0.070972
+        },
+        {
+          "id": "train-mesh-3",
+          "all_pairs_proven_equal": true,
+          "paired_count": 3,
+          "baseline_seconds": 4.1284636509954,
+          "candidate_seconds": 2.0102019699988887,
+          "speedup": 2.0537556487409483,
+          "baseline_scip": 3.855912,
+          "candidate_scip": 1.760632
+        },
+        {
+          "id": "train-mesh-4",
+          "all_pairs_proven_equal": true,
+          "paired_count": 3,
+          "baseline_seconds": 0.4466294019948691,
+          "candidate_seconds": 0.43455751000146847,
+          "speedup": 1.0277797339030221,
+          "baseline_scip": 0.159413,
+          "candidate_scip": 0.156477
+        },
+        {
+          "id": "train-mesh-5",
+          "all_pairs_proven_equal": true,
+          "paired_count": 3,
+          "baseline_seconds": 2.0493693349999376,
+          "candidate_seconds": 0.7864704410021659,
+          "speedup": 2.6057804949268193,
+          "baseline_scip": 1.45981,
+          "candidate_scip": 0.225657
+        },
+        {
+          "id": "train-mesh-6",
+          "all_pairs_proven_equal": true,
+          "paired_count": 3,
+          "baseline_seconds": 3.719921811003587,
+          "candidate_seconds": 0.9992825780063868,
+          "speedup": 3.722592480722517,
+          "baseline_scip": 3.291567,
+          "candidate_scip": 0.578765
+        },
+        {
+          "id": "train-mesh-7",
+          "all_pairs_proven_equal": true,
+          "paired_count": 3,
+          "baseline_seconds": 0.5858938319870504,
+          "candidate_seconds": 0.6296357100072782,
+          "speedup": 0.9305282763906096,
+          "baseline_scip": 0.232647,
+          "candidate_scip": 0.266526
+        }
+      ],
+      "geomean_completed_case_speedup": 1.190854132424295,
+      "case_bootstrap_95_interval": [
+        0.9849385361727657,
+        1.5153800986684862
+      ],
+      "case_win_fraction": 0.5625,
+      "unresolved_pairs": [],
+      "quality_mismatches": [],
+      "all_pairs_proven_equal": true,
+      "accepted": false
+    },
+    "validation": {
+      "cases": [
+        {
+          "id": "validation-ndv2-0",
+          "all_pairs_proven_equal": true,
+          "paired_count": 5,
+          "baseline_seconds": 0.2089713300083531,
+          "candidate_seconds": 0.2354165570141049,
+          "speedup": 0.8876662400420403,
+          "baseline_scip": 0.032965999999999995,
+          "candidate_scip": 0.063169
+        },
+        {
+          "id": "validation-ndv2-1",
+          "all_pairs_proven_equal": false,
+          "paired_count": 0,
+          "baseline_seconds": null,
+          "candidate_seconds": null,
+          "speedup": null,
+          "baseline_scip": null,
+          "candidate_scip": null
+        },
+        {
+          "id": "validation-ndv2-2",
+          "all_pairs_proven_equal": true,
+          "paired_count": 5,
+          "baseline_seconds": 0.639635350991739,
+          "candidate_seconds": 1.0581393199972808,
+          "speedup": 0.6044906742463579,
+          "baseline_scip": 0.39525899999999997,
+          "candidate_scip": 0.6314139999999999
+        },
+        {
+          "id": "validation-ndv2-3",
+          "all_pairs_proven_equal": true,
+          "paired_count": 5,
+          "baseline_seconds": 0.41213346799486317,
+          "candidate_seconds": 0.5014151939976728,
+          "speedup": 0.8219405253937638,
+          "baseline_scip": 0.071493,
+          "candidate_scip": 0.163844
+        }
+      ],
+      "geomean_completed_case_speedup": 0.7611902800167003,
+      "case_bootstrap_95_interval": [
+        0.6044906742463579,
+        0.8876662400420403
+      ],
+      "case_win_fraction": 0.0,
+      "unresolved_pairs": [
+        [
+          "validation-ndv2-1",
+          11
+        ],
+        [
+          "validation-ndv2-1",
+          23
+        ],
+        [
+          "validation-ndv2-1",
+          37
+        ],
+        [
+          "validation-ndv2-1",
+          51
+        ],
+        [
+          "validation-ndv2-1",
+          71
+        ]
+      ],
+      "quality_mismatches": [],
+      "all_pairs_proven_equal": false,
+      "accepted": false
+    },
+    "topology_test": {
+      "cases": [
+        {
+          "id": "test-dgx2-0",
+          "all_pairs_proven_equal": false,
+          "paired_count": 1,
+          "baseline_seconds": 14.977699169001426,
+          "candidate_seconds": 14.31626374500047,
+          "speedup": null,
+          "baseline_scip": 13.11019,
+          "candidate_scip": 11.646424
+        },
+        {
+          "id": "test-dgx2-1",
+          "all_pairs_proven_equal": true,
+          "paired_count": 5,
+          "baseline_seconds": 6.007230532995891,
+          "candidate_seconds": 3.008723645005375,
+          "speedup": 1.9966042886551512,
+          "baseline_scip": 3.733374,
+          "candidate_scip": 1.149797
+        },
+        {
+          "id": "test-dgx2-2",
+          "all_pairs_proven_equal": true,
+          "paired_count": 5,
+          "baseline_seconds": 5.118377806007629,
+          "candidate_seconds": 4.56369440999697,
+          "speedup": 1.1215426245007996,
+          "baseline_scip": 2.829288,
+          "candidate_scip": 2.430597
+        },
+        {
+          "id": "test-dgx2-3",
+          "all_pairs_proven_equal": false,
+          "paired_count": 0,
+          "baseline_seconds": null,
+          "candidate_seconds": null,
+          "speedup": null,
+          "baseline_scip": null,
+          "candidate_scip": null
+        }
+      ],
+      "geomean_completed_case_speedup": 1.496421335716599,
+      "case_bootstrap_95_interval": [
+        1.1215426245007996,
+        1.9966042886551512
+      ],
+      "case_win_fraction": 0.5,
+      "unresolved_pairs": [
+        [
+          "test-dgx2-0",
+          11
+        ],
+        [
+          "test-dgx2-0",
+          23
+        ],
+        [
+          "test-dgx2-0",
+          37
+        ],
+        [
+          "test-dgx2-0",
+          71
+        ],
+        [
+          "test-dgx2-3",
+          11
+        ],
+        [
+          "test-dgx2-3",
+          23
+        ],
+        [
+          "test-dgx2-3",
+          37
+        ],
+        [
+          "test-dgx2-3",
+          51
+        ],
+        [
+          "test-dgx2-3",
+          71
+        ]
+      ],
+      "quality_mismatches": [],
+      "all_pairs_proven_equal": false,
+      "accepted": false
+    },
+    "configuration_test": {
+      "cases": [
+        {
+          "id": "config-dgx1-chunks",
+          "all_pairs_proven_equal": true,
+          "paired_count": 5,
+          "baseline_seconds": 0.5570326790038962,
+          "candidate_seconds": 0.4484471809992101,
+          "speedup": 1.2421366497671826,
+          "baseline_scip": 0.286213,
+          "candidate_scip": 0.196289
+        },
+        {
+          "id": "config-dgx1-latency",
+          "all_pairs_proven_equal": true,
+          "paired_count": 5,
+          "baseline_seconds": 0.24122192099457607,
+          "candidate_seconds": 0.24292177500319667,
+          "speedup": 0.9930024634119431,
+          "baseline_scip": 0.050163,
+          "candidate_scip": 0.06485099999999999
+        },
+        {
+          "id": "config-mesh-large",
+          "all_pairs_proven_equal": true,
+          "paired_count": 5,
+          "baseline_seconds": 0.776585742001771,
+          "candidate_seconds": 0.8238284739927622,
+          "speedup": 0.9426546502307394,
+          "baseline_scip": 0.186583,
+          "candidate_scip": 0.24742499999999998
+        },
+        {
+          "id": "config-mesh-small",
+          "all_pairs_proven_equal": true,
+          "paired_count": 5,
+          "baseline_seconds": 0.12680222699418664,
+          "candidate_seconds": 0.12733218699577264,
+          "speedup": 0.9958379729894721,
+          "baseline_scip": 0.050631999999999996,
+          "candidate_scip": 0.049616
+        }
+      ],
+      "geomean_completed_case_speedup": 1.0373259673395134,
+      "case_bootstrap_95_interval": [
+        0.9556780942935829,
+        1.1745313506565134
+      ],
+      "case_win_fraction": 0.25,
+      "unresolved_pairs": [],
+      "quality_mismatches": [],
+      "all_pairs_proven_equal": true,
+      "accepted": false
+    }
+  },
+  "measurements": 544,
+  "offline_seconds": 1202.5247257700103,
+  "profile_count": 29,
+  "manifest_unchanged": true,
+  "versions": {
+    "pyscipopt": "6.3.0",
+    "scip": "10.0.2"
+  }
+}

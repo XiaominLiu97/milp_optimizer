@@ -1,0 +1,5 @@
+{
+  "bundle": "runs/transfer-generalization/20261210T123147Z/accelerator",
+  "evaluation": "runs/transfer-generalization/20261210T123147Z/report.md",
+  "scope": "Mesh, DGX1, DGX2, NDv2; exact explicit-horizon AllGather"
+}

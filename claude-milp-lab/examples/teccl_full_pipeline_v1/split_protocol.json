@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "full-pipeline-topology-family-v1",
+  "group_by": "TopologyParams.name",
+  "groups": {
+    "train": [
+      "DGX1",
+      "Mesh"
+    ],
+    "validation": [
+      "NDv2"
+    ],
+    "test": [
+      "DGX2"
+    ]
+  },
+  "instances_sha256": "6453bf8e72fb7acb3f91ffb0db8e04bc7e2fe73264efa586ce344b24d0723171",
+  "counts": {
+    "train": 6,
+    "validation": 3,
+    "test": 3
+  },
+  "proposal_instances": "train only",
+  "validation_usage": "Deferred to complete pipeline after selector freeze",
+  "test_usage": "Deferred to complete pipeline; no tuning after final tests",
+  "source_topologies_visible": true
+}

@@ -1,0 +1,787 @@
+{
+  "settings": {},
+  "feature_envelope": {},
+  "training_groups": [
+    "Mesh",
+    "DGX1"
+  ],
+  "selection": "feature-conditioned offline portfolio",
+  "recipes": [
+    "max_projection",
+    "fixed_min",
+    "demand_and"
+  ],
+  "source_candidate_sha256": {
+    "domain.json": "a36904a4fb97f47d822c0fea7b2375364b8a31abe515f29727b4c2bd1045605d",
+    "mapping.py": "af8c8c76d2fdc9dd76e80afb268a87233d49021b15607e0405298e887a93bef1",
+    "model.py": "9a871ccc95cec031945b81846d0abdf79047ebc1fa13eeb79c5f2be50fc4fedd",
+    "settings.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+  },
+  "selector": {
+    "version": 1,
+    "enabled": true,
+    "profiles": {
+      "default": {},
+      "joint_rootcuts_0_presolve_5": {
+        "separating/maxroundsroot": 0,
+        "presolving/maxrounds": 5
+      },
+      "joint_rootcuts_0_conflict_off": {
+        "separating/maxroundsroot": 0,
+        "conflict/enable": false
+      },
+      "joint_presolve_5_lean_search": {
+        "presolving/maxrounds": 5,
+        "separating/maxroundsroot": 10,
+        "heuristics/feaspump/freq": -1,
+        "heuristics/rins/freq": 5
+      }
+    },
+    "examples": [
+      {
+        "id": "train-dgx1-0",
+        "features": {
+          "nodes": 8,
+          "switches": 0,
+          "links": 32,
+          "chunks": 1,
+          "epochs": 8,
+          "min_epoch_capacity": 0.75,
+          "max_epoch_capacity": 1.5,
+          "max_latency_epochs": 0.007999999999999998,
+          "min_degree": 4,
+          "max_degree": 4,
+          "objective": 3,
+          "switch_copy": 1,
+          "switch_to_gpu_link_on": 0,
+          "symmetry": 0,
+          "one_less_epoch": 0,
+          "alpha_threshold": 0.1
+        },
+        "evidence": {
+          "default": {
+            "valid": true,
+            "minimum_seed_speedup": 1.0,
+            "median_speedup": 1.0
+          },
+          "joint_rootcuts_0_presolve_5": {
+            "valid": true,
+            "minimum_seed_speedup": 0.8041302846580853,
+            "median_speedup": 1.071759286134774
+          },
+          "joint_rootcuts_0_conflict_off": {
+            "valid": true,
+            "minimum_seed_speedup": 0.9598304878201005,
+            "median_speedup": 1.1488467175724424
+          },
+          "joint_presolve_5_lean_search": {
+            "valid": true,
+            "minimum_seed_speedup": 0.9956736561340915,
+            "median_speedup": 1.0123842615771543
+          }
+        }
+      },
+      {
+        "id": "train-dgx1-1",
+        "features": {
+          "nodes": 8,
+          "switches": 0,
+          "links": 32,
+          "chunks": 1,
+          "epochs": 10,
+          "min_epoch_capacity": 1.0,
+          "max_epoch_capacity": 2.0,
+          "max_latency_epochs": 0.07999999999999999,
+          "min_degree": 4,
+          "max_degree": 4,
+          "objective": 3,
+          "switch_copy": 1,
+          "switch_to_gpu_link_on": 0,
+          "symmetry": 0,
+          "one_less_epoch": 0,
+          "alpha_threshold": 0.1
+        },
+        "evidence": {
+          "default": {
+            "valid": true,
+            "minimum_seed_speedup": 1.0,
+            "median_speedup": 1.0
+          },
+          "joint_rootcuts_0_presolve_5": {
+            "valid": true,
+            "minimum_seed_speedup": 0.8198102169179912,
+            "median_speedup": 0.9287846529339188
+          },
+          "joint_rootcuts_0_conflict_off": {
+            "valid": true,
+            "minimum_seed_speedup": 0.8841607356000922,
+            "median_speedup": 0.959688070306944
+          },
+          "joint_presolve_5_lean_search": {
+            "valid": true,
+            "minimum_seed_speedup": 0.7483133738265588,
+            "median_speedup": 0.833833206616132
+          }
+        }
+      },
+      {
+        "id": "train-dgx1-2",
+        "features": {
+          "nodes": 8,
+          "switches": 0,
+          "links": 32,
+          "chunks": 1,
+          "epochs": 12,
+          "min_epoch_capacity": 1.5,
+          "max_epoch_capacity": 3.0,
+          "max_latency_epochs": 0.23999999999999996,
+          "min_degree": 4,
+          "max_degree": 4,
+          "objective": 3,
+          "switch_copy": 1,
+          "switch_to_gpu_link_on": 0,
+          "symmetry": 0,
+          "one_less_epoch": 0,
+          "alpha_threshold": 0.1
+        },
+        "evidence": {
+          "default": {
+            "valid": true,
+            "minimum_seed_speedup": 1.0,
+            "median_speedup": 1.0
+          },
+          "joint_rootcuts_0_presolve_5": {
+            "valid": true,
+            "minimum_seed_speedup": 0.7539192768291229,
+            "median_speedup": 0.8936175174108477
+          },
+          "joint_rootcuts_0_conflict_off": {
+            "valid": true,
+            "minimum_seed_speedup": 0.909332691105154,
+            "median_speedup": 0.9525050974823988
+          },
+          "joint_presolve_5_lean_search": {
+            "valid": true,
+            "minimum_seed_speedup": 0.7470720172718829,
+            "median_speedup": 0.7782981860563535
+          }
+        }
+      },
+      {
+        "id": "train-dgx1-3",
+        "features": {
+          "nodes": 8,
+          "switches": 0,
+          "links": 32,
+          "chunks": 2,
+          "epochs": 10,
+          "min_epoch_capacity": 1.0,
+          "max_epoch_capacity": 2.0,
+          "max_latency_epochs": 0.007999999999999998,
+          "min_degree": 4,
+          "max_degree": 4,
+          "objective": 3,
+          "switch_copy": 1,
+          "switch_to_gpu_link_on": 0,
+          "symmetry": 0,
+          "one_less_epoch": 0,
+          "alpha_threshold": 0.1
+        },
+        "evidence": {
+          "default": {
+            "valid": true,
+            "minimum_seed_speedup": 1.0,
+            "median_speedup": 1.0
+          },
+          "joint_rootcuts_0_presolve_5": {
+            "valid": true,
+            "minimum_seed_speedup": 1.1787297674761597,
+            "median_speedup": 1.31389370541004
+          },
+          "joint_rootcuts_0_conflict_off": {
+            "valid": true,
+            "minimum_seed_speedup": 0.9513769285578224,
+            "median_speedup": 0.9987860013199679
+          },
+          "joint_presolve_5_lean_search": {
+            "valid": true,
+            "minimum_seed_speedup": 0.9379190607587151,
+            "median_speedup": 1.2405685068951164
+          }
+        }
+      },
+      {
+        "id": "train-dgx1-4",
+        "features": {
+          "nodes": 8,
+          "switches": 0,
+          "links": 32,
+          "chunks": 2,
+          "epochs": 12,
+          "min_epoch_capacity": 1.5,
+          "max_epoch_capacity": 3.0,
+          "max_latency_epochs": 0.07999999999999999,
+          "min_degree": 4,
+          "max_degree": 4,
+          "objective": 3,
+          "switch_copy": 1,
+          "switch_to_gpu_link_on": 0,
+          "symmetry": 0,
+          "one_less_epoch": 0,
+          "alpha_threshold": 0.1
+        },
+        "evidence": {
+          "default": {
+            "valid": true,
+            "minimum_seed_speedup": 1.0,
+            "median_speedup": 1.0
+          },
+          "joint_rootcuts_0_presolve_5": {
+            "valid": true,
+            "minimum_seed_speedup": 1.1034931405229036,
+            "median_speedup": 1.174363994564166
+          },
+          "joint_rootcuts_0_conflict_off": {
+            "valid": true,
+            "minimum_seed_speedup": 0.923599973131342,
+            "median_speedup": 0.967875581736135
+          },
+          "joint_presolve_5_lean_search": {
+            "valid": true,
+            "minimum_seed_speedup": 1.113067761718497,
+            "median_speedup": 1.1945620836513584
+          }
+        }
+      },
+      {
+        "id": "train-dgx1-5",
+        "features": {
+          "nodes": 8,
+          "switches": 0,
+          "links": 32,
+          "chunks": 1,
+          "epochs": 14,
+          "min_epoch_capacity": 0.8,
+          "max_epoch_capacity": 1.6,
+          "max_latency_epochs": 0.15999999999999998,
+          "min_degree": 4,
+          "max_degree": 4,
+          "objective": 3,
+          "switch_copy": 1,
+          "switch_to_gpu_link_on": 0,
+          "symmetry": 0,
+          "one_less_epoch": 0,
+          "alpha_threshold": 0.1
+        },
+        "evidence": {
+          "default": {
+            "valid": true,
+            "minimum_seed_speedup": 1.0,
+            "median_speedup": 1.0
+          },
+          "joint_rootcuts_0_presolve_5": {
+            "valid": true,
+            "minimum_seed_speedup": 0.9345204343849843,
+            "median_speedup": 0.9564847610279512
+          },
+          "joint_rootcuts_0_conflict_off": {
+            "valid": true,
+            "minimum_seed_speedup": 0.9533078367327709,
+            "median_speedup": 0.9735573512156959
+          },
+          "joint_presolve_5_lean_search": {
+            "valid": true,
+            "minimum_seed_speedup": 0.7887198247265073,
+            "median_speedup": 0.8436635513306238
+          }
+        }
+      },
+      {
+        "id": "train-dgx1-6",
+        "features": {
+          "nodes": 8,
+          "switches": 0,
+          "links": 32,
+          "chunks": 1,
+          "epochs": 10,
+          "min_epoch_capacity": 1.2,
+          "max_epoch_capacity": 2.4,
+          "max_latency_epochs": 0.019999999999999997,
+          "min_degree": 4,
+          "max_degree": 4,
+          "objective": 3,
+          "switch_copy": 1,
+          "switch_to_gpu_link_on": 0,
+          "symmetry": 0,
+          "one_less_epoch": 0,
+          "alpha_threshold": 0.1
+        },
+        "evidence": {
+          "default": {
+            "valid": true,
+            "minimum_seed_speedup": 1.0,
+            "median_speedup": 1.0
+          },
+          "joint_rootcuts_0_presolve_5": {
+            "valid": true,
+            "minimum_seed_speedup": 0.7605586594774324,
+            "median_speedup": 0.8282624937086612
+          },
+          "joint_rootcuts_0_conflict_off": {
+            "valid": true,
+            "minimum_seed_speedup": 1.0378673555506521,
+            "median_speedup": 1.160436878547044
+          },
+          "joint_presolve_5_lean_search": {
+            "valid": true,
+            "minimum_seed_speedup": 0.8283587135155219,
+            "median_speedup": 0.8497415812467847
+          }
+        }
+      },
+      {
+        "id": "train-dgx1-7",
+        "features": {
+          "nodes": 8,
+          "switches": 0,
+          "links": 32,
+          "chunks": 2,
+          "epochs": 14,
+          "min_epoch_capacity": 2.0,
+          "max_epoch_capacity": 4.0,
+          "max_latency_epochs": 0.23999999999999996,
+          "min_degree": 4,
+          "max_degree": 4,
+          "objective": 3,
+          "switch_copy": 1,
+          "switch_to_gpu_link_on": 0,
+          "symmetry": 0,
+          "one_less_epoch": 0,
+          "alpha_threshold": 0.1
+        },
+        "evidence": {
+          "default": {
+            "valid": true,
+            "minimum_seed_speedup": 1.0,
+            "median_speedup": 1.0
+          },
+          "joint_rootcuts_0_presolve_5": {
+            "valid": true,
+            "minimum_seed_speedup": 0.7585176248186967,
+            "median_speedup": 0.8029781909861564
+          },
+          "joint_rootcuts_0_conflict_off": {
+            "valid": true,
+            "minimum_seed_speedup": 0.9456730842999972,
+            "median_speedup": 1.05003533493107
+          },
+          "joint_presolve_5_lean_search": {
+            "valid": true,
+            "minimum_seed_speedup": 0.7655925371192821,
+            "median_speedup": 0.7942792297510424
+          }
+        }
+      },
+      {
+        "id": "train-mesh-0",
+        "features": {
+          "nodes": 9,
+          "switches": 0,
+          "links": 28,
+          "chunks": 1,
+          "epochs": 8,
+          "min_epoch_capacity": 1.2,
+          "max_epoch_capacity": 1.2,
+          "max_latency_epochs": 0.019999999999999997,
+          "min_degree": 2,
+          "max_degree": 4,
+          "objective": 3,
+          "switch_copy": 1,
+          "switch_to_gpu_link_on": 0,
+          "symmetry": 0,
+          "one_less_epoch": 0,
+          "alpha_threshold": 0.1
+        },
+        "evidence": {
+          "default": {
+            "valid": true,
+            "minimum_seed_speedup": 1.0,
+            "median_speedup": 1.0
+          },
+          "joint_rootcuts_0_presolve_5": {
+            "valid": true,
+            "minimum_seed_speedup": 0.9153152637279746,
+            "median_speedup": 0.9701561945156244
+          },
+          "joint_rootcuts_0_conflict_off": {
+            "valid": true,
+            "minimum_seed_speedup": 0.8739509718984626,
+            "median_speedup": 1.030096377689806
+          },
+          "joint_presolve_5_lean_search": {
+            "valid": true,
+            "minimum_seed_speedup": 0.8927276847138687,
+            "median_speedup": 1.109532997322927
+          }
+        }
+      },
+      {
+        "id": "train-mesh-1",
+        "features": {
+          "nodes": 9,
+          "switches": 0,
+          "links": 28,
+          "chunks": 1,
+          "epochs": 10,
+          "min_epoch_capacity": 1.6,
+          "max_epoch_capacity": 1.6,
+          "max_latency_epochs": 0.19999999999999998,
+          "min_degree": 2,
+          "max_degree": 4,
+          "objective": 3,
+          "switch_copy": 1,
+          "switch_to_gpu_link_on": 0,
+          "symmetry": 0,
+          "one_less_epoch": 0,
+          "alpha_threshold": 0.1
+        },
+        "evidence": {
+          "default": {
+            "valid": true,
+            "minimum_seed_speedup": 1.0,
+            "median_speedup": 1.0
+          },
+          "joint_rootcuts_0_presolve_5": {
+            "valid": true,
+            "minimum_seed_speedup": 1.0475878918122576,
+            "median_speedup": 1.051737722008269
+          },
+          "joint_rootcuts_0_conflict_off": {
+            "valid": true,
+            "minimum_seed_speedup": 0.9295815446421098,
+            "median_speedup": 0.9818229341810097
+          },
+          "joint_presolve_5_lean_search": {
+            "valid": true,
+            "minimum_seed_speedup": 0.9564534071690323,
+            "median_speedup": 1.030034608077659
+          }
+        }
+      },
+      {
+        "id": "train-mesh-2",
+        "features": {
+          "nodes": 9,
+          "switches": 0,
+          "links": 28,
+          "chunks": 1,
+          "epochs": 12,
+          "min_epoch_capacity": 2.4,
+          "max_epoch_capacity": 2.4,
+          "max_latency_epochs": 0.6,
+          "min_degree": 2,
+          "max_degree": 4,
+          "objective": 3,
+          "switch_copy": 1,
+          "switch_to_gpu_link_on": 0,
+          "symmetry": 0,
+          "one_less_epoch": 0,
+          "alpha_threshold": 0.1
+        },
+        "evidence": {
+          "default": {
+            "valid": true,
+            "minimum_seed_speedup": 1.0,
+            "median_speedup": 1.0
+          },
+          "joint_rootcuts_0_presolve_5": {
+            "valid": true,
+            "minimum_seed_speedup": 0.7607815535889496,
+            "median_speedup": 0.9401534203302282
+          },
+          "joint_rootcuts_0_conflict_off": {
+            "valid": true,
+            "minimum_seed_speedup": 0.7690069996436455,
+            "median_speedup": 0.9000373013845686
+          },
+          "joint_presolve_5_lean_search": {
+            "valid": true,
+            "minimum_seed_speedup": 0.859234043562325,
+            "median_speedup": 0.8677831641206002
+          }
+        }
+      },
+      {
+        "id": "train-mesh-3",
+        "features": {
+          "nodes": 9,
+          "switches": 0,
+          "links": 28,
+          "chunks": 2,
+          "epochs": 10,
+          "min_epoch_capacity": 1.6,
+          "max_epoch_capacity": 1.6,
+          "max_latency_epochs": 0.019999999999999997,
+          "min_degree": 2,
+          "max_degree": 4,
+          "objective": 3,
+          "switch_copy": 1,
+          "switch_to_gpu_link_on": 0,
+          "symmetry": 0,
+          "one_less_epoch": 0,
+          "alpha_threshold": 0.1
+        },
+        "evidence": {
+          "default": {
+            "valid": true,
+            "minimum_seed_speedup": 1.0,
+            "median_speedup": 1.0
+          },
+          "joint_rootcuts_0_presolve_5": {
+            "valid": true,
+            "minimum_seed_speedup": 1.8268960562069958,
+            "median_speedup": 2.0882162585704362
+          },
+          "joint_rootcuts_0_conflict_off": {
+            "valid": true,
+            "minimum_seed_speedup": 0.9678943273973384,
+            "median_speedup": 1.7780445413008252
+          },
+          "joint_presolve_5_lean_search": {
+            "valid": false,
+            "minimum_seed_speedup": 0.33659058031111905,
+            "median_speedup": 1.143548772085733
+          }
+        }
+      },
+      {
+        "id": "train-mesh-4",
+        "features": {
+          "nodes": 9,
+          "switches": 0,
+          "links": 28,
+          "chunks": 2,
+          "epochs": 12,
+          "min_epoch_capacity": 2.4,
+          "max_epoch_capacity": 2.4,
+          "max_latency_epochs": 0.19999999999999998,
+          "min_degree": 2,
+          "max_degree": 4,
+          "objective": 3,
+          "switch_copy": 1,
+          "switch_to_gpu_link_on": 0,
+          "symmetry": 0,
+          "one_less_epoch": 0,
+          "alpha_threshold": 0.1
+        },
+        "evidence": {
+          "default": {
+            "valid": true,
+            "minimum_seed_speedup": 1.0,
+            "median_speedup": 1.0
+          },
+          "joint_rootcuts_0_presolve_5": {
+            "valid": true,
+            "minimum_seed_speedup": 0.9973065899718457,
+            "median_speedup": 1.0180148357285779
+          },
+          "joint_rootcuts_0_conflict_off": {
+            "valid": true,
+            "minimum_seed_speedup": 0.9958948340462195,
+            "median_speedup": 1.0062753508561457
+          },
+          "joint_presolve_5_lean_search": {
+            "valid": true,
+            "minimum_seed_speedup": 1.0209758646222493,
+            "median_speedup": 1.0318623675210543
+          }
+        }
+      },
+      {
+        "id": "train-mesh-5",
+        "features": {
+          "nodes": 16,
+          "switches": 0,
+          "links": 54,
+          "chunks": 1,
+          "epochs": 14,
+          "min_epoch_capacity": 1.28,
+          "max_epoch_capacity": 1.28,
+          "max_latency_epochs": 0.39999999999999997,
+          "min_degree": 2,
+          "max_degree": 4,
+          "objective": 3,
+          "switch_copy": 1,
+          "switch_to_gpu_link_on": 0,
+          "symmetry": 0,
+          "one_less_epoch": 0,
+          "alpha_threshold": 0.1
+        },
+        "evidence": {
+          "default": {
+            "valid": true,
+            "minimum_seed_speedup": 1.0,
+            "median_speedup": 1.0
+          },
+          "joint_rootcuts_0_presolve_5": {
+            "valid": true,
+            "minimum_seed_speedup": 2.501252025298943,
+            "median_speedup": 2.531204099023976
+          },
+          "joint_rootcuts_0_conflict_off": {
+            "valid": true,
+            "minimum_seed_speedup": 0.9584604104470701,
+            "median_speedup": 0.9618615473888804
+          },
+          "joint_presolve_5_lean_search": {
+            "valid": true,
+            "minimum_seed_speedup": 2.4238158004300234,
+            "median_speedup": 2.4979883425060643
+          }
+        }
+      },
+      {
+        "id": "train-mesh-6",
+        "features": {
+          "nodes": 16,
+          "switches": 0,
+          "links": 54,
+          "chunks": 1,
+          "epochs": 10,
+          "min_epoch_capacity": 1.92,
+          "max_epoch_capacity": 1.92,
+          "max_latency_epochs": 0.049999999999999996,
+          "min_degree": 2,
+          "max_degree": 4,
+          "objective": 3,
+          "switch_copy": 1,
+          "switch_to_gpu_link_on": 0,
+          "symmetry": 0,
+          "one_less_epoch": 0,
+          "alpha_threshold": 0.1
+        },
+        "evidence": {
+          "default": {
+            "valid": true,
+            "minimum_seed_speedup": 1.0,
+            "median_speedup": 1.0
+          },
+          "joint_rootcuts_0_presolve_5": {
+            "valid": true,
+            "minimum_seed_speedup": 1.573840540091403,
+            "median_speedup": 3.927417841116623
+          },
+          "joint_rootcuts_0_conflict_off": {
+            "valid": true,
+            "minimum_seed_speedup": 1.9559494435808225,
+            "median_speedup": 2.2211572378533435
+          },
+          "joint_presolve_5_lean_search": {
+            "valid": true,
+            "minimum_seed_speedup": 0.5261833199411491,
+            "median_speedup": 1.2498065730750982
+          }
+        }
+      },
+      {
+        "id": "train-mesh-7",
+        "features": {
+          "nodes": 9,
+          "switches": 0,
+          "links": 28,
+          "chunks": 2,
+          "epochs": 14,
+          "min_epoch_capacity": 3.2,
+          "max_epoch_capacity": 3.2,
+          "max_latency_epochs": 0.6,
+          "min_degree": 2,
+          "max_degree": 4,
+          "objective": 3,
+          "switch_copy": 1,
+          "switch_to_gpu_link_on": 0,
+          "symmetry": 0,
+          "one_less_epoch": 0,
+          "alpha_threshold": 0.1
+        },
+        "evidence": {
+          "default": {
+            "valid": true,
+            "minimum_seed_speedup": 1.0,
+            "median_speedup": 1.0
+          },
+          "joint_rootcuts_0_presolve_5": {
+            "valid": true,
+            "minimum_seed_speedup": 0.9047416921211945,
+            "median_speedup": 0.9742512282544383
+          },
+          "joint_rootcuts_0_conflict_off": {
+            "valid": true,
+            "minimum_seed_speedup": 1.0239193650351976,
+            "median_speedup": 1.0471648588100908
+          },
+          "joint_presolve_5_lean_search": {
+            "valid": true,
+            "minimum_seed_speedup": 0.8968567081600778,
+            "median_speedup": 0.9186488785083534
+          }
+        }
+      }
+    ],
+    "bounds": {
+      "nodes": [
+        8,
+        16
+      ],
+      "links": [
+        28,
+        54
+      ],
+      "epochs": [
+        8,
+        14
+      ],
+      "min_epoch_capacity": [
+        0.75,
+        3.2
+      ],
+      "max_epoch_capacity": [
+        1.2,
+        4.0
+      ],
+      "max_latency_epochs": [
+        0.007999999999999998,
+        0.6
+      ],
+      "min_degree": [
+        2,
+        4
+      ],
+      "max_degree": [
+        4,
+        4
+      ]
+    },
+    "scales": {
+      "nodes": 8,
+      "links": 26,
+      "epochs": 6,
+      "min_epoch_capacity": 2.45,
+      "max_epoch_capacity": 2.8,
+      "max_latency_epochs": 0.592,
+      "min_degree": 2,
+      "max_degree": 0.4
+    },
+    "neighbors": 2,
+    "max_distance": 0.6,
+    "minimum_seed_speedup": 1.02,
+    "minimum_neighbor_geomean": 1.15,
+    "minimum_neighbor_speedup": 1.05,
+    "training_seeds": [
+      1,
+      2,
+      3
+    ],
+    "description": "Two nearest compatible training scenarios, local feature bounds, conservative measured benefit; otherwise default.",
+    "solver_version": "10.0.2"
+  }
+}
