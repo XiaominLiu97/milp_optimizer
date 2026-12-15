@@ -1,0 +1,22 @@
+{
+  "baseline": true,
+  "seed": 0,
+  "profile": "default",
+  "input": "results/exact_perf/ndv2_exact11.json",
+  "rows": [
+    {
+      "status": "timelimit",
+      "seconds": 120.000229,
+      "variables": 18772,
+      "constraints": 23310,
+      "nodes": 838,
+      "objective": -177600.0,
+      "dual": -188671.71717171717,
+      "gap": 0.062340749840749846,
+      "valid": true
+    }
+  ],
+  "wall_seconds": 123.31778340599976,
+  "solve_seconds": 120.000229,
+  "error": null
+}

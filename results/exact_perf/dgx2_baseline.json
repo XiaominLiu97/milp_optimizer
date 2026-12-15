@@ -1,0 +1,22 @@
+{
+  "baseline": true,
+  "seed": 0,
+  "profile": "default",
+  "input": "results/exact_perf/dgx2_exact.input.json",
+  "rows": [
+    {
+      "status": "optimal",
+      "seconds": 1.9847169999999998,
+      "variables": 28664,
+      "constraints": 37292,
+      "nodes": 1,
+      "objective": -396800.0,
+      "dual": -396800.0,
+      "gap": 0.0,
+      "valid": true
+    }
+  ],
+  "wall_seconds": 2.5145261529996787,
+  "solve_seconds": 1.9847169999999998,
+  "error": null
+}

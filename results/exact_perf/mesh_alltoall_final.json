@@ -1,0 +1,22 @@
+{
+  "baseline": false,
+  "seed": 0,
+  "profile": "default",
+  "input": "scip_inputs/mesh_alltoall.json",
+  "rows": [
+    {
+      "status": "optimal",
+      "seconds": 0.023032,
+      "variables": 448,
+      "constraints": 248,
+      "nodes": 1,
+      "objective": -214.40000000000003,
+      "dual": -214.40000000000003,
+      "gap": 0.0,
+      "valid": true
+    }
+  ],
+  "wall_seconds": 0.09687756699986494,
+  "solve_seconds": 0.023032,
+  "error": null
+}

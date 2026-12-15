@@ -1,0 +1,22 @@
+{
+  "baseline": true,
+  "seed": 0,
+  "profile": "default",
+  "input": "results/topology_bench/dgx1_ag.input.json",
+  "rows": [
+    {
+      "status": "optimal",
+      "seconds": 0.035501,
+      "variables": 816,
+      "constraints": 1128,
+      "nodes": 1,
+      "objective": -8800.0,
+      "dual": -8800.0,
+      "gap": 0.0,
+      "valid": true
+    }
+  ],
+  "wall_seconds": 0.11392103399975895,
+  "solve_seconds": 0.035501,
+  "error": null
+}

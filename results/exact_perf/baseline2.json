@@ -1,0 +1,77 @@
+{
+  "baseline": true,
+  "seed": 2,
+  "profile": "default",
+  "input": "scip_inputs/ndv2_upstream_slow.json",
+  "rows": [
+    {
+      "status": "sollimit",
+      "seconds": 7.361253,
+      "variables": 25620,
+      "constraints": 31710,
+      "nodes": 1,
+      "objective": -288400.0,
+      "dual": -288600.0,
+      "gap": 0.0006934812760055479,
+      "valid": true
+    },
+    {
+      "status": "sollimit",
+      "seconds": 6.43666,
+      "variables": 18773,
+      "constraints": 23522,
+      "nodes": 1,
+      "objective": -177600.0,
+      "dual": -191865.25729234485,
+      "gap": 0.08032239466410386,
+      "valid": true
+    },
+    {
+      "status": "infeasible",
+      "seconds": 0.040098999999999996,
+      "variables": 8501,
+      "constraints": 10922,
+      "nodes": 0,
+      "objective": null,
+      "dual": 1e+20,
+      "gap": null,
+      "valid": null
+    },
+    {
+      "status": "infeasible",
+      "seconds": 1.577044,
+      "variables": 13637,
+      "constraints": 17222,
+      "nodes": 1,
+      "objective": null,
+      "dual": 1e+20,
+      "gap": null,
+      "valid": null
+    },
+    {
+      "status": "infeasible",
+      "seconds": 2.039946,
+      "variables": 15349,
+      "constraints": 19322,
+      "nodes": 1,
+      "objective": null,
+      "dual": 1e+20,
+      "gap": null,
+      "valid": null
+    },
+    {
+      "status": "infeasible",
+      "seconds": 2.6752659999999997,
+      "variables": 17061,
+      "constraints": 21422,
+      "nodes": 1,
+      "objective": null,
+      "dual": 1e+20,
+      "gap": null,
+      "valid": null
+    }
+  ],
+  "wall_seconds": 21.587952801999563,
+  "solve_seconds": 20.130268,
+  "error": null
+}
