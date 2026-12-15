@@ -1,0 +1,35 @@
+{
+  "prop": {
+    "relative_to_inventory": 1.016,
+    "events": 751,
+    "executions": 1500,
+    "actions": 112,
+    "errors": 0,
+    "rejected": 0,
+    "callback_ms": 28.0
+  },
+  "sepa": {
+    "relative_to_inventory": 0.999,
+    "events": 0,
+    "executions": 0,
+    "actions": 0,
+    "errors": 0,
+    "rejected": 0,
+    "callback_ms": 0.0
+  },
+  "branch": {
+    "relative_to_inventory": 0.862,
+    "events": 0,
+    "executions": 0,
+    "actions": 0,
+    "errors": 0,
+    "rejected": 0,
+    "callback_ms": 0.0
+  },
+  "branch_probe": {
+    "relative_nodes": 4.765,
+    "both_proven": false,
+    "actions": 769,
+    "errors": 0
+  }
+}

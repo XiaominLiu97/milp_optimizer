@@ -1,0 +1,37 @@
+{
+  "version": 4,
+  "claude": {
+    "timeout_seconds": 180,
+    "max_turns": 3,
+    "max_retries": 0,
+    "max_output_tokens": 3100,
+    "max_budget_usd": 2
+  },
+  "nodes": {
+    "lead": {
+      "role": "diagnostic",
+      "title": "主 Agent · 联合实验",
+      "prompt": "Lead exact TECCL AllGather operator evolution. Form a distinct, falsifiable algorithmic research brief for each expert using only the given aggregate training feedback. Consider compact inventory MILP. No files. No invented claims. In assumptions[0] write only a comma-separated subset of prop,sepa,branch for your combined experiment, at least two IDs. Put technical advice in summary."
+    },
+    "prop": {
+      "title": "事件传播 · Propagator",
+      "role": "heuristic",
+      "prompt": "Implement def propose(rows, rhs): for a bound-change triggered network inequality sum(a*x)<=rhs on binary variables. rows list (id,a,lb,ub), integer unique IDs, nonzero signed integer a, local bounds 0/1. Return list of (id,0 or 1) deductions that hold for all feasible completions. Invent your own inference algorithm. Include negative coefficients. External verifier proves all deductions. Examples include inventory implications, cumulative flow or quotas. Avoid brute force."
+    },
+    "sepa": {
+      "title": "按需分离 · Separator",
+      "role": "heuristic",
+      "prompt": "Implement def propose(rows): synthesize ONE violated linear inequality on snapshot of same commodity on one directed GPU link. rows list of (t,flowLP,bufferLP) by increasing time. Use actual t=rows[j][0] in output, t is NOT j and may start above zero. Binary sender buffers B[t] nondecreasing; binary sends F[t]<=B[t], sum F<=1. Return (terms,rhs) with terms list (t,integer flow coefficient,integer buffer coefficient) meaning sum(a*F[t]+b*B[t])<=rhs integer. Or ([],0). You invent cut support and coefficients using LP values. Valid for ALL binary completions, checker will enumerate. Can omit zero LP terms. Coefficients magnitude <=64. No hardcoded time horizon."
+    },
+    "branch": {
+      "title": "网络瓶颈 · Branching Rule",
+      "role": "heuristic",
+      "prompt": "Implement def propose(rows): choose ONE integer id among eligible fractional LP flow candidates. rows list of (id,u,v,t,delay,capacity,load,frac,pseudo,slack). u,v directed edge nodes. capacity is chunks/slot; load is sum of eligible fractional flows LP values sharing this edge and slot; frac distance to integer; pseudo SCIP pseudocost score; slack epochs left after arrival. Invent a network bottleneck algorithm with structural aggregation, not a fixed per-variable formula. Linear or near linear time. Nonempty rows."
+    },
+    "review": {
+      "title": "独立数学审查",
+      "role": "verifier",
+      "prompt": "Review supplied pure algorithms for correctness and completeness of guards. All prop deductions and cut validity are checked independently, and branching is limited to eligible IDs. Reject unsoundness, not missed opportunities. Return files=[] and approve true if safe for experiments. No performance claims."
+    }
+  }
+}

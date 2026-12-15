@@ -1,0 +1,12 @@
+{
+  "winner": "seed.joint",
+  "time": "2026-12-14T03:38:11.453811+00:00",
+  "plan": "ee33cd56ad132679428a3c70d2bc093d7f0ed6b680b1b63fbc33ef98a055b621",
+  "source": "c6910de20928ed60fc18e002d79d76db626af239d9666229c3ffdf252765feaf",
+  "training": "91d34c5b1bf603ee4bcaca21e012a907eeb963d8b926d15a7b10841b966429e3",
+  "manifest": "be484946d7ac6bef2a0a0000a6463e44167339ef99b2187bac08d5a0c1bb5c9b",
+  "programs": {
+    "seed": "df199449a945dd8613df3656ff54017e2076729c55de98724f73b1415fea5f9c",
+    "mutant": "b3de6d7eac4b923597f7ddc705c25141af03ba05f6b3fb1b1759a2fb13db0710"
+  }
+}

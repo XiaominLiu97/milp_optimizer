@@ -1,0 +1,446 @@
+[
+  {
+    "params": {
+      "TopologyParams": {
+        "name": "Mesh",
+        "chassis": 1,
+        "side_length": 3,
+        "chunk_size": 0.0625,
+        "bandwidth_scale": 0.94,
+        "latency_us": 167
+      },
+      "InstanceParams": {
+        "num_chunks": 2,
+        "num_epochs": 10,
+        "objective_type": 3,
+        "solution_method": 1,
+        "epoch_type": 3,
+        "epoch_duration": 0.001
+      }
+    },
+    "seed": 2,
+    "model": "reference",
+    "generation": "seed",
+    "control": "optimal",
+    "objective": -96800.0,
+    "baseline": -96800.0,
+    "status": "optimal",
+    "same_quality": true,
+    "stats": {
+      "calls": 9,
+      "inferences": 48,
+      "events": 0,
+      "actions": 0,
+      "errors": 0,
+      "rejected": 0,
+      "seconds": 0.014403096999558329
+    }
+  },
+  {
+    "params": {
+      "TopologyParams": {
+        "name": "Mesh",
+        "chassis": 1,
+        "side_length": 3,
+        "chunk_size": 0.0625,
+        "bandwidth_scale": 0.94,
+        "latency_us": 167
+      },
+      "InstanceParams": {
+        "num_chunks": 2,
+        "num_epochs": 10,
+        "objective_type": 3,
+        "solution_method": 1,
+        "epoch_type": 3,
+        "epoch_duration": 0.001
+      }
+    },
+    "seed": 2,
+    "model": "reference",
+    "generation": "mutant",
+    "control": "optimal",
+    "objective": -96800.0,
+    "baseline": -96800.0,
+    "status": "optimal",
+    "same_quality": true,
+    "stats": {
+      "calls": 13,
+      "inferences": 39,
+      "events": 0,
+      "actions": 8,
+      "errors": 0,
+      "rejected": 0,
+      "seconds": 0.0151518509997004
+    }
+  },
+  {
+    "params": {
+      "TopologyParams": {
+        "name": "Mesh",
+        "chassis": 1,
+        "side_length": 3,
+        "chunk_size": 0.0625,
+        "bandwidth_scale": 0.94,
+        "latency_us": 167
+      },
+      "InstanceParams": {
+        "num_chunks": 2,
+        "num_epochs": 10,
+        "objective_type": 3,
+        "solution_method": 1,
+        "epoch_type": 3,
+        "epoch_duration": 0.001
+      }
+    },
+    "seed": 2,
+    "model": "inventory",
+    "generation": "seed",
+    "control": "optimal",
+    "objective": -96800.0,
+    "baseline": -96800.0,
+    "status": "optimal",
+    "same_quality": true,
+    "stats": {
+      "calls": 0,
+      "inferences": 0,
+      "events": 0,
+      "actions": 0,
+      "errors": 0,
+      "rejected": 0,
+      "seconds": 0.0
+    }
+  },
+  {
+    "params": {
+      "TopologyParams": {
+        "name": "Mesh",
+        "chassis": 1,
+        "side_length": 3,
+        "chunk_size": 0.0625,
+        "bandwidth_scale": 0.94,
+        "latency_us": 167
+      },
+      "InstanceParams": {
+        "num_chunks": 2,
+        "num_epochs": 10,
+        "objective_type": 3,
+        "solution_method": 1,
+        "epoch_type": 3,
+        "epoch_duration": 0.001
+      }
+    },
+    "seed": 2,
+    "model": "inventory",
+    "generation": "mutant",
+    "control": "optimal",
+    "objective": -96800.0,
+    "baseline": -96800.0,
+    "status": "optimal",
+    "same_quality": true,
+    "stats": {
+      "calls": 0,
+      "inferences": 0,
+      "events": 0,
+      "actions": 0,
+      "errors": 0,
+      "rejected": 0,
+      "seconds": 0.0
+    }
+  },
+  {
+    "params": {
+      "TopologyParams": {
+        "name": "Mesh",
+        "chassis": 1,
+        "side_length": 3,
+        "chunk_size": 0.0625,
+        "bandwidth_scale": 1.06,
+        "latency_us": 170
+      },
+      "InstanceParams": {
+        "num_chunks": 2,
+        "num_epochs": 11,
+        "objective_type": 3,
+        "solution_method": 1,
+        "epoch_type": 3,
+        "epoch_duration": 0.001
+      }
+    },
+    "seed": 0,
+    "model": "reference",
+    "generation": "seed",
+    "control": "optimal",
+    "objective": -111200.0,
+    "baseline": -111200.0,
+    "status": "optimal",
+    "same_quality": true,
+    "stats": {
+      "calls": 8,
+      "inferences": 41,
+      "events": 0,
+      "actions": 0,
+      "errors": 0,
+      "rejected": 0,
+      "seconds": 0.014465200000813638
+    }
+  },
+  {
+    "params": {
+      "TopologyParams": {
+        "name": "Mesh",
+        "chassis": 1,
+        "side_length": 3,
+        "chunk_size": 0.0625,
+        "bandwidth_scale": 1.06,
+        "latency_us": 170
+      },
+      "InstanceParams": {
+        "num_chunks": 2,
+        "num_epochs": 11,
+        "objective_type": 3,
+        "solution_method": 1,
+        "epoch_type": 3,
+        "epoch_duration": 0.001
+      }
+    },
+    "seed": 0,
+    "model": "reference",
+    "generation": "mutant",
+    "control": "optimal",
+    "objective": -111200.0,
+    "baseline": -111200.0,
+    "status": "optimal",
+    "same_quality": true,
+    "stats": {
+      "calls": 11,
+      "inferences": 42,
+      "events": 0,
+      "actions": 6,
+      "errors": 0,
+      "rejected": 0,
+      "seconds": 0.015050578000227688
+    }
+  },
+  {
+    "params": {
+      "TopologyParams": {
+        "name": "Mesh",
+        "chassis": 1,
+        "side_length": 3,
+        "chunk_size": 0.0625,
+        "bandwidth_scale": 1.06,
+        "latency_us": 170
+      },
+      "InstanceParams": {
+        "num_chunks": 2,
+        "num_epochs": 11,
+        "objective_type": 3,
+        "solution_method": 1,
+        "epoch_type": 3,
+        "epoch_duration": 0.001
+      }
+    },
+    "seed": 0,
+    "model": "inventory",
+    "generation": "seed",
+    "control": "optimal",
+    "objective": -111200.0,
+    "baseline": -111200.0,
+    "status": "optimal",
+    "same_quality": true,
+    "stats": {
+      "calls": 4,
+      "inferences": 67,
+      "events": 0,
+      "actions": 0,
+      "errors": 0,
+      "rejected": 0,
+      "seconds": 0.009065181999631022
+    }
+  },
+  {
+    "params": {
+      "TopologyParams": {
+        "name": "Mesh",
+        "chassis": 1,
+        "side_length": 3,
+        "chunk_size": 0.0625,
+        "bandwidth_scale": 1.06,
+        "latency_us": 170
+      },
+      "InstanceParams": {
+        "num_chunks": 2,
+        "num_epochs": 11,
+        "objective_type": 3,
+        "solution_method": 1,
+        "epoch_type": 3,
+        "epoch_duration": 0.001
+      }
+    },
+    "seed": 0,
+    "model": "inventory",
+    "generation": "mutant",
+    "control": "optimal",
+    "objective": -111200.0,
+    "baseline": -111200.0,
+    "status": "optimal",
+    "same_quality": true,
+    "stats": {
+      "calls": 4,
+      "inferences": 67,
+      "events": 0,
+      "actions": 0,
+      "errors": 0,
+      "rejected": 0,
+      "seconds": 0.008512503000019933
+    }
+  },
+  {
+    "params": {
+      "TopologyParams": {
+        "name": "Mesh",
+        "chassis": 1,
+        "side_length": 3,
+        "chunk_size": 0.0625,
+        "bandwidth_scale": 0.96,
+        "latency_us": 171
+      },
+      "InstanceParams": {
+        "num_chunks": 2,
+        "num_epochs": 10,
+        "objective_type": 3,
+        "solution_method": 1,
+        "epoch_type": 3,
+        "epoch_duration": 0.001
+      }
+    },
+    "seed": 2,
+    "model": "reference",
+    "generation": "seed",
+    "control": "optimal",
+    "objective": -96800.0,
+    "baseline": -96800.0,
+    "status": "optimal",
+    "same_quality": true,
+    "stats": {
+      "calls": 9,
+      "inferences": 48,
+      "events": 0,
+      "actions": 0,
+      "errors": 0,
+      "rejected": 0,
+      "seconds": 0.014485710999906587
+    }
+  },
+  {
+    "params": {
+      "TopologyParams": {
+        "name": "Mesh",
+        "chassis": 1,
+        "side_length": 3,
+        "chunk_size": 0.0625,
+        "bandwidth_scale": 0.96,
+        "latency_us": 171
+      },
+      "InstanceParams": {
+        "num_chunks": 2,
+        "num_epochs": 10,
+        "objective_type": 3,
+        "solution_method": 1,
+        "epoch_type": 3,
+        "epoch_duration": 0.001
+      }
+    },
+    "seed": 2,
+    "model": "reference",
+    "generation": "mutant",
+    "control": "optimal",
+    "objective": -96800.0,
+    "baseline": -96800.0,
+    "status": "optimal",
+    "same_quality": true,
+    "stats": {
+      "calls": 13,
+      "inferences": 39,
+      "events": 0,
+      "actions": 8,
+      "errors": 0,
+      "rejected": 0,
+      "seconds": 0.014433947999350494
+    }
+  },
+  {
+    "params": {
+      "TopologyParams": {
+        "name": "Mesh",
+        "chassis": 1,
+        "side_length": 3,
+        "chunk_size": 0.0625,
+        "bandwidth_scale": 0.96,
+        "latency_us": 171
+      },
+      "InstanceParams": {
+        "num_chunks": 2,
+        "num_epochs": 10,
+        "objective_type": 3,
+        "solution_method": 1,
+        "epoch_type": 3,
+        "epoch_duration": 0.001
+      }
+    },
+    "seed": 2,
+    "model": "inventory",
+    "generation": "seed",
+    "control": "optimal",
+    "objective": -96800.0,
+    "baseline": -96800.0,
+    "status": "optimal",
+    "same_quality": true,
+    "stats": {
+      "calls": 0,
+      "inferences": 0,
+      "events": 0,
+      "actions": 0,
+      "errors": 0,
+      "rejected": 0,
+      "seconds": 0.0
+    }
+  },
+  {
+    "params": {
+      "TopologyParams": {
+        "name": "Mesh",
+        "chassis": 1,
+        "side_length": 3,
+        "chunk_size": 0.0625,
+        "bandwidth_scale": 0.96,
+        "latency_us": 171
+      },
+      "InstanceParams": {
+        "num_chunks": 2,
+        "num_epochs": 10,
+        "objective_type": 3,
+        "solution_method": 1,
+        "epoch_type": 3,
+        "epoch_duration": 0.001
+      }
+    },
+    "seed": 2,
+    "model": "inventory",
+    "generation": "mutant",
+    "control": "optimal",
+    "objective": -96800.0,
+    "baseline": -96800.0,
+    "status": "optimal",
+    "same_quality": true,
+    "stats": {
+      "calls": 0,
+      "inferences": 0,
+      "events": 0,
+      "actions": 0,
+      "errors": 0,
+      "rejected": 0,
+      "seconds": 0.0
+    }
+  }
+]

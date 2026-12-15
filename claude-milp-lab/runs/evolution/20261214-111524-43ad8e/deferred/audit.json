@@ -1,0 +1,15 @@
+{
+  "integrity": true,
+  "eligible": true,
+  "gates": {
+    "validation": true,
+    "configuration_test": true,
+    "topology_test": true
+  },
+  "manifest": "f98e23153f072c96b6d65ea3162f1ae33bc69b9683d4ef3ec7550e820ba82047",
+  "measurements": 162,
+  "errors": 0,
+  "optimal": 153,
+  "infeasible": 9,
+  "timeouts": 0
+}

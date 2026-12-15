@@ -1,0 +1,47 @@
+{
+  "programs": {
+    "prop": "def propose(rows, rhs):\n    out = []\n    n = len(rows)\n    base = 0\n    for k in range(n):\n        a = rows[k][1]\n        lb = rows[k][2]\n        ub = rows[k][3]\n        if a > 0:\n            base = base + a * lb\n        else:\n            base = base + a * ub\n    for k in range(n):\n        idk = rows[k][0]\n        a = rows[k][1]\n        lb = rows[k][2]\n        ub = rows[k][3]\n        if lb == ub:\n            continue\n        if a > 0:\n            own_min = a * lb\n        else:\n            own_min = a * ub\n        rest = base - own_min\n        v = 0\n        if rest + a * v > rhs:\n            out.append((idk, 1))\n            continue\n        v = 1\n        if rest + a * v > rhs:\n            out.append((idk, 0))\n            continue\n    return out\n",
+    "sepa": "def propose(rows):\n    n = len(rows)\n    best = 0.0\n    bj = -1\n    s = 0.0\n    for j in range(n):\n        s = s + rows[j][1]\n        v = s - rows[j][2]\n        if v > best:\n            best = v\n            bj = j\n    if bj < 0:\n        return ([], 0)\n    terms = []\n    for i in range(bj + 1):\n        if i < bj:\n            terms.append((rows[i][0], 1, 0))\n        else:\n            terms.append((rows[i][0], 1, -1))\n    return (terms, 0)\n",
+    "branch": "def propose(rows):\n    edge = {}\n    node = {}\n    slot = {}\n    for r in rows:\n        k = (r[1], r[2], r[3])\n        if edge.get(k, -1.0) < 0.0:\n            c = r[5]\n            if c <= 0:\n                c = 1.0\n            cong = r[6] / c\n            edge[k] = cong\n            ku = (r[1], r[3])\n            kv = (r[2], r[3])\n            node[ku] = node.get(ku, 0.0) + cong\n            node[kv] = node.get(kv, 0.0) + cong\n            slot[r[3]] = slot.get(r[3], 0.0) + cong\n    best_id = rows[0][0]\n    best_score = -1.0\n    for r in rows:\n        k = (r[1], r[2], r[3])\n        ec = edge[k]\n        nu = node.get((r[1], r[3]), 0.0)\n        nv = node.get((r[2], r[3]), 0.0)\n        st = slot.get(r[3], 0.0)\n        den = r[9]\n        if den < 0:\n            den = 0\n        score = r[7] * r[8] * (ec + nu + nv + st) / (den + 1.0)\n        if score > best_score:\n            best_score = score\n            best_id = r[0]\n    return best_id\n"
+  },
+  "combo": [
+    "prop",
+    "sepa",
+    "branch"
+  ],
+  "train": {
+    "prop": {
+      "relative_to_inventory": 1.016,
+      "events": 751,
+      "executions": 1500,
+      "actions": 112,
+      "errors": 0,
+      "rejected": 0,
+      "callback_ms": 28.0
+    },
+    "sepa": {
+      "relative_to_inventory": 0.999,
+      "events": 0,
+      "executions": 0,
+      "actions": 0,
+      "errors": 0,
+      "rejected": 0,
+      "callback_ms": 0.0
+    },
+    "branch": {
+      "relative_to_inventory": 0.862,
+      "events": 0,
+      "executions": 0,
+      "actions": 0,
+      "errors": 0,
+      "rejected": 0,
+      "callback_ms": 0.0
+    },
+    "branch_probe": {
+      "relative_nodes": 4.765,
+      "both_proven": false,
+      "actions": 769,
+      "errors": 0
+    }
+  }
+}

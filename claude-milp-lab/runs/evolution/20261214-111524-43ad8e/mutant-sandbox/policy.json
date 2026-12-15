@@ -1,0 +1,935 @@
+{
+  "settings": {},
+  "feature_envelope": {},
+  "training_groups": [],
+  "selection": "joint-v2, two local training neighbors per region, cold start",
+  "recipes": [
+    "max_projection",
+    "fixed_min",
+    "demand_and"
+  ],
+  "source_candidate_sha256": {
+    "domain.json": "a36904a4fb97f47d822c0fea7b2375364b8a31abe515f29727b4c2bd1045605d",
+    "mapping.py": "af8c8c76d2fdc9dd76e80afb268a87233d49021b15607e0405298e887a93bef1",
+    "model.py": "9a871ccc95cec031945b81846d0abdf79047ebc1fa13eeb79c5f2be50fc4fedd",
+    "settings.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+  },
+  "selector": {
+    "version": 2,
+    "enabled": true,
+    "solver_version": "10.0.2",
+    "regions": [
+      {
+        "version": 1,
+        "enabled": true,
+        "profiles": {
+          "reference": {},
+          "ref+lean": {
+            "separating/maxroundsroot": 0,
+            "presolving/maxrounds": 5
+          },
+          "ref+root": {
+            "separating/maxroundsroot": 0,
+            "separating/maxrounds": 0
+          },
+          "ref+combine": {
+            "lp/initalgorithm": "p",
+            "presolving/maxrounds": 10,
+            "separating/maxroundsroot": 10
+          },
+          "default": {},
+          "milp+lean": {
+            "separating/maxroundsroot": 0,
+            "presolving/maxrounds": 5
+          },
+          "milp+root": {
+            "separating/maxroundsroot": 0,
+            "separating/maxrounds": 0
+          },
+          "milp+combine": {
+            "lp/initalgorithm": "p",
+            "presolving/maxrounds": 10,
+            "separating/maxroundsroot": 10
+          }
+        },
+        "examples": [
+          {
+            "id": "DGX1-1a",
+            "features": {
+              "nodes": 8,
+              "switches": 0,
+              "links": 32,
+              "chunks": 2,
+              "epochs": 11,
+              "min_epoch_capacity": 1.03,
+              "max_epoch_capacity": 2.06,
+              "max_latency_epochs": 0.13599999999999998,
+              "min_degree": 4,
+              "max_degree": 4,
+              "objective": 3,
+              "switch_copy": 1,
+              "switch_to_gpu_link_on": 0,
+              "symmetry": 0,
+              "one_less_epoch": 0,
+              "alpha_threshold": 0.1
+            },
+            "evidence": {
+              "reference": {
+                "valid": true,
+                "minimum_seed_speedup": 0.5962335225152134,
+                "median_speedup": 0.6427394253405041
+              },
+              "ref+lean": {
+                "valid": true,
+                "minimum_seed_speedup": 0.8348804443694061,
+                "median_speedup": 0.8756983533325127
+              },
+              "ref+root": {
+                "valid": true,
+                "minimum_seed_speedup": 0.43528872090668547,
+                "median_speedup": 0.5147696176792975
+              },
+              "ref+combine": {
+                "valid": true,
+                "minimum_seed_speedup": 0.564854993082657,
+                "median_speedup": 0.622974071408321
+              },
+              "default": {
+                "valid": true,
+                "minimum_seed_speedup": 1.0,
+                "median_speedup": 1.0
+              },
+              "milp+lean": {
+                "valid": true,
+                "minimum_seed_speedup": 1.2139691734615004,
+                "median_speedup": 1.262033438568646
+              },
+              "milp+root": {
+                "valid": true,
+                "minimum_seed_speedup": 1.0407373220615657,
+                "median_speedup": 1.067709292517009
+              },
+              "milp+combine": {
+                "valid": true,
+                "minimum_seed_speedup": 1.1963992158243606,
+                "median_speedup": 1.2389507165401819
+              }
+            }
+          },
+          {
+            "id": "DGX1-1b",
+            "features": {
+              "nodes": 8,
+              "switches": 0,
+              "links": 32,
+              "chunks": 2,
+              "epochs": 13,
+              "min_epoch_capacity": 1.6400000000000001,
+              "max_epoch_capacity": 3.2800000000000002,
+              "max_latency_epochs": 0.332,
+              "min_degree": 4,
+              "max_degree": 4,
+              "objective": 3,
+              "switch_copy": 1,
+              "switch_to_gpu_link_on": 0,
+              "symmetry": 0,
+              "one_less_epoch": 0,
+              "alpha_threshold": 0.1
+            },
+            "evidence": {
+              "reference": {
+                "valid": true,
+                "minimum_seed_speedup": 0.5729949081720281,
+                "median_speedup": 0.5919856543436206
+              },
+              "ref+lean": {
+                "valid": true,
+                "minimum_seed_speedup": 0.8787499312826247,
+                "median_speedup": 0.8831473308373909
+              },
+              "ref+root": {
+                "valid": true,
+                "minimum_seed_speedup": 0.5490369443675667,
+                "median_speedup": 0.5506511111425225
+              },
+              "ref+combine": {
+                "valid": true,
+                "minimum_seed_speedup": 0.5809864322265329,
+                "median_speedup": 0.6098606531324194
+              },
+              "default": {
+                "valid": true,
+                "minimum_seed_speedup": 1.0,
+                "median_speedup": 1.0
+              },
+              "milp+lean": {
+                "valid": true,
+                "minimum_seed_speedup": 1.0439866401978912,
+                "median_speedup": 1.05905243048649
+              },
+              "milp+root": {
+                "valid": true,
+                "minimum_seed_speedup": 0.9912830684698671,
+                "median_speedup": 1.0126907691713214
+              },
+              "milp+combine": {
+                "valid": true,
+                "minimum_seed_speedup": 1.0497014633839643,
+                "median_speedup": 1.1041727303110922
+              }
+            }
+          },
+          {
+            "id": "Mesh-0a",
+            "features": {
+              "nodes": 9,
+              "switches": 0,
+              "links": 28,
+              "chunks": 2,
+              "epochs": 11,
+              "min_epoch_capacity": 1.6480000000000001,
+              "max_epoch_capacity": 1.6480000000000001,
+              "max_latency_epochs": 0.20999999999999996,
+              "min_degree": 2,
+              "max_degree": 4,
+              "objective": 3,
+              "switch_copy": 1,
+              "switch_to_gpu_link_on": 0,
+              "symmetry": 0,
+              "one_less_epoch": 0,
+              "alpha_threshold": 0.1
+            },
+            "evidence": {
+              "reference": {
+                "valid": true,
+                "minimum_seed_speedup": 0.5924991343422376,
+                "median_speedup": 0.6014813085217066
+              },
+              "ref+lean": {
+                "valid": true,
+                "minimum_seed_speedup": 1.6913382493878852,
+                "median_speedup": 1.8840809801378366
+              },
+              "ref+root": {
+                "valid": true,
+                "minimum_seed_speedup": 0.411737349065083,
+                "median_speedup": 0.45720515897928615
+              },
+              "ref+combine": {
+                "valid": true,
+                "minimum_seed_speedup": 0.5373507432844271,
+                "median_speedup": 0.6386840350348728
+              },
+              "default": {
+                "valid": true,
+                "minimum_seed_speedup": 1.0,
+                "median_speedup": 1.0
+              },
+              "milp+lean": {
+                "valid": true,
+                "minimum_seed_speedup": 1.366824611539133,
+                "median_speedup": 1.6657530149252602
+              },
+              "milp+root": {
+                "valid": true,
+                "minimum_seed_speedup": 0.9851761376358481,
+                "median_speedup": 1.0601112162027393
+              },
+              "milp+combine": {
+                "valid": true,
+                "minimum_seed_speedup": 1.0166222722412064,
+                "median_speedup": 1.029033797728474
+              }
+            }
+          },
+          {
+            "id": "Mesh-0b",
+            "features": {
+              "nodes": 9,
+              "switches": 0,
+              "links": 28,
+              "chunks": 2,
+              "epochs": 13,
+              "min_epoch_capacity": 2.624,
+              "max_epoch_capacity": 2.624,
+              "max_latency_epochs": 0.5099999999999999,
+              "min_degree": 2,
+              "max_degree": 4,
+              "objective": 3,
+              "switch_copy": 1,
+              "switch_to_gpu_link_on": 0,
+              "symmetry": 0,
+              "one_less_epoch": 0,
+              "alpha_threshold": 0.1
+            },
+            "evidence": {
+              "reference": {
+                "valid": true,
+                "minimum_seed_speedup": 0.19209561740727954,
+                "median_speedup": 0.2001846162833208
+              },
+              "ref+lean": {
+                "valid": true,
+                "minimum_seed_speedup": 0.9733619551395402,
+                "median_speedup": 1.0073808240749305
+              },
+              "ref+root": {
+                "valid": true,
+                "minimum_seed_speedup": 0.19214675009765994,
+                "median_speedup": 0.1991885611780465
+              },
+              "ref+combine": {
+                "valid": true,
+                "minimum_seed_speedup": 0.6564558820878402,
+                "median_speedup": 0.6793949765115016
+              },
+              "default": {
+                "valid": true,
+                "minimum_seed_speedup": 1.0,
+                "median_speedup": 1.0
+              },
+              "milp+lean": {
+                "valid": true,
+                "minimum_seed_speedup": 0.9198465417154934,
+                "median_speedup": 0.9419076038025413
+              },
+              "milp+root": {
+                "valid": true,
+                "minimum_seed_speedup": 0.93972675030912,
+                "median_speedup": 0.9427419997313355
+              },
+              "milp+combine": {
+                "valid": true,
+                "minimum_seed_speedup": 0.8602351799218193,
+                "median_speedup": 0.8787970160711684
+              }
+            }
+          },
+          {
+            "id": "NDv2-2a",
+            "features": {
+              "nodes": 9,
+              "switches": 1,
+              "links": 34,
+              "chunks": 1,
+              "epochs": 9,
+              "min_epoch_capacity": 1.03,
+              "max_epoch_capacity": 4.12,
+              "max_latency_epochs": 0.018,
+              "min_degree": 1,
+              "max_degree": 5,
+              "objective": 3,
+              "switch_copy": 1,
+              "switch_to_gpu_link_on": 0,
+              "symmetry": 0,
+              "one_less_epoch": 0,
+              "alpha_threshold": 0.1
+            },
+            "evidence": {
+              "reference": {
+                "valid": true,
+                "minimum_seed_speedup": 0.41770210003154784,
+                "median_speedup": 0.4427661420164121
+              },
+              "ref+lean": {
+                "valid": true,
+                "minimum_seed_speedup": 0.7369922355082738,
+                "median_speedup": 0.8372051048090481
+              },
+              "ref+root": {
+                "valid": true,
+                "minimum_seed_speedup": 0.39878780821182713,
+                "median_speedup": 0.4394179917895231
+              },
+              "ref+combine": {
+                "valid": true,
+                "minimum_seed_speedup": 0.72855731632056,
+                "median_speedup": 0.8583977251132728
+              },
+              "default": {
+                "valid": true,
+                "minimum_seed_speedup": 1.0,
+                "median_speedup": 1.0
+              },
+              "milp+lean": {
+                "valid": true,
+                "minimum_seed_speedup": 0.7888688298927228,
+                "median_speedup": 0.7967203986889796
+              },
+              "milp+root": {
+                "valid": true,
+                "minimum_seed_speedup": 1.0169399695009724,
+                "median_speedup": 1.0211049934464709
+              },
+              "milp+combine": {
+                "valid": true,
+                "minimum_seed_speedup": 0.7523133578313075,
+                "median_speedup": 0.8736581591337718
+              }
+            }
+          },
+          {
+            "id": "NDv2-2b",
+            "features": {
+              "nodes": 9,
+              "switches": 1,
+              "links": 34,
+              "chunks": 1,
+              "epochs": 11,
+              "min_epoch_capacity": 1.6400000000000001,
+              "max_epoch_capacity": 6.5600000000000005,
+              "max_latency_epochs": 0.08399999999999999,
+              "min_degree": 1,
+              "max_degree": 5,
+              "objective": 3,
+              "switch_copy": 1,
+              "switch_to_gpu_link_on": 0,
+              "symmetry": 0,
+              "one_less_epoch": 0,
+              "alpha_threshold": 0.1
+            },
+            "evidence": {
+              "reference": {
+                "valid": true,
+                "minimum_seed_speedup": 0.4093122930782409,
+                "median_speedup": 0.4407596359792845
+              },
+              "ref+lean": {
+                "valid": true,
+                "minimum_seed_speedup": 0.9282214271417834,
+                "median_speedup": 0.9370262667740269
+              },
+              "ref+root": {
+                "valid": true,
+                "minimum_seed_speedup": 0.43652464937652435,
+                "median_speedup": 0.4519007619616977
+              },
+              "ref+combine": {
+                "valid": true,
+                "minimum_seed_speedup": 0.8593081633247117,
+                "median_speedup": 0.8914419383759091
+              },
+              "default": {
+                "valid": true,
+                "minimum_seed_speedup": 1.0,
+                "median_speedup": 1.0
+              },
+              "milp+lean": {
+                "valid": true,
+                "minimum_seed_speedup": 0.6633628182089564,
+                "median_speedup": 0.7401695364715961
+              },
+              "milp+root": {
+                "valid": true,
+                "minimum_seed_speedup": 0.9496171488843446,
+                "median_speedup": 1.0427585720848298
+              },
+              "milp+combine": {
+                "valid": true,
+                "minimum_seed_speedup": 0.810641446543072,
+                "median_speedup": 0.8871520762711076
+              }
+            }
+          }
+        ],
+        "bounds": {
+          "nodes": [
+            8,
+            9
+          ],
+          "links": [
+            28,
+            34
+          ],
+          "epochs": [
+            9,
+            13
+          ],
+          "min_epoch_capacity": [
+            1.03,
+            2.624
+          ],
+          "max_epoch_capacity": [
+            1.6480000000000001,
+            6.5600000000000005
+          ],
+          "max_latency_epochs": [
+            0.018,
+            0.5099999999999999
+          ],
+          "min_degree": [
+            1,
+            4
+          ],
+          "max_degree": [
+            4,
+            5
+          ]
+        },
+        "scales": {
+          "nodes": 1,
+          "links": 6,
+          "epochs": 4,
+          "min_epoch_capacity": 1.594,
+          "max_epoch_capacity": 4.912000000000001,
+          "max_latency_epochs": 0.4919999999999999,
+          "min_degree": 3,
+          "max_degree": 1
+        },
+        "neighbors": 2,
+        "max_distance": 0.6,
+        "minimum_seed_speedup": 1.02,
+        "minimum_neighbor_geomean": 1.15,
+        "minimum_neighbor_speedup": 1.05,
+        "training_seeds": [
+          1,
+          2
+        ],
+        "description": "Two nearest compatible training scenarios, local feature bounds, conservative measured benefit; otherwise default.",
+        "solver_version": "10.0.2",
+        "joint_actions": {
+          "reference": {
+            "profile": "reference",
+            "formulation": "reference",
+            "settings": {},
+            "callback": false
+          },
+          "ref+lean": {
+            "profile": "ref+lean",
+            "formulation": "reference",
+            "settings": {
+              "separating/maxroundsroot": 0,
+              "presolving/maxrounds": 5
+            },
+            "callback": false
+          },
+          "ref+root": {
+            "profile": "ref+root",
+            "formulation": "reference",
+            "settings": {
+              "separating/maxroundsroot": 0,
+              "separating/maxrounds": 0
+            },
+            "callback": false
+          },
+          "ref+combine": {
+            "profile": "ref+combine",
+            "formulation": "reference",
+            "settings": {
+              "lp/initalgorithm": "p",
+              "presolving/maxrounds": 10,
+              "separating/maxroundsroot": 10
+            },
+            "callback": false
+          },
+          "default": {
+            "profile": "default",
+            "formulation": "candidate",
+            "settings": {},
+            "callback": false
+          },
+          "milp+lean": {
+            "profile": "milp+lean",
+            "formulation": "candidate",
+            "settings": {
+              "separating/maxroundsroot": 0,
+              "presolving/maxrounds": 5
+            },
+            "callback": false
+          },
+          "milp+root": {
+            "profile": "milp+root",
+            "formulation": "candidate",
+            "settings": {
+              "separating/maxroundsroot": 0,
+              "separating/maxrounds": 0
+            },
+            "callback": false
+          },
+          "milp+combine": {
+            "profile": "milp+combine",
+            "formulation": "candidate",
+            "settings": {
+              "lp/initalgorithm": "p",
+              "presolving/maxrounds": 10,
+              "separating/maxroundsroot": 10
+            },
+            "callback": false
+          }
+        }
+      },
+      {
+        "version": 1,
+        "enabled": true,
+        "profiles": {
+          "reference": {},
+          "ref+lean": {
+            "separating/maxroundsroot": 0,
+            "presolving/maxrounds": 5
+          },
+          "default": {},
+          "milp+lean": {
+            "separating/maxroundsroot": 0,
+            "presolving/maxrounds": 5
+          }
+        },
+        "examples": [
+          {
+            "id": "DGX1-local-a",
+            "features": {
+              "nodes": 8,
+              "switches": 0,
+              "links": 32,
+              "chunks": 2,
+              "epochs": 11,
+              "min_epoch_capacity": 1.08,
+              "max_epoch_capacity": 2.16,
+              "max_latency_epochs": 0.009600000000000001,
+              "min_degree": 4,
+              "max_degree": 4,
+              "objective": 3,
+              "switch_copy": 1,
+              "switch_to_gpu_link_on": 0,
+              "symmetry": 0,
+              "one_less_epoch": 0,
+              "alpha_threshold": 0.1
+            },
+            "evidence": {
+              "reference": {
+                "valid": true,
+                "minimum_seed_speedup": 0.5965859699643214,
+                "median_speedup": 0.6357783655372437
+              },
+              "ref+lean": {
+                "valid": true,
+                "minimum_seed_speedup": 0.6875876541216103,
+                "median_speedup": 0.7483756634693237
+              },
+              "default": {
+                "valid": true,
+                "minimum_seed_speedup": 1.0,
+                "median_speedup": 1.0
+              },
+              "milp+lean": {
+                "valid": true,
+                "minimum_seed_speedup": 1.1013503557729305,
+                "median_speedup": 1.1036353200222166
+              }
+            }
+          },
+          {
+            "id": "DGX1-local-b",
+            "features": {
+              "nodes": 8,
+              "switches": 0,
+              "links": 32,
+              "chunks": 2,
+              "epochs": 13,
+              "min_epoch_capacity": 1.46,
+              "max_epoch_capacity": 2.92,
+              "max_latency_epochs": 0.0928,
+              "min_degree": 4,
+              "max_degree": 4,
+              "objective": 3,
+              "switch_copy": 1,
+              "switch_to_gpu_link_on": 0,
+              "symmetry": 0,
+              "one_less_epoch": 0,
+              "alpha_threshold": 0.1
+            },
+            "evidence": {
+              "reference": {
+                "valid": true,
+                "minimum_seed_speedup": 0.42200260706933357,
+                "median_speedup": 0.4230804142217998
+              },
+              "ref+lean": {
+                "valid": true,
+                "minimum_seed_speedup": 0.7269027128889881,
+                "median_speedup": 0.8441024924826962
+              },
+              "default": {
+                "valid": true,
+                "minimum_seed_speedup": 1.0,
+                "median_speedup": 1.0
+              },
+              "milp+lean": {
+                "valid": true,
+                "minimum_seed_speedup": 1.006534805854702,
+                "median_speedup": 1.1357563328964086
+              }
+            }
+          },
+          {
+            "id": "Mesh-local-a",
+            "features": {
+              "nodes": 9,
+              "switches": 0,
+              "links": 28,
+              "chunks": 2,
+              "epochs": 11,
+              "min_epoch_capacity": 1.424,
+              "max_epoch_capacity": 1.424,
+              "max_latency_epochs": 0.145,
+              "min_degree": 2,
+              "max_degree": 4,
+              "objective": 3,
+              "switch_copy": 1,
+              "switch_to_gpu_link_on": 0,
+              "symmetry": 0,
+              "one_less_epoch": 0,
+              "alpha_threshold": 0.1
+            },
+            "evidence": {
+              "reference": {
+                "valid": true,
+                "minimum_seed_speedup": 0.6063338202579415,
+                "median_speedup": 0.6967002532256654
+              },
+              "ref+lean": {
+                "valid": true,
+                "minimum_seed_speedup": 0.6073504170098475,
+                "median_speedup": 0.6624763156546323
+              },
+              "default": {
+                "valid": true,
+                "minimum_seed_speedup": 1.0,
+                "median_speedup": 1.0
+              },
+              "milp+lean": {
+                "valid": true,
+                "minimum_seed_speedup": 1.6340661335558329,
+                "median_speedup": 1.9359785706609542
+              }
+            }
+          },
+          {
+            "id": "Mesh-local-b",
+            "features": {
+              "nodes": 9,
+              "switches": 0,
+              "links": 28,
+              "chunks": 2,
+              "epochs": 13,
+              "min_epoch_capacity": 1.872,
+              "max_epoch_capacity": 1.872,
+              "max_latency_epochs": 0.7949999999999999,
+              "min_degree": 2,
+              "max_degree": 4,
+              "objective": 3,
+              "switch_copy": 1,
+              "switch_to_gpu_link_on": 0,
+              "symmetry": 0,
+              "one_less_epoch": 0,
+              "alpha_threshold": 0.1
+            },
+            "evidence": {
+              "reference": {
+                "valid": true,
+                "minimum_seed_speedup": 0.4376687490566562,
+                "median_speedup": 0.5360128583645525
+              },
+              "ref+lean": {
+                "valid": true,
+                "minimum_seed_speedup": 0.5870065919368644,
+                "median_speedup": 0.6533405884124651
+              },
+              "default": {
+                "valid": true,
+                "minimum_seed_speedup": 1.0,
+                "median_speedup": 1.0
+              },
+              "milp+lean": {
+                "valid": true,
+                "minimum_seed_speedup": 1.7287820969012804,
+                "median_speedup": 1.821968690880513
+              }
+            }
+          },
+          {
+            "id": "NDv2-local-a",
+            "features": {
+              "nodes": 9,
+              "switches": 1,
+              "links": 34,
+              "chunks": 1,
+              "epochs": 9,
+              "min_epoch_capacity": 1.06,
+              "max_epoch_capacity": 4.24,
+              "max_latency_epochs": 0.0136,
+              "min_degree": 1,
+              "max_degree": 5,
+              "objective": 3,
+              "switch_copy": 1,
+              "switch_to_gpu_link_on": 0,
+              "symmetry": 0,
+              "one_less_epoch": 0,
+              "alpha_threshold": 0.1
+            },
+            "evidence": {
+              "reference": {
+                "valid": true,
+                "minimum_seed_speedup": 0.3986738967550096,
+                "median_speedup": 0.40861987567347546
+              },
+              "ref+lean": {
+                "valid": true,
+                "minimum_seed_speedup": 0.7274942670014276,
+                "median_speedup": 0.7791850488095453
+              },
+              "default": {
+                "valid": true,
+                "minimum_seed_speedup": 1.0,
+                "median_speedup": 1.0
+              },
+              "milp+lean": {
+                "valid": true,
+                "minimum_seed_speedup": 0.763020027615262,
+                "median_speedup": 0.8034575122173755
+              }
+            }
+          },
+          {
+            "id": "NDv2-local-b",
+            "features": {
+              "nodes": 9,
+              "switches": 1,
+              "links": 34,
+              "chunks": 1,
+              "epochs": 11,
+              "min_epoch_capacity": 1.42,
+              "max_epoch_capacity": 5.68,
+              "max_latency_epochs": 0.088,
+              "min_degree": 1,
+              "max_degree": 5,
+              "objective": 3,
+              "switch_copy": 1,
+              "switch_to_gpu_link_on": 0,
+              "symmetry": 0,
+              "one_less_epoch": 0,
+              "alpha_threshold": 0.1
+            },
+            "evidence": {
+              "reference": {
+                "valid": true,
+                "minimum_seed_speedup": 0.3703901505346382,
+                "median_speedup": 0.397881491516103
+              },
+              "ref+lean": {
+                "valid": true,
+                "minimum_seed_speedup": 0.7800761800627952,
+                "median_speedup": 0.8052890198693552
+              },
+              "default": {
+                "valid": true,
+                "minimum_seed_speedup": 1.0,
+                "median_speedup": 1.0
+              },
+              "milp+lean": {
+                "valid": true,
+                "minimum_seed_speedup": 0.5965333471017478,
+                "median_speedup": 0.6412751044195067
+              }
+            }
+          }
+        ],
+        "bounds": {
+          "nodes": [
+            8,
+            9
+          ],
+          "links": [
+            28,
+            34
+          ],
+          "epochs": [
+            9,
+            13
+          ],
+          "min_epoch_capacity": [
+            1.06,
+            1.872
+          ],
+          "max_epoch_capacity": [
+            1.424,
+            5.68
+          ],
+          "max_latency_epochs": [
+            0.009600000000000001,
+            0.7949999999999999
+          ],
+          "min_degree": [
+            1,
+            4
+          ],
+          "max_degree": [
+            4,
+            5
+          ]
+        },
+        "scales": {
+          "nodes": 1,
+          "links": 6,
+          "epochs": 4,
+          "min_epoch_capacity": 0.812,
+          "max_epoch_capacity": 4.256,
+          "max_latency_epochs": 0.7853999999999999,
+          "min_degree": 3,
+          "max_degree": 1
+        },
+        "neighbors": 2,
+        "max_distance": 0.6,
+        "minimum_seed_speedup": 1.02,
+        "minimum_neighbor_geomean": 1.15,
+        "minimum_neighbor_speedup": 1.05,
+        "training_seeds": [
+          3,
+          5,
+          7
+        ],
+        "description": "Two nearest compatible training scenarios, local feature bounds, conservative measured benefit; otherwise default.",
+        "solver_version": "10.0.2",
+        "joint_actions": {
+          "reference": {
+            "profile": "reference",
+            "formulation": "reference",
+            "settings": {},
+            "callback": false
+          },
+          "ref+lean": {
+            "profile": "ref+lean",
+            "formulation": "reference",
+            "settings": {
+              "separating/maxroundsroot": 0,
+              "presolving/maxrounds": 5
+            },
+            "callback": false
+          },
+          "default": {
+            "profile": "default",
+            "formulation": "candidate",
+            "settings": {},
+            "callback": false
+          },
+          "milp+lean": {
+            "profile": "milp+lean",
+            "formulation": "candidate",
+            "settings": {
+              "separating/maxroundsroot": 0,
+              "presolving/maxrounds": 5
+            },
+            "callback": false
+          }
+        }
+      }
+    ]
+  },
+  "generations": {
+    "mutant": {
+      "prop": "def propose(rows, rhs):\n    out = []\n    n = len(rows)\n    base = 0\n    for k in range(n):\n        a = rows[k][1]\n        lb = rows[k][2]\n        ub = rows[k][3]\n        if a > 0:\n            base = base + a * lb\n        else:\n            base = base + a * ub\n    for k in range(n):\n        idk = rows[k][0]\n        a = rows[k][1]\n        lb = rows[k][2]\n        ub = rows[k][3]\n        if lb == ub:\n            continue\n        if a > 0:\n            own_min = a * lb\n        else:\n            own_min = a * ub\n        rest = base - own_min\n        v = 0\n        if rest + a * v > rhs:\n            out.append((idk, 1))\n            continue\n        v = 1\n        if rest + a * v > rhs:\n            out.append((idk, 0))\n            continue\n    return out\n",
+      "sepa": "def propose(rows):\n    n = len(rows)\n    best = 0.0\n    bj = -1\n    s = 0.0\n    for j in range(n):\n        s = s + rows[j][1]\n        v = s - rows[j][2]\n        if v > best:\n            best = v\n            bj = j\n    if bj < 0:\n        return ([], 0)\n    terms = []\n    for i in range(bj + 1):\n        if i < bj:\n            terms.append((rows[i][0], 1, 0))\n        else:\n            terms.append((rows[i][0], 1, -1))\n    return (terms, 0)\n",
+      "branch": "def propose(rows):\n    edge = {}\n    node = {}\n    slot = {}\n    for r in rows:\n        k = (r[1], r[2], r[3])\n        if edge.get(k, -1.0) < 0.0:\n            c = r[5]\n            if c <= 0:\n                c = 1.0\n            cong = r[6] / c\n            edge[k] = cong\n            ku = (r[1], r[3])\n            kv = (r[2], r[3])\n            node[ku] = node.get(ku, 0.0) + cong\n            node[kv] = node.get(kv, 0.0) + cong\n            slot[r[3]] = slot.get(r[3], 0.0) + cong\n    best_id = rows[0][0]\n    best_score = -1.0\n    for r in rows:\n        k = (r[1], r[2], r[3])\n        ec = edge[k]\n        nu = node.get((r[1], r[3]), 0.0)\n        nv = node.get((r[2], r[3]), 0.0)\n        st = slot.get(r[3], 0.0)\n        den = r[9]\n        if den < 0:\n            den = 0\n        score = r[7] * r[8] * (ec + nu + nv + st) / (den + 1.0)\n        if score > best_score:\n            best_score = score\n            best_id = r[0]\n    return best_id\n"
+    }
+  },
+  "evolution": null
+}

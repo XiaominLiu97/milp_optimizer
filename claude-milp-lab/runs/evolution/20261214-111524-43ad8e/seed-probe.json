@@ -1,0 +1,46 @@
+{
+  "params": {
+    "TopologyParams": {
+      "name": "Mesh",
+      "chassis": 1,
+      "side_length": 3,
+      "chunk_size": 0.0625,
+      "bandwidth_scale": 0.945,
+      "latency_us": 193
+    },
+    "InstanceParams": {
+      "num_chunks": 1,
+      "num_epochs": 10,
+      "objective_type": 3,
+      "solution_method": 1,
+      "epoch_type": 3,
+      "epoch_duration": 0.001
+    }
+  },
+  "results": {
+    "native": {
+      "nodes": 575,
+      "seconds": 1.179883,
+      "status": "optimal",
+      "objective": -52400.0,
+      "stats": {}
+    },
+    "branch": {
+      "nodes": 2740,
+      "seconds": 4.000398,
+      "status": "timelimit",
+      "objective": -52200.0,
+      "stats": {
+        "branch": {
+          "calls": 769,
+          "inferences": 769,
+          "events": 0,
+          "actions": 769,
+          "errors": 0,
+          "rejected": 0,
+          "seconds": 0.06345403200225519
+        }
+      }
+    }
+  }
+}

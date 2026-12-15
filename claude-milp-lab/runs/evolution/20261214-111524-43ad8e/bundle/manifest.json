@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "sha256": {
+    "compact_inventory.py": "fa4498a2af59ab49bb74fa520f7192f467e05f305a8a17b426596994d4576c53",
+    "evolution_callbacks.py": "ad3777042f5c4bc7553fba4b87e0d5a23d9f7f8ef697896140e444ea50dc572a",
+    "evolution_kernel.py": "8e8540558521c9c029f6101678090cec9c8bf2deceb882557eef8d2c480bb487",
+    "operator_dsl.py": "187c73f227b2dd834cdd8fbec444a047762c4c20cb38cb5f8b54fddb86d09fb2",
+    "policy.json": "98d81dfa0ae81098bdcc0fbcbd29d5b03f9c4037d1f0410f2d76c90e1db16af8",
+    "requirements.txt": "ce63f8483893b15d8ce21e2cf14372491d703d9458e1753c106e75d826337fa6",
+    "runtime_worker.py": "1bf09c58ca33375ff85dee4e09385e9bd9765d5a607a722c6e2573113b415fac",
+    "schedule-bank.json": "31c3f8fe93fa54309b6126c4f08afc2c9877b8c89456bf37eb8433aa4cebe33f",
+    "scip_selector.py": "fabfd12eecc3886a0d9fa4f5af2a7dd6ea5fbef8008bfa6ce648c0333e0e4a61",
+    "scip_starts.py": "8db394b4bfc34befdfd74b29dcb8bf933b0f37a31136f526c170f3139d0d0e96",
+    "solve.py": "fb99587b74537319ea6c3e4226d198435865c9f4c7a3daaf5d1e836a2d0b1c86",
+    "teccl_plugins.py": "6bcf37bbbf01851520ab4b6acb71e8356713fae2fe6c1571accfe389dd34d26f",
+    "candidate/domain.json": "e48d2c8918d81ffb6a6216110c84db679e16e95d8efd218bac9bb81f92546a6a",
+    "candidate/mapping.py": "af8c8c76d2fdc9dd76e80afb268a87233d49021b15607e0405298e887a93bef1",
+    "candidate/model.py": "1b9d579e18ab0b72850afef516e364d49f2049ac30432bb3ad47497c169b1e1e",
+    "candidate/settings.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "reference/domain.json": "e48d2c8918d81ffb6a6216110c84db679e16e95d8efd218bac9bb81f92546a6a",
+    "reference/mapping.py": "e7dbaee15efa641225e1c6c881c16167da5c6c7cb0b89363a522d13fcbeccf59",
+    "reference/model.py": "15a2834d0518c2db373c826a2310d80cb55601f0501a8cdfd73f91e6f7c92079",
+    "reference/settings.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  }
+}

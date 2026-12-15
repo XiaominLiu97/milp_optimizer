@@ -1,0 +1,15 @@
+{
+  "programs": {
+    "prop": "def propose(rows, rhs):\n    n = len(rows)\n    mins = []\n    maxs = []\n    lows = []\n    total = 0\n    for i in range(n):\n        row = rows[i]\n        a = row[1]\n        lb = row[2]\n        ub = row[3]\n        if a > 0:\n            cmin = a * lb\n            cmax = a * ub\n            low = lb\n        else:\n            cmin = a * ub\n            cmax = a * lb\n            low = ub\n        mins.append(cmin)\n        maxs.append(cmax)\n        lows.append(low)\n        total = total + cmin\n    out = []\n    if total > rhs:\n        return out\n    for i in range(n):\n        if total + maxs[i] - mins[i] > rhs:\n            out.append((rows[i][0], lows[i]))\n    return out\n",
+    "sepa": "def propose(rows):\n    n=len(rows)\n    if n==0:\n        return ([],0)\n    best=-1.0\n    j=0\n    k=1\n    s=0.0\n    for i in range(n):\n        s+=rows[i][1]\n        v=s-rows[i][2]\n        if v>best+1e-9:\n            best=v\n            j=i\n            k=1\n    for i in range(n-1):\n        v=rows[i][2]-rows[i+1][2]\n        if v>best+1e-9:\n            best=v\n            j=i\n            k=2\n    if best<=1e-6:\n        return ([],0)\n    terms=[]\n    if k==1:\n        for i in range(j+1):\n            c=rows[i][2]\n            a=0\n            if i==j:\n                a=a+1\n            if c>0.5:\n                b=-int(round(c*4))\n                terms.append((i,a,b))\n    else:\n        c=rows[j][2]\n        d=rows[j+1][2]\n        if c-d>0.5:\n            terms.append((j,0,int(round(c*4))))\n            terms.append((j+1,0,-int(round(d*4))))\n    if len(terms)==0:\n        return ([],0)\n    return (terms,0)\n",
+    "branch": "def propose(rows):\n    edges = {}\n    for r in rows:\n        k = (r[1], r[2], r[3])\n        edges[k] = r[6]\n    best_id = rows[0][0]\n    best_score = -1.0\n    for r in rows:\n        k = (r[1], r[2], r[3])\n        cap = r[5]\n        if cap <= 0:\n            cap = 1.0\n        cong = edges[k] / cap\n        score = cong * r[7] * r[8] / (r[9] + 1.0)\n        if score > best_score:\n            best_score = score\n            best_id = r[0]\n    return best_id\n"
+  },
+  "combo": [
+    "prop",
+    "sepa",
+    "branch"
+  ],
+  "train": {
+    "history": "Earlier training: repeated full scans expensive, rare branching, dense cumulative projection costly. Keep sparse inventories. No test labels available."
+  }
+}
