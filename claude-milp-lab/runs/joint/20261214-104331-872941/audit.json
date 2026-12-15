@@ -1,0 +1,14 @@
+{
+  "integrity": true,
+  "passed": true,
+  "gates": {
+    "validation": true,
+    "configuration_test": true,
+    "topology_test": true
+  },
+  "rows": 288,
+  "optimal": 288,
+  "timeout": 0,
+  "infeasible": 0,
+  "manifest": "c6910de20928ed60fc18e002d79d76db626af239d9666229c3ffdf252765feaf"
+}

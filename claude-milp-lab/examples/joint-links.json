@@ -1,0 +1,25 @@
+{
+  "TopologyParams": {
+    "name": "NDv2",
+    "chassis": 1,
+    "chunk_size": 0.062,
+    "latency_us": 260,
+    "bandwidth_scale": 1.33,
+    "link_overrides": [
+      {
+        "src": 1,
+        "dst": 2,
+        "bandwidth_GBps": 55,
+        "latency_us": 275
+      }
+    ]
+  },
+  "InstanceParams": {
+    "num_chunks": 1,
+    "num_epochs": 10,
+    "objective_type": 3,
+    "solution_method": 1,
+    "epoch_type": 3,
+    "epoch_duration": 0.005
+  }
+}

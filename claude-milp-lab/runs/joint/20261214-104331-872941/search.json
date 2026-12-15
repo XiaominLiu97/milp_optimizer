@@ -1,0 +1,98 @@
+{
+  "profiles": {
+    "default": {},
+    "lean": {
+      "separating/maxroundsroot": 0,
+      "presolving/maxrounds": 5
+    },
+    "root": {
+      "separating/maxroundsroot": 0,
+      "separating/maxrounds": 0
+    },
+    "tree": {
+      "branching/scorefunc": "s",
+      "heuristics/rins/freq": -1,
+      "conflict/enable": false
+    },
+    "scores": {},
+    "combine": {
+      "lp/initalgorithm": "p",
+      "presolving/maxrounds": 10,
+      "separating/maxroundsroot": 10
+    }
+  },
+  "portfolio": {
+    "reference": {
+      "profile": "reference",
+      "formulation": "reference",
+      "settings": {},
+      "callback": false
+    },
+    "ref+lean": {
+      "profile": "ref+lean",
+      "formulation": "reference",
+      "settings": {
+        "separating/maxroundsroot": 0,
+        "presolving/maxrounds": 5
+      },
+      "callback": false
+    },
+    "ref+root": {
+      "profile": "ref+root",
+      "formulation": "reference",
+      "settings": {
+        "separating/maxroundsroot": 0,
+        "separating/maxrounds": 0
+      },
+      "callback": false
+    },
+    "ref+combine": {
+      "profile": "ref+combine",
+      "formulation": "reference",
+      "settings": {
+        "lp/initalgorithm": "p",
+        "presolving/maxrounds": 10,
+        "separating/maxroundsroot": 10
+      },
+      "callback": false
+    },
+    "default": {
+      "profile": "default",
+      "formulation": "candidate",
+      "settings": {},
+      "callback": false
+    },
+    "milp+lean": {
+      "profile": "milp+lean",
+      "formulation": "candidate",
+      "settings": {
+        "separating/maxroundsroot": 0,
+        "presolving/maxrounds": 5
+      },
+      "callback": false
+    },
+    "milp+root": {
+      "profile": "milp+root",
+      "formulation": "candidate",
+      "settings": {
+        "separating/maxroundsroot": 0,
+        "separating/maxrounds": 0
+      },
+      "callback": false
+    },
+    "milp+combine": {
+      "profile": "milp+combine",
+      "formulation": "candidate",
+      "settings": {
+        "lp/initalgorithm": "p",
+        "presolving/maxrounds": 10,
+        "separating/maxroundsroot": 10
+      },
+      "callback": false
+    }
+  },
+  "sources": [
+    "20261214-103205-fdb6ae",
+    "20261214-103952-c5724f"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "version": 2,
+  "project": "examples/teccl_full_pipeline_v1",
+  "claude": {
+    "timeout_seconds": 115,
+    "max_turns": 3,
+    "max_retries": 0,
+    "max_output_tokens": 3000,
+    "max_budget_usd": 2
+  },
+  "nodes": {
+    "lead": {
+      "role": "diagnostic",
+      "title": "主 Agent · 实验设计",
+      "prompt": "Act as the TE-CCL team lead. Diagnose the measured reference bottleneck by case. Give focused assignments to the formulation, root/LP, tree and scoring experts. First assumptions item must be exactly one priority: root, tree or scores. This expert receives a protected finalist slot if eligible. files=[]."
+    },
+    "milp": {
+      "role": "formulation",
+      "title": "MILP · 等价变换",
+      "prompt": "Review the supplied exact recipe set as one candidate. Explain both projection and lifting including copy/symmetry, fixed min and AND. Approve the entire set for controlled trials only if correct. Do not emit code, files=[]."
+    },
+    "root": {
+      "role": "tuning",
+      "title": "SCIP · 预处理与根割",
+      "prompt": "Design one sparse presolve, separation or LP configuration to reduce proof time. Use 1-3 listed parameters from allowed, choosing only listed values. Supply settings.json."
+    },
+    "tree": {
+      "role": "tuning",
+      "title": "SCIP · 分支与启发式",
+      "prompt": "Design one distinct configuration addressing branch selection, conflicts or primal heuristics using 1-3 parameters exclusively from allowed with listed values. Supply settings.json."
+    },
+    "scores": {
+      "role": "tuning",
+      "title": "SCIP · 割与分支算子",
+      "prompt": "Design an inexpensive cut and branch ranking pair biased to TE-CCL flow structure. Return both valid functions in solver.py following the bounded policy contract. No imports or annotations.",
+      "tuning_mode": "milp_evo"
+    },
+    "review": {
+      "role": "verifier",
+      "title": "独立审查",
+      "prompt": "Review correctness for admitting proposals to experiments, not release or timing. Check two-way proofs and lifting, especially unchanged symmetric equality and switch exceptions. Parameter domain and AST checked by controller. Rank only existing cuts and allowed LP branching candidates. No modification of bounds or constraints. Approve if valid for experiments. files=[]."
+    },
+    "combine": {
+      "role": "tuning",
+      "title": "主 Agent · 组合复评",
+      "prompt": "Act as returning team lead. Use measured training PAR2 results by formulation and actual callback counts. Propose one distinct sparse crossover/mutation to complement the winners. Use 1-4 parameters with listed values only, settings.json. Justify tradeoffs and mention inactive operators."
+    },
+    "report": {
+      "role": "reporter",
+      "title": "评测报告",
+      "prompt": "Explain paired end-to-end ratios versus reference and compact default. Separate in-sample fit, validation, new configurations and topology. Avoid attributing fallback noise to tuning. files=[]."
+    }
+  }
+}

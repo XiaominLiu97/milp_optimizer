@@ -1,0 +1,8 @@
+{
+  "bundle": "runs/full-pipeline/20261210T135528Z-b66961bb/adaptive/accelerator",
+  "certified": true,
+  "evaluation": "runs/full-pipeline/20261210T135528Z-b66961bb/adaptive/report.md",
+  "pipeline_run": "runs/full-pipeline/20261210T135528Z-b66961bb",
+  "scope": "Feature-conditioned exact MILP; uncovered structures fall back to default SCIP",
+  "manifest_sha256": "b1903a71ce8fa3824374d431146f5948c42fd5f01ff38787594cbd8efd9d28ab"
+}
