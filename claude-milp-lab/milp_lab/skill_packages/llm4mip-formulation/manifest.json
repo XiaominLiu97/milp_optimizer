@@ -1,0 +1,31 @@
+{
+  "id": "llm4mip-formulation",
+  "version": "1.1.0",
+  "entrypoint": "skills/mip-formulation/SKILL.md",
+  "plugin_name": "llm4mip-formulation",
+  "skill_name": "mip-formulation",
+  "invocation": "/llm4mip-formulation:mip-formulation",
+  "sources_file": "SOURCES.json",
+  "files": {
+    ".claude-plugin/plugin.json": "c66d539af54e904761f79b9a31c01fbfb7d8efa9b0a408952cdadd3971d0f154",
+    "skills/mip-formulation/references/scip-proposal-contract.md": "f725c0195044e4ff2bccad20f1623aa8cdd42b323df71bcaef79f2288063d2d0",
+    "skills/mip-formulation/references/teccl-allgather.md": "d3369ded417658c95ca4f6dc1910c843a3f0400d47b958f65d71784322e69f99",
+    "skills/mip-formulation/references/upstream/bound-validity.md": "dd3b5d234264348d46dbef1788753442ddec51232d6efcb3319a68627631058c",
+    "skills/mip-formulation/references/upstream/dual-playbook.md": "c54973d34a91f6d03359bb6ce27c89763a8a6ef7c0c699d38707594f6a6d262f",
+    "skills/mip-formulation/references/upstream/recent-dual-mechanisms.md": "82728f7221ebdae9d96420183bb5cb755297bacd0df2c932635f6ff9928e1d98",
+    "skills/mip-formulation/references/upstream-skill.md": "5ce9e28bc6d464b3d8d272ed486d57200c13bc812148ceff7cb25bb261d816a1",
+    "skills/mip-formulation/SKILL.md": "95b9c1cbf2a17911cf844e7384e926a8fe7281ae06d79bd491129cca253f992f",
+    "SOURCES.json": "10915865d1c3158275946a1df434a535634525668cd7cc858b23dedf1d10928f"
+  },
+  "file_bytes": {
+    ".claude-plugin/plugin.json": 254,
+    "skills/mip-formulation/references/scip-proposal-contract.md": 6540,
+    "skills/mip-formulation/references/teccl-allgather.md": 4432,
+    "skills/mip-formulation/references/upstream/bound-validity.md": 8867,
+    "skills/mip-formulation/references/upstream/dual-playbook.md": 12860,
+    "skills/mip-formulation/references/upstream/recent-dual-mechanisms.md": 18372,
+    "skills/mip-formulation/references/upstream-skill.md": 11812,
+    "skills/mip-formulation/SKILL.md": 6058,
+    "SOURCES.json": 4644
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "package_id": "llm4mip-formulation",
+  "package_version": "1.0.0",
+  "adaptation": {
+    "type": "local SCIP formulation proposal skill",
+    "scope": "Original mathematical mechanisms are reference material; the wrapper requires production-model equivalence/optimum preservation and a complete original-variable lift. It does not execute the upstream dual-bound campaign.",
+    "wrapper_files": [
+      ".claude-plugin/plugin.json",
+      "skills/mip-formulation/SKILL.md",
+      "skills/mip-formulation/references/scip-proposal-contract.md",
+      "skills/mip-formulation/references/teccl-allgather.md"
+    ],
+    "invocation": "/llm4mip-formulation:mip-formulation",
+    "tool_grants": [],
+    "executables_included": false
+  },
+  "upstream": {
+    "skill_name": "mip-dual-improve",
+    "official_landing_page": "https://llm4mip.github.io/skill/",
+    "local_source_directory": "D:\\teccl\\llm4mip-skill-reference\\mip-dual-improve",
+    "source_archive": {
+      "path": "D:\\teccl\\llm4mip-skill-reference\\mip-dual-improve-217.zip",
+      "sha256": "c1f29024e58fffdaac59a5a8209da17ded9e82f98c4d7a8b656bf40752a72963",
+      "bytes": 166990
+    },
+    "preserved_files": [
+      {
+        "path": "skills/mip-formulation/references/upstream-skill.md",
+        "source_relative_path": "SKILL.md",
+        "source_sha256": "5ce9e28bc6d464b3d8d272ed486d57200c13bc812148ceff7cb25bb261d816a1",
+        "bytes": 11812,
+        "archive_member": "mip-dual-improve/SKILL.md",
+        "archive_bytes_match": true,
+        "modified": false
+      },
+      {
+        "path": "skills/mip-formulation/references/upstream/dual-playbook.md",
+        "source_relative_path": "references/dual-playbook.md",
+        "source_sha256": "c54973d34a91f6d03359bb6ce27c89763a8a6ef7c0c699d38707594f6a6d262f",
+        "bytes": 12860,
+        "archive_member": "mip-dual-improve/references/dual-playbook.md",
+        "archive_bytes_match": true,
+        "modified": false
+      },
+      {
+        "path": "skills/mip-formulation/references/upstream/bound-validity.md",
+        "source_relative_path": "references/bound-validity.md",
+        "source_sha256": "dd3b5d234264348d46dbef1788753442ddec51232d6efcb3319a68627631058c",
+        "bytes": 8867,
+        "archive_member": "mip-dual-improve/references/bound-validity.md",
+        "archive_bytes_match": true,
+        "modified": false
+      },
+      {
+        "path": "skills/mip-formulation/references/upstream/recent-dual-mechanisms.md",
+        "source_relative_path": "references/recent-dual-mechanisms.md",
+        "source_sha256": "82728f7221ebdae9d96420183bb5cb755297bacd0df2c932635f6ff9928e1d98",
+        "bytes": 18372,
+        "archive_member": "mip-dual-improve/references/recent-dual-mechanisms.md",
+        "archive_bytes_match": true,
+        "modified": false
+      }
+    ],
+    "omitted_material": "Original executable scripts, agent metadata, historical catalogs, casebooks and certificate helper references are not bundled. Original cross-links are retained verbatim and may point to omitted files; the active wrapper links directly to the installed subset."
+  },
+  "paper": {
+    "title": "How Much Can Large Language Models Help Solve MIPs?",
+    "authors": [
+      "Yicheng Huang",
+      "Wenzhi Gao",
+      "Dongdong Ge",
+      "Madeleine Udell",
+      "Yinyu Ye"
+    ],
+    "url": "https://llm4mip.github.io/technical-report.pdf",
+    "version_date": "2026-11-27",
+    "sha256_of_inspected_pdf": "95ad3cb1c6fc2a754469558f146ae9b4ac461d459147f9d71440341621f72d7c",
+    "relevant_sections": [
+      "2.3, page 4",
+      "2.4, pages 4-5",
+      "3.1, page 6"
+    ],
+    "pdf_bundled": false
+  },
+  "license_observations": {
+    "source_archive_license_notice_paths": [],
+    "copied_sources_contain_explicit_license_header": false,
+    "status": "No LICENSE, COPYING or NOTICE file was found in the supplied 217-instance skill archive, and no explicit license grant was identified in the four preserved source files. This is an observation about the inspected local package, not a conclusion about the entire upstream repository.",
+    "spdx_license_asserted": null,
+    "redistribution_note": "Prepared for the user-requested local installation. No upstream license is invented and no public marketplace publication is performed."
+  },
+  "verification": {
+    "preserved_files_verified_byte_for_byte_against_local_archive": true,
+    "native_model_invocation_executed": false,
+    "scip_benchmark_executed": false,
+    "formal_equivalence_proof_performed": false
+  }
+}

@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claude-milp-lab"
+version = "0.1.0"
+description = "Offline multi-agent formulation and SCIP specialization using Claude Code"
+requires-python = ">=3.10"
+dependencies = ["pyscipopt>=5.7,<7", "jsonschema>=4.20,<5"]
+
+[project.optional-dependencies]
+gateway = ["litellm[proxy]>=1.80,<2"]
+dev = ["pytest>=8,<10"]
+
+[project.scripts]
+milp-lab = "milp_lab.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["milp_lab*"]
+
+[tool.setuptools.package-data]
+milp_lab = ["web/*", "ldst_support/*.csv", "ldst_support/*.md", "ldst_support/LICENSE", "skill_packages/llm4mip-formulation/*.json",
+            "skill_packages/llm4mip-formulation/.claude-plugin/*.json",
+            "skill_packages/llm4mip-formulation/skills/mip-formulation/*.md",
+            "skill_packages/llm4mip-formulation/skills/mip-formulation/references/*.md",
+            "skill_packages/llm4mip-formulation/skills/mip-formulation/references/*.json",
+            "skill_packages/llm4mip-formulation/skills/mip-formulation/references/upstream/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

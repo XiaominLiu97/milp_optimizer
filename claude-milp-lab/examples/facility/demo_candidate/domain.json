@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Nonnegative capacitated facility-location inputs",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["demand", "capacity", "fixed_cost", "shipping_cost"],
+  "properties": {
+    "demand": {"type": "array", "minItems": 1, "items": {"type": "number", "minimum": 0}},
+    "capacity": {"type": "array", "minItems": 1, "items": {"type": "number", "minimum": 0}},
+    "fixed_cost": {"type": "array", "minItems": 1, "items": {"type": "number", "minimum": 0}},
+    "shipping_cost": {"type": "array", "minItems": 1, "items": {"type": "array", "minItems": 1, "items": {"type": "number", "minimum": 0}}}
+  },
+  "description": "Cross-array dimensions are checked by build_model. Total capacity below total demand is allowed and yields an infeasible MILP."
+}
