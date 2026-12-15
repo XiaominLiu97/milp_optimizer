@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>TECCL · 优化控制台</title><link rel="stylesheet" href="/monitor.css"><script src="/monitor.js" defer></script></head>
+<body>
+<aside class="sidebar">
+  <a href="/" class="brand"><span class="brand-symbol">t<span>↗</span></span><span>TECCL<small>OPTIMIZATION LAB</small></span></a>
+  <div class="nav-label">工作空间</div><div class="nav-active"><span>◉</span> 优化过程 <span class="nav-arrow">↗</span></div>
+  <div class="list-label">实验记录 <span id="run-count">0</span></div>
+  <div id="run-list" class="run-list"><p class="muted">正在读取真实运行记录…</p></div>
+  <div class="sidebar-foot"><span class="pulse" id="connection-dot"></span><span id="connection">连接本地服务</span><small>LOCAL / 8780</small></div>
+</aside>
+<main>
+  <header><div class="breadcrumb">工作空间 <span>/</span> <strong>优化控制台</strong></div><div class="header-actions"><span class="live-label"><i></i> 每 3 秒同步</span><button id="refresh" class="btn quiet" title="刷新运行记录">↻ 刷新</button><button id="launch" class="btn primary">＋ 运行新实验</button></div></header>
+  <div class="content">
+    <section class="heading"><div><div class="eyebrow">EXACT MILP · SCIP · CLAUDE CODE</div><h1>让优化过程看得见<span>.</span></h1><p>从等价改写到最优性证明，每一步都有实际运行记录。</p></div><div class="heading-note"><span class="outline-dot"></span> 精确求解<small>保留完整 MILP 搜索</small></div></section>
+    <div id="error" class="error" role="alert" hidden></div><div id="launch-status" class="launch-status" hidden></div>
+    <section id="dataset-plan" class="dataset-plan" aria-label="新实验的数据划分" hidden></section>
+    <section id="full-pipeline" class="panel" aria-label="完整优化流程"></section>
+    <section id="backend-tuning" class="panel" aria-label="SCIP 离线参数搜索" hidden></section>
+    <section id="transfer-summary" class="panel" aria-label="离线优化迁移到新场景" hidden></section>
+    <div id="loading" class="loading"><span class="spinner"></span>正在读取实验、agent 和 SCIP 测量…</div>
+    <div id="dashboard" hidden>
+      <section class="run-banner"><div><div class="section-kicker">当前实验 <span id="run-state" class="badge"></span></div><h2 id="run-title"></h2><p id="run-meta"></p></div><div class="banner-result"><small>最终采用</small><strong id="release-result">—</strong></div></section>
+      <p id="run-split" class="run-split"></p>
+      <section id="metrics" class="metrics" aria-label="实验指标"></section>
+      <section class="panel workflow-panel"><div class="panel-heading"><div><h2>Agent 工作流 <span class="small-pill">6 个角色</span></h2><p id="current-phase">等待运行事件</p></div><span class="subtle-label">点击节点查看执行详情</span></div><div id="workflow" class="workflow"></div><div class="workflow-footer"><span>诊断 → 候选生成与训练校验 → 独立审查 → 继承或回退 → 最终验收</span><span>SCIP 测量串行执行</span></div></section>
+      <section id="decision" class="decision" hidden></section>
+      <section id="expert-comparison" class="panel" hidden></section>
+      <section class="panel evidence-panel"><div class="tabs" role="tablist" aria-label="运行证据"><button role="tab" aria-selected="true" class="active" data-tab="measurements">求解对照</button><button role="tab" aria-selected="false" data-tab="agents">Agent 详情</button><button role="tab" aria-selected="false" data-tab="events">事件时间线</button><button role="tab" aria-selected="false" data-tab="changes">候选变更</button><button role="tab" aria-selected="false" data-tab="solver">SCIP 日志</button><span id="record-count"></span></div><div id="tab-body"></div></section>
+      <footer class="footnote"><span>数据来自实际 events / measurements / release 文件，不使用模拟进度。</span><span id="updated-at"></span></footer>
+    </div>
+    <div id="empty" class="empty" hidden><h2>还没有优化实验</h2><p>点击“运行新实验”，在这里跟踪完整优化流程。</p></div>
+  </div>
+</main>
+<dialog id="launch-dialog"><form method="dialog"><div class="dialog-head"><span class="eyebrow">NEW EXPERIMENT</span><button class="close" aria-label="关闭">×</button></div><h2>运行一次完整优化实验</h2><p>使用现有网关和当前配置的 agent 团队，执行实际 API 调用与 SCIP 求解。</p><div id="launch-config" class="launch-config"></div><p class="muted">会产生模型调用费用。使用当前冻结的数据划分；测试结果仅用于最终验收，不用于继续优化。</p><div class="dialog-actions"><button class="btn quiet">取消</button><button type="button" id="confirm-launch" class="btn primary">开始运行 ↗</button></div></form></dialog>
+</body></html>

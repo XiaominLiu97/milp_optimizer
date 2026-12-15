@@ -1,0 +1,43 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const source=fs.readFileSync(path.join(__dirname,'../milp_lab/web/studio.js'),'utf8');
+const context=vm.createContext({});
+vm.runInContext(source.replace(/\nstart\(\);\s*$/,'\n'),context);
+const evaluate=expression=>vm.runInContext(expression,context);
+context.job={status:'running',config:{rounds:3},rounds:{rounds_requested:3,rounds_completed:1,stop_reason:'running',rounds:[
+  {round_id:1,state:'completed',champion_before:'baseline',champion_after:'round1-tuning',improved:true,evaluated:1,no_change:1,rejected:0,failed:0,skipped:0,validation_speedup_before:1,validation_speedup_after:1.4,no_improvement_rounds:0},
+  {round_id:2,state:'running',champion_before:'round1-tuning',champion_after:'round1-tuning',improved:false,evaluated:0,no_change:0,validation_speedup_before:1.4,validation_speedup_after:1.4,no_improvement_rounds:0}
+]}};
+assert.match(evaluate('loopProgressHTML(job)'),/正在运行第 2 轮/);
+assert.match(evaluate('loopProgressHTML(job)'),/已完成 1 \/ 3 轮/);
+assert.match(evaluate("state.runTab='rounds';renderJobTab(job)"),/更新最佳版本/);
+assert.match(evaluate('roundHistoryHTML(job)'),/1.000× → 1.400×/);
+context.job.rounds.stop_reason='no_improvement';context.job.status='completed';
+assert.match(evaluate('loopProgressHTML(job)'),/按设置提前停止/);
+context.job={status:'running',config:{rounds:5},rounds:{}};
+assert.match(evaluate('loopProgressHTML(job)'), /0 \/ 5 轮/);
+context.job={status:'running',config:{rounds:5}};
+assert.match(evaluate('loopProgressHTML(job)'),/0 \/ 5 轮/);
+context.job={status:'completed',history:[]};
+assert.equal(evaluate('loopProgressHTML(job)'), '');
+assert.match(evaluate('roundHistoryHTML(job)'),/尚无逐轮记录/);
+context.items=[{round_id:2,name:'r2-f',status:'no_change',summary:'safe <script>alert(1)</script>'},{round_id:2,name:'r2-t',status:'rejected',reason:'invalid mapping'},{round_id:2,name:'r2-h',status:'candidate_failed',error:'SCIP error'}];
+const table=evaluate('candidateHistoryHTML(items)');
+assert.match(table,/无修改，保留父版本/);assert.match(table,/提案被拒绝/);assert.match(table,/第 2 轮/);
+assert.match(table,/&lt;script&gt;/);assert.doesNotMatch(table,/<script>/);assert.match(table,/invalid mapping/);
+evaluate("state.team={nodes:[]}");
+context.node={id:'f',role:'formulation',label:'f',enabled:true,context:['reference_material'],reference:'method <img src=x>',depends_on:[],prompt:'test',workspace:'f',base_from:'champion'};
+const inspector=evaluate('settingsInspector(node,false,true)');
+assert.match(inspector,/id="node-reference"/);assert.match(inspector,/method &lt;img src=x&gt;/);assert.match(inspector,/已向此 agent 提供参考材料/);
+context.node.context=[];
+assert.match(evaluate('settingsInspector(node,false,true)'),/当前未发送/);
+context.job={status:'stopped',rounds:{rounds_requested:3,rounds_completed:1,stop_reason:'running',rounds:[{round_id:2,state:'running',champion_before:'baseline',champion_after:'baseline',evaluated:'<img onerror=alert(1)>'}]}};
+assert.match(evaluate('loopProgressHTML(job)'),/实验已停止/);
+assert.match(evaluate('roundHistoryHTML(job)'),/本轮未完成/);
+assert.doesNotMatch(evaluate('roundHistoryHTML(job)'),/<img/);
+assert.match(evaluate('roundHistoryHTML(job)'),/&lt;img/);
+context.job.rounds.rounds_requested='3" onmouseover="alert(1)';
+assert.equal(evaluate('loopProgressHTML(job)'),'');
+console.log('Studio multi-round rendering: 24 assertions passed.');

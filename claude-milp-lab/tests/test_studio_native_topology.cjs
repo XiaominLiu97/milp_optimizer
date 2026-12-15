@@ -1,0 +1,31 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const nodes = new Map();
+const context = vm.createContext({document:{querySelector(selector){
+  if (!nodes.has(selector)) nodes.set(selector,{textContent:'',innerHTML:''});
+  return nodes.get(selector);
+}}});
+const src = fs.readFileSync(path.join(__dirname, '../milp_lab/web/studio.js'),'utf8');
+const run = s => vm.runInContext(s,context);
+run(src.replace(/\nstart\(\);\s*$/,'\n'));
+(async()=>{
+  run("state.meshRelease={minimum:100,geomean:110,cold_cli:2,fallback:1,bundle:'mesh'};state.project='/mnt/d/project/examples/teccl_allgather';renderTecclRelease()");
+  assert.equal(nodes.get('#teccl-release').hidden,false);
+  assert.equal(nodes.get('#teccl-min').textContent,'100.00×');
+  run("state.project='/mnt/d/project/examples/teccl_allgather_ndv2';renderTecclRelease()");
+  assert.equal(nodes.get('#teccl-release').hidden,true);
+  assert.equal(run("projectLabel(state.project)"),'NDv2 · TECCL AllGather');
+  assert.equal(run("hasMeshRelease('C:\\\\project\\\\examples\\\\teccl_allgather')"),true);
+  assert.equal(run("hasMeshRelease('/custom/teccl_allgather')"),false);
+  run("api=async()=>({runs:[{id:'past',project:'/mnt/d/project/examples/teccl_allgather',status:'completed'}]})");
+  await run("refreshRuns()");
+  assert.equal(run("state.selectedRun"),null);
+  assert.match(nodes.get('#run-detail').innerHTML,/当前项目暂无实验/);
+  assert.match(nodes.get('#run-list').innerHTML,/teccl_allgather/);
+  run("api=async()=>({runs:[{id:'past',project:'/mnt/d/project/examples/teccl_allgather'},{id:'native',project:state.project}]});refreshJob=async()=>{}");
+  await run("refreshRuns()");
+  assert.equal(run("state.selectedRun"),'native');
+  console.log('NDv2 project rendering, selection and Mesh release isolation passed.');
+})().catch(e=>{console.error(e);process.exitCode=1;});

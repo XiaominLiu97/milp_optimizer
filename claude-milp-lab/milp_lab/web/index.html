@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>MILP Lab · Agent Team Studio</title>
+  <link rel="stylesheet" href="/studio.css">
+  <script src="/studio.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#design" aria-label="MILP Lab 首页"><span class="brand-mark">m<span>·</span></span><span>MILP<span class="brand-light"> Lab</span><small>AGENT TEAM STUDIO</small></span></a>
+      <div class="sidebar-section-label">工作空间</div>
+      <nav aria-label="主导航">
+        <button class="nav-item active" data-view="design"><span data-icon="workflow"></span>流程设计<span class="nav-shortcut">01</span></button>
+        <button class="nav-item" data-view="runs"><span data-icon="activity"></span>实验记录<span id="run-count" class="nav-count">0</span></button>
+      </nav>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section-label">当前模型<span class="tiny-dot"></span></div>
+      <button id="project-button" class="project-card" title="选择模型项目"><span class="project-icon" data-icon="folder"></span><span><strong id="project-name">载入中</strong><small>PySCIPOpt 模型族</small></span><span data-icon="chevron-right"></span></button>
+      <div id="project-path" class="project-path"></div>
+      <div class="sidebar-note"><span data-icon="layers"></span><strong>离线设计，独立部署</strong><p>用真实 SCIP 评测候选。通过验证后，导出无需 LLM 的求解包。</p></div>
+      <div class="sidebar-bottom"><span class="connection-dot" id="connection-dot"></span><span id="connection-text">连接本地服务</span><span class="version">v0.1</span></div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="breadcrumb"><span>MILP Lab</span><span class="breadcrumb-slash">/</span><strong id="view-breadcrumb">流程设计</strong></div>
+        <div class="top-actions"><span id="save-status" class="save-status"><span class="tiny-dot"></span>已保存</span><button id="save-button" class="button button-secondary"><span data-icon="save"></span>保存流程</button><button id="run-button" class="button button-primary"><span data-icon="play"></span>运行实验</button></div>
+      </header>
+
+      <section id="design-view" class="view active">
+        <div class="design-main">
+          <div class="page-heading"><div><div class="eyebrow">DESIGN YOUR OPTIMIZATION TEAM</div><h1 id="team-heading">优化团队</h1><p>组织 agent 的职责、依赖和上下文，构建可验证的优化流程。</p></div><button id="team-settings-button" class="icon-button" title="团队与运行设置" aria-label="团队与运行设置"><span data-icon="settings"></span></button></div>
+          <div class="canvas-panel">
+            <div class="canvas-toolbar"><div class="toolbar-title"><span data-icon="workflow"></span><strong>Agent 工作流</strong><span id="node-count" class="soft-badge">—</span></div><div class="toolbar-actions"><button id="import-button" class="icon-button" title="导入流程 JSON" aria-label="导入流程 JSON"><span data-icon="upload"></span></button><button id="export-button" class="icon-button" title="导出流程 JSON" aria-label="导出流程 JSON"><span data-icon="download"></span></button><span class="toolbar-separator"></span><button id="add-node-button" class="button button-small button-secondary"><span data-icon="plus"></span>添加 agent</button></div></div>
+            <div class="flow-stage-guide"><span><i>1</i>诊断</span><b>→</b><span><i>2</i>提案</span><b>→</b><span><i>3</i>审查与实测</span><b>↻</b><span>反馈进入下一轮</span><b>→</b><span>最终验收 / 报告</span></div>
+            <div id="canvas-viewport" class="canvas-viewport" tabindex="0" aria-label="可拖动的 agent 工作流画布"><div id="canvas-space" class="canvas-space"><div id="canvas-scene" class="canvas-scene"><svg id="connections" class="connections" aria-hidden="true"></svg><div id="nodes"></div></div></div><div id="canvas-loading" class="canvas-loading"><span class="loading-ring"></span><p>正在载入团队配置…</p></div></div>
+            <div class="canvas-footer"><span><span data-icon="move"></span>拖动节点 / 空白平移 · 依赖决定顺序</span><div class="zoom-controls"><button id="zoom-out" class="icon-button" title="缩小" aria-label="缩小">−</button><span id="zoom-level">100%</span><button id="zoom-in" class="icon-button" title="放大" aria-label="放大">+</button><button id="zoom-fit" class="icon-button" title="显示完整工作流" aria-label="显示完整工作流"><span data-icon="maximize"></span></button></div></div>
+          </div>
+          <div class="design-bottom"><div><span class="mini-icon" data-icon="shield"></span><span><strong>确定性的验收门槛</strong><small>Agent 提议，正确性检查与 benchmark 决定是否采用。</small></span></div><button id="execution-settings-button" class="text-button">运行设置<span data-icon="arrow-right"></span></button></div>
+          <div id="config-summary" class="config-summary"></div>
+        </div>
+        <aside id="inspector" class="inspector" aria-label="Agent 配置面板"><div class="inspector-empty"><span data-icon="cursor"></span><h3>选择一个 agent</h3><p>查看职责、编辑 prompt，并明确它能看到哪些信息。</p></div></aside>
+      </section>
+
+      <section id="runs-view" class="view">
+        <div class="runs-heading page-heading"><div><div class="eyebrow">EXPERIMENTS & EVIDENCE</div><h1>实验记录</h1><p>跟踪实际执行过程，检查候选方案与最终求解包。</p></div><button id="refresh-runs" class="button button-secondary"><span data-icon="refresh"></span>刷新</button></div>
+        <section id="ndv2-release" class="teccl-release" aria-label="原生 NDv2 SCIP 留出结果" hidden>
+          <div class="eyebrow">独立发布基准 · TECCL ALLGATHER</div>
+          <h2>双机箱 NDv2 · SCIP 求解</h2>
+          <p>使用 TECCL 原始拓扑、PAPER 目标和固定时隙数。下列留出实例均由新版 SCIP 证明最优，解已回映到原模型校验。耗时含工作进程启动、建模、求解和验证。</p>
+          <div id="ndv2-test-rows"></div>
+          <p id="ndv2-audit" hidden></p>
+          <p>原版限时未证最优时，没有同质量的实测加速倍数。</p>
+          <p>优化版生产包 <code id="ndv2-bundle"></code></p>
+        </section>
+        <section id="teccl-release" class="teccl-release" aria-label="TECCL 专用求解包独立基准" hidden>
+          <div class="eyebrow">独立发布基准 · TECCL ALLGATHER</div>
+          <h2>2×2 Mesh 专用求解包</h2>
+          <p>固定模型、PAPER 目标、零链路延迟参数、单位 epoch 倍数。支持 1–8 个 chunk，epoch 数须满足构造条件。其他参数由 SCIP 求解。</p>
+          <div class="metrics"><div class="metric"><div class="metric-label">6 组最低加速</div><strong class="metric-value" id="teccl-min"></strong></div><div class="metric"><div class="metric-label">6 组几何平均</div><strong class="metric-value" id="teccl-mean"></strong></div><div class="metric"><div class="metric-label">单次 CLI 冷启动</div><strong class="metric-value" id="teccl-cold"></strong></div><div class="metric"><div class="metric-label">域外 SCIP 回退</div><strong class="metric-value" id="teccl-fallback"></strong></div></div>
+          <p>前两项对比常驻 Python 会话与原求解包，结果缓存关闭。后两项各测一个输入。此处只展示独立基准，历史实验仍按各自留出集计分。</p>
+          <p>发布目录 <code id="teccl-bundle"></code></p>
+          <p>纯 SCIP 对照记录 <code>releases/teccl-mesh-v1/scip-benchmark.json</code></p>
+        </section>
+        <div class="runs-layout"><aside class="run-list-panel"><div class="panel-title">最近实验<span id="run-list-total" class="soft-badge">0</span></div><div id="run-list" class="run-list"></div></aside><div id="run-detail" class="run-detail"><div class="empty-state"><span class="empty-icon" data-icon="activity"></span><h2>让第一个实验开始</h2><p>先在流程设计中配置团队，再运行离线实验。<br>这里会显示真实日志、候选指标和导出结果。</p><button class="button button-primary" id="empty-run-button"><span data-icon="play"></span>运行实验</button></div></div></div>
+      </section>
+    </div>
+  </div>
+
+  <input type="file" id="import-input" accept="application/json,.json" hidden>
+  <dialog id="modal"><div id="modal-content"></div></dialog>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "bundle": "releases/teccl-ndv2-v1/optimized",
+  "test": [
+    {
+      "instance": "ndv2-2ch-c1-h12-shorter",
+      "candidate_seconds": 2.811581344998558,
+      "reference_optimal": false,
+      "reference_status": "timelimit",
+      "limit_seconds": 30,
+      "same_quality_speedup": null
+    },
+    {
+      "instance": "ndv2-2ch-c1-h14",
+      "candidate_seconds": 3.9827242600003956,
+      "reference_optimal": false,
+      "reference_status": "timelimit",
+      "limit_seconds": 30,
+      "same_quality_speedup": null
+    }
+  ],
+  "extended_train_audit": {
+    "instance": "ndv2-2ch-c1-h11",
+    "candidate_seconds": 2.6697733260007226,
+    "reference_optimal": false,
+    "reference_status": "timelimit",
+    "limit_seconds": 300,
+    "same_quality_speedup": null
+  }
+}
