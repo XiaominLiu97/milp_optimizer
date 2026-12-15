@@ -1,0 +1,8 @@
+{
+  "equal_ignoring_method_docstrings": {
+    "node_constraint_helper": true,
+    "use_one_less_epoch": true,
+    "objective_formulation": true
+  },
+  "note": "Two raw AST differences in plan.json are only docstring indentation introduced by class insertion."
+}

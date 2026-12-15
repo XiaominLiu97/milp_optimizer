@@ -1,0 +1,204 @@
+{
+  "plan": {
+    "criterion": "Same exact schedules/objectives; median team SCIP time <= 1.25 times expert on iterative NDv2",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "fixed11_seeds": [
+      0
+    ],
+    "settings": "cold; identical frozen backend; no warm starts",
+    "transplant": "only three AllGather methods; original iterative outer search retained",
+    "recipes": [
+      "max_projection",
+      "fixed_min",
+      "demand_and"
+    ],
+    "selected_settings": null,
+    "methods_ast_equal": {
+      "node_constraint_helper": false,
+      "use_one_less_epoch": false,
+      "objective_formulation": true
+    },
+    "inputs": {
+      "iterative": {
+        "TopologyParams": {
+          "name": "NDv2",
+          "option": 1,
+          "chassis": 2,
+          "chunk_size": 0.0625
+        },
+        "GurobiParams": {
+          "time_limit": 0.03333333333333333,
+          "feasibility_tol": 0.0001,
+          "intfeas_tol": 0.0001,
+          "optimality_tol": 0.0001,
+          "output_flag": 0,
+          "log_file": "",
+          "log_to_console": 0,
+          "mip_gap": 0.0001,
+          "mip_focus": 1,
+          "crossover": -1,
+          "method": -1,
+          "heuristics": 0.3
+        },
+        "InstanceParams": {
+          "collective": 1,
+          "num_chunks": 1,
+          "epoch_type": 2,
+          "epoch_duration": -1,
+          "num_epochs": -1,
+          "alpha_threshold": 0.1,
+          "switch_copy": true,
+          "debug": false,
+          "debug_output_file": "",
+          "objective_type": 3,
+          "solution_method": 2,
+          "schedule_output_file": "results/ndv2_upstream_slow/schedule.json"
+        }
+      },
+      "fixed11": {
+        "TopologyParams": {
+          "name": "NDv2",
+          "option": 1,
+          "chassis": 2,
+          "chunk_size": 0.0625
+        },
+        "GurobiParams": {
+          "time_limit": 0.03333333333333333,
+          "feasibility_tol": 0.0001,
+          "intfeas_tol": 0.0001,
+          "optimality_tol": 0.0001,
+          "output_flag": 0,
+          "log_file": "",
+          "log_to_console": 0,
+          "mip_gap": 0,
+          "mip_focus": 1,
+          "crossover": -1,
+          "method": -1,
+          "heuristics": 0.3
+        },
+        "InstanceParams": {
+          "collective": 1,
+          "num_chunks": 1,
+          "epoch_type": 2,
+          "epoch_duration": -1,
+          "num_epochs": 11,
+          "alpha_threshold": 0.1,
+          "switch_copy": true,
+          "debug": false,
+          "debug_output_file": "",
+          "objective_type": 3,
+          "solution_method": 1,
+          "schedule_output_file": "results/ndv2_upstream_slow/schedule.json"
+        }
+      }
+    },
+    "variants": {
+      "baseline": {
+        "allgather_sha256": "cc10da25c2d7a6e5cfaf16fe6db67d7750d098d4268683a0ce46c379fc8c74fa",
+        "backend_sha256": "1ee7ba84993ee44a6f29b9f14ed0a2b5bdfae56b7d912ce554a9f173f8e0011d"
+      },
+      "expert": {
+        "allgather_sha256": "87f6d4c5bce6cf0a7c50338fbf5ccab43bd70027b3cd7b9f5bd2e2adeeca687c",
+        "backend_sha256": "1ee7ba84993ee44a6f29b9f14ed0a2b5bdfae56b7d912ce554a9f173f8e0011d"
+      },
+      "team": {
+        "allgather_sha256": "6b210d6c6d42c1ce661de7c816a60a92542ccaec5e46816a135e985fb5ef7bc0",
+        "backend_sha256": "1ee7ba84993ee44a6f29b9f14ed0a2b5bdfae56b7d912ce554a9f173f8e0011d"
+      }
+    }
+  },
+  "iterative_scip_medians": {
+    "baseline": 27.70144,
+    "expert": 3.014334,
+    "team": 2.9556179999999994
+  },
+  "iterative_wall_medians": {
+    "baseline": 30.36893945200427,
+    "expert": 4.074301407003077,
+    "team": 4.060352617001627
+  },
+  "baseline_over_team": 9.372469649325456,
+  "baseline_over_expert": 9.189903972154381,
+  "team_over_expert": 0.9805210703259823,
+  "timing_criterion_passed": true,
+  "fixed11": [
+    {
+      "baseline": false,
+      "seed": 0,
+      "profile": "default",
+      "input": "/mnt/d/teccl/TE-CCL-main/results/exact_perf/ndv2_exact11.json",
+      "rows": [
+        {
+          "status": "timelimit",
+          "seconds": 120.000228,
+          "variables": 18772,
+          "constraints": 23310,
+          "nodes": 1071,
+          "objective": -177600.0,
+          "dual": -188497.90764790765,
+          "gap": 0.061362092612092606,
+          "valid": true
+        }
+      ],
+      "wall_seconds": 125.26282580499537,
+      "solve_seconds": 120.000228,
+      "error": null,
+      "workload": "fixed11",
+      "variant": "baseline"
+    },
+    {
+      "baseline": false,
+      "seed": 0,
+      "profile": "default",
+      "input": "/mnt/d/teccl/TE-CCL-main/results/exact_perf/ndv2_exact11.json",
+      "rows": [
+        {
+          "status": "optimal",
+          "seconds": 2.904298,
+          "variables": 15956,
+          "constraints": 17678,
+          "nodes": 13,
+          "objective": -177600.0,
+          "dual": -177600.0,
+          "gap": 0.0,
+          "valid": true
+        }
+      ],
+      "wall_seconds": 3.1327658439986408,
+      "solve_seconds": 2.904298,
+      "error": null,
+      "workload": "fixed11",
+      "variant": "expert"
+    },
+    {
+      "baseline": false,
+      "seed": 0,
+      "profile": "default",
+      "input": "/mnt/d/teccl/TE-CCL-main/results/exact_perf/ndv2_exact11.json",
+      "rows": [
+        {
+          "status": "optimal",
+          "seconds": 2.888262,
+          "variables": 15956,
+          "constraints": 17678,
+          "nodes": 13,
+          "objective": -177600.0,
+          "dual": -177600.0,
+          "gap": 0.0,
+          "valid": true
+        }
+      ],
+      "wall_seconds": 3.117669396000565,
+      "solve_seconds": 2.888262,
+      "error": null,
+      "workload": "fixed11",
+      "variant": "team"
+    }
+  ],
+  "quality_audit_passed": true,
+  "reproduction_passed": true
+}
