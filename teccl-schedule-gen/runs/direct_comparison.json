@@ -1,0 +1,1803 @@
+{
+  "seconds_per_horizon": 3,
+  "seed": 42,
+  "splits": {
+    "test": {
+      "n": 60,
+      "matched": 60,
+      "matched_median_ms": {
+        "milp": 25.321809499985193,
+        "bc": 0.808621000032872,
+        "flow": 1.57948949998854
+      },
+      "matched_optimal": {
+        "bc": 59,
+        "flow": 59
+      },
+      "all_median_ms": {
+        "bc": 0.808621000032872,
+        "flow": 1.57948949998854
+      },
+      "paired_median_speedup": {
+        "bc": 31.49247377016492,
+        "flow": 15.766310210487287
+      },
+      "results": [
+        {
+          "id": 1,
+          "graph": "f62c749b49897f10dfe12131d978ef0c9f90bd67e7ddf9c1e0741e9d745975be",
+          "optimal_slots": 5,
+          "bc": {
+            "ms": 0.8216759999868373,
+            "slots": 5
+          },
+          "flow": {
+            "ms": 1.292105999937121,
+            "slots": 5
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 72.59286500004691,
+            "slots": 5
+          }
+        },
+        {
+          "id": 2,
+          "graph": "0ca5c019e39a8f31bea266804836d310a611b7c73dd7b08507351e16b42ad08b",
+          "optimal_slots": 2,
+          "bc": {
+            "ms": 0.4933210000217514,
+            "slots": 2
+          },
+          "flow": {
+            "ms": 1.3041089999887845,
+            "slots": 2
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 13.327325999966888,
+            "slots": 2
+          }
+        },
+        {
+          "id": 3,
+          "graph": "5016efc78b1e2ccd829ef5ef0706be91bcbd48a223f83a855667d3d4f38c0303",
+          "optimal_slots": 5,
+          "bc": {
+            "ms": 0.7319790000792636,
+            "slots": 5
+          },
+          "flow": {
+            "ms": 1.4664619999393835,
+            "slots": 5
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 16.50734499992268,
+            "slots": 5
+          }
+        },
+        {
+          "id": 4,
+          "graph": "2a668ad4c11061f5dd226e6956c956fd438e37a8f63aaf2ec5c79cad2ba8789a",
+          "optimal_slots": 4,
+          "bc": {
+            "ms": 0.6169619999809584,
+            "slots": 4
+          },
+          "flow": {
+            "ms": 1.1153570000033142,
+            "slots": 4
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 9.393543999976828,
+            "slots": 4
+          }
+        },
+        {
+          "id": 5,
+          "graph": "31985b747210afe1f7a9c16e8e09f9f1e445fe3dc64185041ba8a59e41c16032",
+          "optimal_slots": 4,
+          "bc": {
+            "ms": 0.5639319999772852,
+            "slots": 4
+          },
+          "flow": {
+            "ms": 0.9621370001013929,
+            "slots": 4
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 17.91542799992385,
+            "slots": 4
+          }
+        },
+        {
+          "id": 6,
+          "graph": "25c5b1dbb3ed2ff54455940a765156fa70d47fc12d55892a06bdc46e4d4d38c7",
+          "optimal_slots": 5,
+          "bc": {
+            "ms": 1.0622119999652568,
+            "slots": 5
+          },
+          "flow": {
+            "ms": 3.394937000052778,
+            "slots": 5
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 190.897619999987,
+            "slots": 5
+          }
+        },
+        {
+          "id": 7,
+          "graph": "053cfd659b4592e981825f9acda365dc7b2771e18272849cfccce587c4c47b6c",
+          "optimal_slots": 12,
+          "bc": {
+            "ms": 1.9882670000015423,
+            "slots": 12
+          },
+          "flow": {
+            "ms": 4.726633999894148,
+            "slots": 12
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 491.37410200000886,
+            "slots": 12
+          }
+        },
+        {
+          "id": 8,
+          "graph": "9e9ab1ea2c2656ad177cf7c8d1a655e1d95b5e77020935b591be8e11ca5f3f21",
+          "optimal_slots": 4,
+          "bc": {
+            "ms": 0.512258000071597,
+            "slots": 4
+          },
+          "flow": {
+            "ms": 1.0206020000396165,
+            "slots": 4
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 9.155867999993461,
+            "slots": 4
+          }
+        },
+        {
+          "id": 9,
+          "graph": "0807c8c7c83251baf6b833f52a82b0557cfe5a275bfdc9686ec3f48e07313a3f",
+          "optimal_slots": 9,
+          "bc": {
+            "ms": 1.2894799999685347,
+            "slots": 9
+          },
+          "flow": {
+            "ms": 2.3719340000525335,
+            "slots": 9
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 58.87605200007329,
+            "slots": 9
+          }
+        },
+        {
+          "id": 10,
+          "graph": "f5a6bb544313e75ba0d4201e655ca38414ba845c9ea6f63ce8a50d4f29771936",
+          "optimal_slots": 4,
+          "bc": {
+            "ms": 0.8002920000080849,
+            "slots": 4
+          },
+          "flow": {
+            "ms": 1.4330320000226493,
+            "slots": 4
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 24.68897099993228,
+            "slots": 4
+          }
+        },
+        {
+          "id": 11,
+          "graph": "aa5524b018e94686823d0828cdae2d9e25bc0a280082ec83a6e4fe56af612094",
+          "optimal_slots": 4,
+          "bc": {
+            "ms": 0.936778999971466,
+            "slots": 4
+          },
+          "flow": {
+            "ms": 1.9789799999898605,
+            "slots": 4
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 32.32376699997985,
+            "slots": 4
+          }
+        },
+        {
+          "id": 12,
+          "graph": "21a03fe555ca916ccfa14f20236b5df8fceaccab07fb6fd3770865eaf78cf578",
+          "optimal_slots": 8,
+          "bc": {
+            "ms": 1.2396399999943242,
+            "slots": 8
+          },
+          "flow": {
+            "ms": 2.670120999937353,
+            "slots": 8
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 98.55902299989339,
+            "slots": 8
+          }
+        },
+        {
+          "id": 13,
+          "graph": "18bc3e83f35d927cf6cf8b111f58270ceb01bebf4ab9894247c9e264eee51c6b",
+          "optimal_slots": 5,
+          "bc": {
+            "ms": 0.7635459999164596,
+            "slots": 5
+          },
+          "flow": {
+            "ms": 1.216660999943997,
+            "slots": 5
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 11.384698000028948,
+            "slots": 5
+          }
+        },
+        {
+          "id": 14,
+          "graph": "28bda99b469f9317bdc0a9b2bff4a7e4c4fcd2256248528b57cb689cfb7938b9",
+          "optimal_slots": 4,
+          "bc": {
+            "ms": 0.6035149999661371,
+            "slots": 4
+          },
+          "flow": {
+            "ms": 1.0635349999574828,
+            "slots": 4
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 9.511079999924732,
+            "slots": 4
+          }
+        },
+        {
+          "id": 15,
+          "graph": "974b48c7c81d85336eff983d6e97ccbff55cf0b18441436650aed0637aa0a33d",
+          "optimal_slots": 6,
+          "bc": {
+            "ms": 1.3453469999831213,
+            "slots": 6
+          },
+          "flow": {
+            "ms": 3.3037819999890417,
+            "slots": 6
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 389.0785830000141,
+            "slots": 6
+          }
+        },
+        {
+          "id": 16,
+          "graph": "635ac7ad6d2d9fae1c498db8200c21be8d47869c0971c4a3b77ed26c438af913",
+          "optimal_slots": 4,
+          "bc": {
+            "ms": 0.5829330000324262,
+            "slots": 4
+          },
+          "flow": {
+            "ms": 1.0892259999764065,
+            "slots": 4
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 11.935842000070807,
+            "slots": 4
+          }
+        },
+        {
+          "id": 17,
+          "graph": "753d5109888051852690dc6b0d77aea5f256cee5f5e382cbf067885ee873280a",
+          "optimal_slots": 4,
+          "bc": {
+            "ms": 0.7021169999461563,
+            "slots": 4
+          },
+          "flow": {
+            "ms": 1.4261269999451542,
+            "slots": 4
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 15.548316000035811,
+            "slots": 4
+          }
+        },
+        {
+          "id": 18,
+          "graph": "5ad0886fde1d626337e7a17f3455873e688b396f0c981ce9c6c817cbf4058c55",
+          "optimal_slots": 8,
+          "bc": {
+            "ms": 1.1822219998975925,
+            "slots": 8
+          },
+          "flow": {
+            "ms": 2.5994740000214733,
+            "slots": 8
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 43.52551099998436,
+            "slots": 8
+          }
+        },
+        {
+          "id": 19,
+          "graph": "e41852e5e50d6a04cedb6e8f640a6e28dd1ccc58c03f0d1a70873309ba8724d7",
+          "optimal_slots": 5,
+          "bc": {
+            "ms": 0.7183010000062495,
+            "slots": 5
+          },
+          "flow": {
+            "ms": 1.5290430000050037,
+            "slots": 5
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 22.42260899993198,
+            "slots": 5
+          }
+        },
+        {
+          "id": 20,
+          "graph": "a0100cbe5efb06b86fb05cb79730cba8dc013cb09af7d70066bb32b5794b730d",
+          "optimal_slots": 4,
+          "bc": {
+            "ms": 0.6949910000457749,
+            "slots": 4
+          },
+          "flow": {
+            "ms": 1.4333819999592379,
+            "slots": 4
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 28.88909400007833,
+            "slots": 4
+          }
+        },
+        {
+          "id": 21,
+          "graph": "5763954061db31cfe8a3a0dd1d002305f8fc6ac6e9411bca13dd519e6d88357c",
+          "optimal_slots": 5,
+          "bc": {
+            "ms": 1.0296069999640167,
+            "slots": 5
+          },
+          "flow": {
+            "ms": 2.6105789999064655,
+            "slots": 5
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 80.0549550000369,
+            "slots": 5
+          }
+        },
+        {
+          "id": 22,
+          "graph": "86127eb09cae8453a26daaf63e5e6c47abe8c37308b084e89f586f0b0eb7b366",
+          "optimal_slots": 3,
+          "bc": {
+            "ms": 0.5785390000028201,
+            "slots": 3
+          },
+          "flow": {
+            "ms": 1.2726390000352694,
+            "slots": 3
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 16.07779500000106,
+            "slots": 3
+          }
+        },
+        {
+          "id": 23,
+          "graph": "e65df5556b3c6dbcd4363ebd5efd6cb81602f2f5904f36d636fb00f41be747a4",
+          "optimal_slots": 4,
+          "bc": {
+            "ms": 0.7664990000648686,
+            "slots": 4
+          },
+          "flow": {
+            "ms": 1.2728199999401113,
+            "slots": 4
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 20.727730999965388,
+            "slots": 4
+          }
+        },
+        {
+          "id": 24,
+          "graph": "a16c5a880a1db83e6944c7f3f1e3a3f5d1a8f66c0b2bca096accc37f3e603333",
+          "optimal_slots": 3,
+          "bc": {
+            "ms": 0.4876020000210701,
+            "slots": 3
+          },
+          "flow": {
+            "ms": 1.0091600000805556,
+            "slots": 3
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 11.1403829999972,
+            "slots": 3
+          }
+        },
+        {
+          "id": 25,
+          "graph": "3f8c51ab94b5fbbbcc08ad297eedc47664e42cf3a172c141503071b97d485d89",
+          "optimal_slots": 9,
+          "bc": {
+            "ms": 1.1894350000147824,
+            "slots": 9
+          },
+          "flow": {
+            "ms": 2.370528000028571,
+            "slots": 9
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 89.08116599991445,
+            "slots": 9
+          }
+        },
+        {
+          "id": 26,
+          "graph": "e776eda5d61491c4b0bdd9bc22c2c6733f69833c891b4dca918c04cba859d8e1",
+          "optimal_slots": 3,
+          "bc": {
+            "ms": 0.4343870000411698,
+            "slots": 3
+          },
+          "flow": {
+            "ms": 0.7743029999573992,
+            "slots": 3
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 4.9662189999253314,
+            "slots": 3
+          }
+        },
+        {
+          "id": 27,
+          "graph": "624b59e3fd4ce6e7188a298ab76d6e7c1717b48a5bad555dfd5b22c72af7fd5b",
+          "optimal_slots": 6,
+          "bc": {
+            "ms": 1.3273139999228079,
+            "slots": 6
+          },
+          "flow": {
+            "ms": 2.1214639999698193,
+            "slots": 6
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 25.859964000005675,
+            "slots": 6
+          }
+        },
+        {
+          "id": 28,
+          "graph": "85cdb1e15830c49e291131428db97cd4c39af92f7a10a4d246af1a8b08469cc4",
+          "optimal_slots": 3,
+          "bc": {
+            "ms": 0.5953419999968901,
+            "slots": 3
+          },
+          "flow": {
+            "ms": 1.509531000010611,
+            "slots": 3
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 18.00726500005112,
+            "slots": 3
+          }
+        },
+        {
+          "id": 29,
+          "graph": "831bae65d490aaec5ff669019a486824ad5980626d3edb6c56ab4b88cd44c092",
+          "optimal_slots": 9,
+          "bc": {
+            "ms": 1.2498610000193366,
+            "slots": 9
+          },
+          "flow": {
+            "ms": 2.5777479999078423,
+            "slots": 9
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 49.90543900009925,
+            "slots": 9
+          }
+        },
+        {
+          "id": 30,
+          "graph": "36bded6480a4e104245af8aa81cdf69defa8e181d1898f0283187c45f5ead3a5",
+          "optimal_slots": 2,
+          "bc": {
+            "ms": 0.4129940000439092,
+            "slots": 2
+          },
+          "flow": {
+            "ms": 0.6906170000320344,
+            "slots": 2
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 5.472877000102017,
+            "slots": 2
+          }
+        },
+        {
+          "id": 31,
+          "graph": "f1bb7851481869060ac5ed0df8b9a314afb42d798a3746e45a4ac0bfdaf13f9f",
+          "optimal_slots": 5,
+          "bc": {
+            "ms": 0.9171020000167118,
+            "slots": 5
+          },
+          "flow": {
+            "ms": 1.709179999920707,
+            "slots": 5
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 24.78365499996471,
+            "slots": 5
+          }
+        },
+        {
+          "id": 32,
+          "graph": "e3f1cbd706640c489e997ee93de8b3c6cc70cf02da774b694f1bd7d524bcb80f",
+          "optimal_slots": 4,
+          "bc": {
+            "ms": 0.5329480000000331,
+            "slots": 4
+          },
+          "flow": {
+            "ms": 1.6167669999731515,
+            "slots": 4
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 8.391745000039919,
+            "slots": 4
+          }
+        },
+        {
+          "id": 33,
+          "graph": "041a0ddaf6e7e7e6386679f185d5d8ecd9882ad9c27a60a8626963676b3cd1d5",
+          "optimal_slots": 12,
+          "bc": {
+            "ms": 2.901485000052162,
+            "slots": 12
+          },
+          "flow": {
+            "ms": 6.829459999948995,
+            "slots": 12
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 367.80503799991493,
+            "slots": 12
+          }
+        },
+        {
+          "id": 34,
+          "graph": "6ccf4c4f75aa69ebdbd9f9987450327cde4bbb10be51401f57f21120bd5248d3",
+          "optimal_slots": 3,
+          "bc": {
+            "ms": 0.46953399998983514,
+            "slots": 3
+          },
+          "flow": {
+            "ms": 0.7938829999147856,
+            "slots": 3
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 5.454385000007278,
+            "slots": 3
+          }
+        },
+        {
+          "id": 35,
+          "graph": "31d8b2199fcb2b41c8bb9552c21038af4d882cce6f500643317867db777554aa",
+          "optimal_slots": 4,
+          "bc": {
+            "ms": 0.8885720000080255,
+            "slots": 4
+          },
+          "flow": {
+            "ms": 2.6316600000200197,
+            "slots": 4
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 92.97040599994943,
+            "slots": 4
+          }
+        },
+        {
+          "id": 36,
+          "graph": "2981aef44c3a026ecd810f9558a871964d94955360a4a72a8d9a74f92dbf2a4f",
+          "optimal_slots": 8,
+          "bc": {
+            "ms": 1.2282479999612406,
+            "slots": 8
+          },
+          "flow": {
+            "ms": 2.5491489999467376,
+            "slots": 8
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 46.44041099993501,
+            "slots": 8
+          }
+        },
+        {
+          "id": 37,
+          "graph": "b69187a724b4eae125c3a3f027488a1f7896f37f11dd22716d11afa0f3ed7ead",
+          "optimal_slots": 5,
+          "bc": {
+            "ms": 0.816950000057659,
+            "slots": 5
+          },
+          "flow": {
+            "ms": 1.7323590000160038,
+            "slots": 5
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 25.95633499993255,
+            "slots": 5
+          }
+        },
+        {
+          "id": 38,
+          "graph": "f78cb11d01155557b0167866c8c0fb9145b43aee35e50b77db83e88cc8e5d97e",
+          "optimal_slots": 7,
+          "bc": {
+            "ms": 0.9368089999952645,
+            "slots": 7
+          },
+          "flow": {
+            "ms": 1.7834640000273794,
+            "slots": 7
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 22.87203399998816,
+            "slots": 7
+          }
+        },
+        {
+          "id": 39,
+          "graph": "4e2a538e5a7139c19c8b9c2836d211c2c25f88c3341f69cf42eec5cedbb33454",
+          "optimal_slots": 3,
+          "bc": {
+            "ms": 0.4281299999320254,
+            "slots": 3
+          },
+          "flow": {
+            "ms": 1.0045829999398848,
+            "slots": 3
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 11.012660999995205,
+            "slots": 3
+          }
+        },
+        {
+          "id": 40,
+          "graph": "64890ecc8c9a5c9ddaf45bc325cee8ce00e3952425e72eb48d6f631aab484c62",
+          "optimal_slots": 3,
+          "bc": {
+            "ms": 0.9760460000052262,
+            "slots": 4
+          },
+          "flow": {
+            "ms": 3.06906399998752,
+            "slots": 3
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 46.79626699999062,
+            "slots": 3
+          }
+        },
+        {
+          "id": 41,
+          "graph": "a38048a21b32a1f93c47a9c1beb8a1507b23aa4b8973998524af903b03004a83",
+          "optimal_slots": 6,
+          "bc": {
+            "ms": 1.2656589999551215,
+            "slots": 6
+          },
+          "flow": {
+            "ms": 3.4831240000130492,
+            "slots": 6
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 140.8511739999767,
+            "slots": 6
+          }
+        },
+        {
+          "id": 42,
+          "graph": "74987efaf747ef4151656e8833d6ff43fc7d74b57eae8f74954216030a84657c",
+          "optimal_slots": 5,
+          "bc": {
+            "ms": 1.0353080000413684,
+            "slots": 5
+          },
+          "flow": {
+            "ms": 3.0753580000464353,
+            "slots": 5
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 148.82014099998742,
+            "slots": 5
+          }
+        },
+        {
+          "id": 43,
+          "graph": "d4852dd71c3b02cd799456335968f90c69149083833b0baca4fb6e7b2fd093f0",
+          "optimal_slots": 5,
+          "bc": {
+            "ms": 1.1955869999837887,
+            "slots": 5
+          },
+          "flow": {
+            "ms": 3.421855999931722,
+            "slots": 5
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 176.21555300002,
+            "slots": 5
+          }
+        },
+        {
+          "id": 44,
+          "graph": "5b9e2fea89449ebcae095e613c236410431869933fa6e08e6e6711a0cf19739e",
+          "optimal_slots": 3,
+          "bc": {
+            "ms": 0.5222180000146182,
+            "slots": 3
+          },
+          "flow": {
+            "ms": 1.104461999943851,
+            "slots": 3
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 9.009542999933728,
+            "slots": 3
+          }
+        },
+        {
+          "id": 45,
+          "graph": "c0143ceff0ff41e40f37d42acad804120c3571a68a4905dc9559aa8f76201774",
+          "optimal_slots": 2,
+          "bc": {
+            "ms": 0.422350999997434,
+            "slots": 2
+          },
+          "flow": {
+            "ms": 0.9377009999980146,
+            "slots": 2
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 10.503119999953014,
+            "slots": 2
+          }
+        },
+        {
+          "id": 46,
+          "graph": "d5669261f193e1b95fda750e4a1bcd92c9c710eee3592cf0d20da13ee3a55ab0",
+          "optimal_slots": 2,
+          "bc": {
+            "ms": 0.27279099992938427,
+            "slots": 2
+          },
+          "flow": {
+            "ms": 0.4467630000135614,
+            "slots": 2
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 5.784344000062447,
+            "slots": 2
+          }
+        },
+        {
+          "id": 47,
+          "graph": "ed5259ba04cda723d6e14e248863a54f48c574498c56328215777fdd995f9772",
+          "optimal_slots": 5,
+          "bc": {
+            "ms": 0.6508049999638388,
+            "slots": 5
+          },
+          "flow": {
+            "ms": 1.1680960000148843,
+            "slots": 5
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 9.617324000032568,
+            "slots": 5
+          }
+        },
+        {
+          "id": 48,
+          "graph": "0b3a86a2ff26b91364871b555df2c71528674a65210e8f6cd7790cb5b81d94a4",
+          "optimal_slots": 3,
+          "bc": {
+            "ms": 0.9389340000325319,
+            "slots": 3
+          },
+          "flow": {
+            "ms": 2.7461129999437617,
+            "slots": 4
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 57.539979000011954,
+            "slots": 3
+          }
+        },
+        {
+          "id": 49,
+          "graph": "676689c03ab808f21ebb610c38efa554e50ebc604457c08f338523ad366e2aea",
+          "optimal_slots": 4,
+          "bc": {
+            "ms": 0.6028729999343341,
+            "slots": 4
+          },
+          "flow": {
+            "ms": 1.1045659999808777,
+            "slots": 4
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 11.119154000084563,
+            "slots": 4
+          }
+        },
+        {
+          "id": 50,
+          "graph": "7e04707539748d5e9744012352cfa336bf2164b0c909def91b7c94904953450c",
+          "optimal_slots": 4,
+          "bc": {
+            "ms": 0.5649940000012066,
+            "slots": 4
+          },
+          "flow": {
+            "ms": 0.8089150001069356,
+            "slots": 4
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 5.755163999992874,
+            "slots": 4
+          }
+        },
+        {
+          "id": 51,
+          "graph": "c7c1347d98f69e8b88783a42ebf429f416c22e102123a98d795195ae6b003358",
+          "optimal_slots": 5,
+          "bc": {
+            "ms": 0.9838280000167288,
+            "slots": 5
+          },
+          "flow": {
+            "ms": 2.4498899999798596,
+            "slots": 5
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 59.04760199996417,
+            "slots": 5
+          }
+        },
+        {
+          "id": 52,
+          "graph": "e3d578b9b22c9388c9895c834f00324c9c2a597c4d70bfd0c5e5c9a649ab118d",
+          "optimal_slots": 6,
+          "bc": {
+            "ms": 1.441634000002523,
+            "slots": 6
+          },
+          "flow": {
+            "ms": 3.2280949999403674,
+            "slots": 6
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 145.34854599992286,
+            "slots": 6
+          }
+        },
+        {
+          "id": 53,
+          "graph": "c7c8ed0dfd5deb688899fe20f54edc6d622c402be2e6ea586777fffc621dfe66",
+          "optimal_slots": 9,
+          "bc": {
+            "ms": 1.2489529999584192,
+            "slots": 9
+          },
+          "flow": {
+            "ms": 2.493942999990395,
+            "slots": 9
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 45.856829999934234,
+            "slots": 9
+          }
+        },
+        {
+          "id": 54,
+          "graph": "e6c03696367490bdd495efbe26acc1c641627d87f7d63729cd850d46fb0b53cb",
+          "optimal_slots": 5,
+          "bc": {
+            "ms": 1.095566999993025,
+            "slots": 5
+          },
+          "flow": {
+            "ms": 2.3625229999879593,
+            "slots": 5
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 49.53909799996836,
+            "slots": 5
+          }
+        },
+        {
+          "id": 55,
+          "graph": "981ceece3d2c3c3668bae628b85dd7912b89e7517f950da01f3373a7ec904689",
+          "optimal_slots": 3,
+          "bc": {
+            "ms": 0.42388700001083635,
+            "slots": 3
+          },
+          "flow": {
+            "ms": 0.7557239999869125,
+            "slots": 3
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 5.270903999985421,
+            "slots": 3
+          }
+        },
+        {
+          "id": 56,
+          "graph": "591cf9be4600574e64e2accd2380932fe0f5a26f5e84874dfa01811312429f1f",
+          "optimal_slots": 4,
+          "bc": {
+            "ms": 0.6839479999598552,
+            "slots": 4
+          },
+          "flow": {
+            "ms": 1.5422120000039286,
+            "slots": 4
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 48.43243000004804,
+            "slots": 4
+          }
+        },
+        {
+          "id": 57,
+          "graph": "903b985dac3da50a0a0b6404e9dc06264311073afee02f6e76f1ebaca89f88a9",
+          "optimal_slots": 10,
+          "bc": {
+            "ms": 1.515245999939907,
+            "slots": 10
+          },
+          "flow": {
+            "ms": 3.510045999973954,
+            "slots": 10
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 79.48313200006396,
+            "slots": 10
+          }
+        },
+        {
+          "id": 58,
+          "graph": "ec1a453ef2d71f28056a3718a3c409143bcf2189f08b6dc874a86c0056538e6d",
+          "optimal_slots": 3,
+          "bc": {
+            "ms": 0.5087240000420934,
+            "slots": 3
+          },
+          "flow": {
+            "ms": 1.058274000001802,
+            "slots": 3
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 8.88087499993162,
+            "slots": 3
+          }
+        },
+        {
+          "id": 59,
+          "graph": "6bb4da0da75049416355c938c80399fda1cb80b1b5024990114cd4b9a77fa1a4",
+          "optimal_slots": 11,
+          "bc": {
+            "ms": 1.498467000033088,
+            "slots": 11
+          },
+          "flow": {
+            "ms": 3.2490079998979127,
+            "slots": 11
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 119.2009420000204,
+            "slots": 11
+          }
+        },
+        {
+          "id": 60,
+          "graph": "1825650dfb3185086f45f7ba3cd5bddfcc1e2d79ce4565262c88067b86b7a1cc",
+          "optimal_slots": 7,
+          "bc": {
+            "ms": 1.246916000013698,
+            "slots": 7
+          },
+          "flow": {
+            "ms": 3.4704020000617675,
+            "slots": 7
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 243.49683499997354,
+            "slots": 7
+          }
+        }
+      ]
+    },
+    "benchmark": {
+      "n": 4,
+      "matched": 4,
+      "matched_median_ms": {
+        "milp": 12.446511999996801,
+        "bc": 0.5163954999716225,
+        "flow": 1.2386870000113959
+      },
+      "matched_optimal": {
+        "bc": 4,
+        "flow": 4
+      },
+      "all_median_ms": {
+        "bc": 0.5163954999716225,
+        "flow": 1.2386870000113959
+      },
+      "paired_median_speedup": {
+        "bc": 24.08067968671734,
+        "flow": 10.322272957170622
+      },
+      "results": [
+        {
+          "id": 1,
+          "graph": "681636e1250d5c22071fa71897d88a70afdeffb53ba19b674a7c73c86ebd5ded",
+          "optimal_slots": 2,
+          "bc": {
+            "ms": 0.34925800002838514,
+            "slots": 2
+          },
+          "flow": {
+            "ms": 0.6424850000712468,
+            "slots": 2
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 6.7317020000245975,
+            "slots": 2
+          }
+        },
+        {
+          "id": 2,
+          "graph": "681636e1250d5c22071fa71897d88a70afdeffb53ba19b674a7c73c86ebd5ded",
+          "optimal_slots": 3,
+          "bc": {
+            "ms": 0.5043269999305267,
+            "slots": 3
+          },
+          "flow": {
+            "ms": 1.176777000068796,
+            "slots": 3
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 11.66992699995717,
+            "slots": 3
+          }
+        },
+        {
+          "id": 3,
+          "graph": "00b60d99f939d271c575b43937e9a74eb665b048310dbcf7563b2ca9b72ae778",
+          "optimal_slots": 2,
+          "bc": {
+            "ms": 0.5284640000127183,
+            "slots": 2
+          },
+          "flow": {
+            "ms": 1.3005969999539957,
+            "slots": 2
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 13.223097000036432,
+            "slots": 2
+          }
+        },
+        {
+          "id": 4,
+          "graph": "00b60d99f939d271c575b43937e9a74eb665b048310dbcf7563b2ca9b72ae778",
+          "optimal_slots": 3,
+          "bc": {
+            "ms": 0.9554809998917335,
+            "slots": 3
+          },
+          "flow": {
+            "ms": 2.966432999983226,
+            "slots": 3
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 76.83009400000174,
+            "slots": 3
+          }
+        }
+      ]
+    },
+    "stress": {
+      "n": 32,
+      "matched": 22,
+      "matched_median_ms": {
+        "milp": 417.7885334999587,
+        "bc": 1.600271999961933,
+        "flow": 4.955025500066768
+      },
+      "matched_optimal": {
+        "bc": 20,
+        "flow": 22
+      },
+      "all_median_ms": {
+        "bc": 1.8974654999510676,
+        "flow": 6.217436499980522
+      },
+      "paired_median_speedup": {
+        "bc": 246.15183875385597,
+        "flow": 91.41644566247149
+      },
+      "results": [
+        {
+          "id": 1,
+          "graph": "5b67e6aaed8f8127d5893e01f1899f0299f7e1abecc6884e6c9c93aac508642f",
+          "optimal_slots": 8,
+          "bc": {
+            "ms": 1.6665530000636863,
+            "slots": 8
+          },
+          "flow": {
+            "ms": 4.554205999966143,
+            "slots": 8
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 424.13861399995767,
+            "slots": 8
+          }
+        },
+        {
+          "id": 2,
+          "graph": "65062fc7e7355d0a4340319a3304332e3f132c9df61d42c737d6303ddefb0c63",
+          "optimal_slots": 9,
+          "bc": {
+            "ms": 1.8497139999453793,
+            "slots": 9
+          },
+          "flow": {
+            "ms": 5.6711140000516025,
+            "slots": 9
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 783.1074650000573,
+            "slots": 9
+          }
+        },
+        {
+          "id": 3,
+          "graph": "9b03765ff7a2e3d455065b87082712a7668daab3ad02075c836fdb33d68a74dd",
+          "optimal_slots": 11,
+          "bc": {
+            "ms": 2.4794140000494735,
+            "slots": 11
+          },
+          "flow": {
+            "ms": 7.938467000030869,
+            "slots": 11
+          },
+          "milp": {
+            "status": "timelimit",
+            "ms": 3085.4467199999362,
+            "slots": null
+          }
+        },
+        {
+          "id": 4,
+          "graph": "ba947759afb402e4965b73f0f9b7a6ac208c5204ad65556d0b507ee666e50eef",
+          "optimal_slots": 9,
+          "bc": {
+            "ms": 2.9078459999709594,
+            "slots": 9
+          },
+          "flow": {
+            "ms": 10.416695000003529,
+            "slots": 9
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 2852.467003000015,
+            "slots": 9
+          }
+        },
+        {
+          "id": 5,
+          "graph": "81e6fbaf144469dda31345c0843922673d66d3ea0969d4bc9e1c5217c5f5f961",
+          "optimal_slots": 8,
+          "bc": {
+            "ms": 1.57768099995792,
+            "slots": 8
+          },
+          "flow": {
+            "ms": 4.41125000008924,
+            "slots": 8
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 352.4968890000082,
+            "slots": 8
+          }
+        },
+        {
+          "id": 6,
+          "graph": "f359755f56d08cf4babd001f6547d3e075875699d245cd89dd297ef0d79d5ba2",
+          "optimal_slots": 5,
+          "bc": {
+            "ms": 1.484583999967981,
+            "slots": 5
+          },
+          "flow": {
+            "ms": 5.020871000056104,
+            "slots": 5
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 266.30259899991415,
+            "slots": 5
+          }
+        },
+        {
+          "id": 7,
+          "graph": "e8f0b1c3fda1f9213bb58035486cb40ace01a8574a2115c51c6fb9e91e6e7ccc",
+          "optimal_slots": 8,
+          "bc": {
+            "ms": 2.2454040000638997,
+            "slots": 8
+          },
+          "flow": {
+            "ms": 8.462228999974286,
+            "slots": 8
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 1858.4929840000086,
+            "slots": 8
+          }
+        },
+        {
+          "id": 8,
+          "graph": "de3a07ee1957fe68eaaeafb31879f5a00d5a29c788d2cd7a279dd26a1668d1c5",
+          "optimal_slots": 8,
+          "bc": {
+            "ms": 2.8084179999723347,
+            "slots": 8
+          },
+          "flow": {
+            "ms": 10.088898999924822,
+            "slots": 8
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 1824.1700919999175,
+            "slots": 8
+          }
+        },
+        {
+          "id": 9,
+          "graph": "0ee511f214527690cd6fffc6739bb7fcabeaf16894893ddef70971d15e8407d6",
+          "optimal_slots": 8,
+          "bc": {
+            "ms": 1.540092000027471,
+            "slots": 8
+          },
+          "flow": {
+            "ms": 4.189299000017854,
+            "slots": 8
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 285.1412509999136,
+            "slots": 8
+          }
+        },
+        {
+          "id": 10,
+          "graph": "fd5fd735c739bb9843061d095815b376ef376cb57f414676feb3c2be155cedf2",
+          "optimal_slots": 9,
+          "bc": {
+            "ms": 1.8145100000310777,
+            "slots": 9
+          },
+          "flow": {
+            "ms": 5.123392999962562,
+            "slots": 9
+          },
+          "milp": {
+            "status": "timelimit",
+            "ms": 3103.718605999916,
+            "slots": null
+          }
+        },
+        {
+          "id": 11,
+          "graph": "0be595dc7d6d469e4599691251fcde358600c931b627444129c33f3d291b3ad9",
+          "optimal_slots": 11,
+          "bc": {
+            "ms": 2.7776150000136113,
+            "slots": 11
+          },
+          "flow": {
+            "ms": 7.125578000000132,
+            "slots": 11
+          },
+          "milp": {
+            "status": "timelimit",
+            "ms": 3082.5492539999004,
+            "slots": null
+          }
+        },
+        {
+          "id": 12,
+          "graph": "9361e96a1d38ed0db7aac00b3ebca35966e630b72aa289032e8f1f4aefb2ae49",
+          "optimal_slots": 12,
+          "bc": {
+            "ms": 3.191255000047022,
+            "slots": 12
+          },
+          "flow": {
+            "ms": 11.549971000022197,
+            "slots": 12
+          },
+          "milp": {
+            "status": "timelimit",
+            "ms": 3203.613940999958,
+            "slots": null
+          }
+        },
+        {
+          "id": 13,
+          "graph": "368361489d5ff824f79ce5172fccafae68f546fb5606342f929d82e3949d10c3",
+          "optimal_slots": 8,
+          "bc": {
+            "ms": 1.7301640000368934,
+            "slots": 8
+          },
+          "flow": {
+            "ms": 4.538403000083235,
+            "slots": 8
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 411.43845299995974,
+            "slots": 8
+          }
+        },
+        {
+          "id": 14,
+          "graph": "472a92470aa6704098296f53ea67e562da05bc0d42d062bdbf98101de907e8ed",
+          "optimal_slots": 6,
+          "bc": {
+            "ms": 1.6062909999163821,
+            "slots": 6
+          },
+          "flow": {
+            "ms": 4.889180000077431,
+            "slots": 6
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 288.66335300006085,
+            "slots": 6
+          }
+        },
+        {
+          "id": 15,
+          "graph": "2bcc29b0aca507262c1528ab51fdf1be03637f3bd2f3d2acdc570fcd71da6a89",
+          "optimal_slots": 8,
+          "bc": {
+            "ms": 2.127951000034045,
+            "slots": 8
+          },
+          "flow": {
+            "ms": 8.191769000063687,
+            "slots": 8
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 1804.8917630000005,
+            "slots": 8
+          }
+        },
+        {
+          "id": 16,
+          "graph": "ae27f1434814f140ee5e8274d269b6fe79ffa75d1d955623ce384bba057f749f",
+          "optimal_slots": 9,
+          "bc": {
+            "ms": 2.619126000013239,
+            "slots": 9
+          },
+          "flow": {
+            "ms": 10.00505600006818,
+            "slots": 9
+          },
+          "milp": {
+            "status": "timelimit",
+            "ms": 3134.4367189999502,
+            "slots": null
+          }
+        },
+        {
+          "id": 17,
+          "graph": "ccd1b3bd91d338d243e1653fad6d386af2e4359735996ce77c1fa03e982ab3c0",
+          "optimal_slots": 4,
+          "bc": {
+            "ms": 1.5811739999662677,
+            "slots": 4
+          },
+          "flow": {
+            "ms": 3.7745619999896007,
+            "slots": 4
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 118.861342999935,
+            "slots": 4
+          }
+        },
+        {
+          "id": 18,
+          "graph": "dd8028520ffc2110ce651bbca6f3f0862a93f1b854db298dbcde3f2a637cb4fe",
+          "optimal_slots": 6,
+          "bc": {
+            "ms": 1.4680170000929138,
+            "slots": 6
+          },
+          "flow": {
+            "ms": 4.270775000009053,
+            "slots": 6
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 280.9292719999803,
+            "slots": 6
+          }
+        },
+        {
+          "id": 19,
+          "graph": "22a7f62e5fae28863161804984253f5857da74159aeefb778591f9d9c9463ece",
+          "optimal_slots": 7,
+          "bc": {
+            "ms": 2.127599999994345,
+            "slots": 7
+          },
+          "flow": {
+            "ms": 8.153657999969255,
+            "slots": 7
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 864.610405999997,
+            "slots": 7
+          }
+        },
+        {
+          "id": 20,
+          "graph": "3dc6dd2e81990afd9c1ef1911a54a702fa3af2c386fa19bb6315f511784e970d",
+          "optimal_slots": 13,
+          "bc": {
+            "ms": 3.4496140000328523,
+            "slots": 13
+          },
+          "flow": {
+            "ms": 11.107926000022417,
+            "slots": 13
+          },
+          "milp": {
+            "status": "timelimit",
+            "ms": 3175.868057999992,
+            "slots": null
+          }
+        },
+        {
+          "id": 21,
+          "graph": "58b424761ac76c8f021b99fd897b2124ae17b9c80857188210450fd8d32fdea0",
+          "optimal_slots": 4,
+          "bc": {
+            "ms": 1.4136099999859653,
+            "slots": 5
+          },
+          "flow": {
+            "ms": 3.7017779999359846,
+            "slots": 4
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 151.30834900003265,
+            "slots": 4
+          }
+        },
+        {
+          "id": 22,
+          "graph": "eba57167d28880c3ace7cd49d39eda200dd3faa0d2ebe34b6f879c828ed1f7f8",
+          "optimal_slots": 6,
+          "bc": {
+            "ms": 1.5941460000021834,
+            "slots": 6
+          },
+          "flow": {
+            "ms": 5.17431299999771,
+            "slots": 6
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 301.86781700001575,
+            "slots": 6
+          }
+        },
+        {
+          "id": 23,
+          "graph": "ff607da82976c0bda581459ed447de642ca50738c359604a782be2b98179429f",
+          "optimal_slots": 6,
+          "bc": {
+            "ms": 2.0756989999881625,
+            "slots": 6
+          },
+          "flow": {
+            "ms": 7.8490460000466555,
+            "slots": 6
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 723.4920289999991,
+            "slots": 6
+          }
+        },
+        {
+          "id": 24,
+          "graph": "60670fbc657a8cab9bf22384006511526971b707cdbe421675df2999d4c44694",
+          "optimal_slots": 13,
+          "bc": {
+            "ms": 3.448499000000993,
+            "slots": 13
+          },
+          "flow": {
+            "ms": 11.960923000060575,
+            "slots": 14
+          },
+          "milp": {
+            "status": "timelimit",
+            "ms": 3167.0568310000817,
+            "slots": null
+          }
+        },
+        {
+          "id": 25,
+          "graph": "0197cd0e3d160260cf490a02a4d72cbb171539ebc45cb9da01b8936e858c9a44",
+          "optimal_slots": 7,
+          "bc": {
+            "ms": 1.4568170000757164,
+            "slots": 7
+          },
+          "flow": {
+            "ms": 4.03539000001274,
+            "slots": 7
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 278.45546799994736,
+            "slots": 7
+          }
+        },
+        {
+          "id": 26,
+          "graph": "7af2cc77febbac0be9278c21776792514484bb0953c6bc2e5f111d9f082c7429",
+          "optimal_slots": 6,
+          "bc": {
+            "ms": 1.594253000007484,
+            "slots": 6
+          },
+          "flow": {
+            "ms": 4.82065699998202,
+            "slots": 6
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 358.9824270000008,
+            "slots": 6
+          }
+        },
+        {
+          "id": 27,
+          "graph": "bb780438f96b91252151fe8a778cf15ce7e34dbbe2825298cabb5689e5aaaeff",
+          "optimal_slots": 7,
+          "bc": {
+            "ms": 1.945216999956756,
+            "slots": 7
+          },
+          "flow": {
+            "ms": 6.763758999909442,
+            "slots": 7
+          },
+          "milp": {
+            "status": "timelimit",
+            "ms": 3115.466811000033,
+            "slots": null
+          }
+        },
+        {
+          "id": 28,
+          "graph": "dfa30f1c1a1cd4bc08436dbd1e565601443f303fa325eef7a45de6625a53473b",
+          "optimal_slots": 7,
+          "bc": {
+            "ms": 2.4625339999602147,
+            "slots": 7
+          },
+          "flow": {
+            "ms": 9.45325899999716,
+            "slots": 7
+          },
+          "milp": {
+            "status": "timelimit",
+            "ms": 3129.7574270000723,
+            "slots": null
+          }
+        },
+        {
+          "id": 29,
+          "graph": "9de872f8848c00a9507cacfeb08043629985d07b16fe7a890b4774d7b6003176",
+          "optimal_slots": 4,
+          "bc": {
+            "ms": 1.2766419999934442,
+            "slots": 4
+          },
+          "flow": {
+            "ms": 3.9003169999887177,
+            "slots": 4
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 887.7257139999983,
+            "slots": 4
+          }
+        },
+        {
+          "id": 30,
+          "graph": "3edf0aec3508a6a362b0fbffbb9c8879ede716bbe5086bbd835e63c8a5131500",
+          "optimal_slots": 6,
+          "bc": {
+            "ms": 1.567282999985764,
+            "slots": 6
+          },
+          "flow": {
+            "ms": 5.592955999986771,
+            "slots": 6
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 1239.9404110000205,
+            "slots": 6
+          }
+        },
+        {
+          "id": 31,
+          "graph": "a4a509f1c685cb4e92a79cb608899f4fd5d8913adcf344f76e1bfc79230e87b8",
+          "optimal_slots": 7,
+          "bc": {
+            "ms": 2.5832840000248325,
+            "slots": 7
+          },
+          "flow": {
+            "ms": 7.42251499991653,
+            "slots": 7
+          },
+          "milp": {
+            "status": "timelimit",
+            "ms": 3069.3993129999626,
+            "slots": null
+          }
+        },
+        {
+          "id": 32,
+          "graph": "d5f84b0bf09d895250b7dc1a1efcd479b387ad7d116def2136f518709e138bef",
+          "optimal_slots": 6,
+          "bc": {
+            "ms": 2.437559999975747,
+            "slots": 7
+          },
+          "flow": {
+            "ms": 8.707602999947994,
+            "slots": 6
+          },
+          "milp": {
+            "status": "optimal",
+            "ms": 1479.4568559999561,
+            "slots": 6
+          }
+        }
+      ]
+    }
+  }
+}

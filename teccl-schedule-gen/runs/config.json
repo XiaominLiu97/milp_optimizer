@@ -1,0 +1,13 @@
+{
+  "data": "data",
+  "out": "runs",
+  "kind": "both",
+  "epochs": 40,
+  "lr": 0.002,
+  "batch": 256,
+  "seed": 42,
+  "train_candidates": 14474,
+  "train_sends": 7918,
+  "train_slots": 1051,
+  "val_candidates": 2717
+}
