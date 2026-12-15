@@ -1,0 +1,6 @@
+# Reproduce the Windows file hashes recorded in results/exact_perf/source_hashes.json.
+scip_inputs/ndv2_upstream_slow.json text eol=crlf
+teccl/scip_backend.py text eol=crlf
+teccl/solvers/allgather.py text eol=crlf
+tmp/exact_perf_baseline/teccl/scip_backend.py text eol=crlf
+tmp/exact_perf_baseline/teccl/solvers/allgather.py text eol=crlf
