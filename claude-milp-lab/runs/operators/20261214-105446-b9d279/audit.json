@@ -1,0 +1,47 @@
+{
+  "integrity": true,
+  "eligible": false,
+  "gates": {
+    "validation": false,
+    "configuration_test": false,
+    "topology_test": true
+  },
+  "experiments": 346,
+  "optimal": 322,
+  "infeasible": 24,
+  "timeouts": 0,
+  "callback_errors": 0,
+  "screen_stats": {
+    "presol": {
+      "calls": 24,
+      "actions": 31746,
+      "errors": 0,
+      "seconds": 0.4265794309998796
+    },
+    "prop": {
+      "calls": 148265,
+      "actions": 686,
+      "errors": 0,
+      "seconds": 0.22891506099921344
+    },
+    "sepa": {
+      "calls": 49,
+      "actions": 104,
+      "errors": 0,
+      "seconds": 0.09662001400022291
+    },
+    "heur": {
+      "calls": 14,
+      "actions": 14,
+      "errors": 0,
+      "seconds": 0.119274914000016
+    },
+    "branch": {
+      "calls": 0,
+      "actions": 0,
+      "errors": 0,
+      "seconds": 0.0
+    }
+  },
+  "manifest": "2b922726b057276fa9f44612180c830c651376c2f782f1d1c18cf5fdb3c94edc"
+}

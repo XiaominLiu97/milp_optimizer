@@ -1,0 +1,84 @@
+{
+  "programs": {
+    "presol": {
+      "actions": [
+        "flow",
+        "buffer",
+        "demand"
+      ],
+      "expression": "early*(1+degree/max(capacity,1))+lag*min(degree,capacity)",
+      "features": [
+        "early",
+        "lag",
+        "degree",
+        "capacity"
+      ]
+    },
+    "prop": {
+      "actions": [
+        "forward",
+        "backward",
+        "inventory"
+      ],
+      "expression": "max(early-lag,0)*min(degree,capacity)+capacity/(degree+1)",
+      "features": [
+        "early",
+        "lag",
+        "degree",
+        "capacity"
+      ]
+    },
+    "sepa": {
+      "actions": [
+        "prefix",
+        "terminal"
+      ],
+      "expression": "violation * width + capacity * max(0, delay - early)",
+      "features": [
+        "violation",
+        "width",
+        "capacity",
+        "delay",
+        "early"
+      ]
+    },
+    "heur": {
+      "actions": [
+        "direct",
+        "relay"
+      ],
+      "expression": "(early+remaining)*(degree+fanout)+capacity-delay",
+      "features": [
+        "early",
+        "degree",
+        "capacity",
+        "delay",
+        "remaining",
+        "fanout"
+      ]
+    },
+    "branch": {
+      "actions": [
+        "flow",
+        "demand",
+        "buffer"
+      ],
+      "expression": "frac*(pseudo+locks)+early",
+      "features": [
+        "frac",
+        "pseudo",
+        "early",
+        "degree",
+        "capacity",
+        "delay",
+        "flow",
+        "demand",
+        "locks"
+      ]
+    }
+  },
+  "pair": [
+    "presol",
+    "prop"
+  ]
+}

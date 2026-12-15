@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TE-CCL · 算子实验台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#172d40;font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{margin:auto;max-width:1410px;padding:22px 4%}header{background:#102739;color:white}header>div,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:26px}h2{font-size:17px}small{font-size:12px;color:#587083}header small{color:#a6c8da}header b{color:#6fe7cf;letter-spacing:2px}
+section,article{padding:19px 22px;background:white;border:1px solid #dbe3e8;border-radius:13px;min-width:0;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}article strong{display:block;font-size:25px;letter-spacing:-.5px}article.active{border-top:3px solid #098876;padding-top:17px}
+.good{color:#007764}.bad{color:#b24a2d}.muted{color:#6d8191}
+button,select{background:#f1f5f7;color:#304a60;border:0;border-radius:7px;font:inherit;padding:7px 13px;cursor:pointer}button.on,button:hover{color:white;background:#155d61}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:15px 0}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;margin:12px 0;text-align:right;font-size:13px}
+td,th{padding:10px;border-bottom:1px solid #e5ebee}th{font-weight:500;color:#577085;background:#f6f8fa}td:first-child,th:first-child{text-align:left}tr:hover{background:#f6faf9}
+progress{width:100%;height:9px;accent-color:#008474}code{display:block;white-space:normal;overflow-wrap:anywhere;color:#235477;font-size:12px;max-width:390px}
+.bar{width:110px;display:inline-block;background:linear-gradient(90deg,#f4e6e0 50%,#e2f5f0 50%);margin-right:9px;border-radius:3px;position:relative;height:9px}.bar i{position:absolute;top:0;height:100%;border-radius:2px}
+summary{cursor:pointer;font-weight:600;padding:9px 0}details p{margin:5px 0 14px;overflow-wrap:anywhere}#events{max-height:230px;overflow:auto}#events div{padding:5px;border-top:1px solid #edf1f5}
+@media(max-width:850px){.grid{grid-template-columns:1fr 1fr}section,article{padding:14px}header>div,main{padding:16px}article strong{font-size:20px}}
+</style>
+<header><div><div><b>TE-CCL　 /　 SCIP　 03</b><h1>结构算子实验台</h1></div><div id="stamp">读取本地实验中…</div></div></header>
+<main style="padding-bottom:0" id="next"><a style="color:#146759" href="evolution-dashboard.html">打开 v4 算子演化实验室 ↗</a></main>
+<main id="view"></main>
+<script>
+const el=id=>document.getElementById(id),esc=x=>String(x??'—').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const fx=(x,n=3)=>Number.isFinite(x)?x.toFixed(n):'—',speed=x=>x==null?'—':fx(x)+'×'
+const stages={train:'训练复评',validation:'验证',configuration_test:'新配置',topology_test:'新拓扑'},names={presol:'Presolver',prop:'Propagator',sepa:'Separator',heur:'Primal Heuristic',branch:'Branching Rule'}
+const kinds={presol:'固定变量',prop:'局部收界',sepa:'提交割',heur:'接受解',branch:'完成分支'}
+const label={running:'运行中',completed:'已完成',failed:'失败',approved:'通过',designed:'设计完成',screen:'交叉初筛',pending:'等待',...stages}
+const table=(cols,rows)=>'<div class="scroll"><table><thead><tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+const metric=(title,value,sub,on)=>'<article class="'+(on?'active':'')+'"><small>'+title+'</small><strong>'+value+'</strong><small>'+sub+'</small></article>'
+const clock=d=>d?new Date(d).toLocaleTimeString('zh-CN',{hour12:false}):'—'
+function chart(r){
+ if(!r)return '—'
+ const w=Math.min(50,50*Math.abs(Math.log2(r)))
+ return '<span class="bar"><i style="width:'+w+'%;left:'+(r>=1?50:50-w)+'%;background:'+(r>=1?'#008473':'#cb6746')+'"></i></span><b class="'+(r>=1?'good':'bad')+'">'+speed(r)+'</b>'
+}
+let stage='',filter='',current,last='',expanded=new Set()
+function selectStage(k){stage=k;filter='';show(current)}
+function show(s){
+ if(current?.id!==s.id){stage='';filter='';expanded.clear()}
+ current=s
+ const d=s.design||{},m=s.measurements||[],a=s.audit,p=s.progress||{},r=s.results||{},events=s.events||[],lastEvent=events.at(-1)||{}
+ const pairs=Object.keys(r)
+ if(!stage && pairs.length)stage=pairs.at(-1)
+ const samples=Object.fromEntries(['training',...Object.keys(stages).slice(1)].flatMap(k=>(d[k]||[]).map(i=>[i.id,i.params])))
+ const info=(s.batch||[]).join('/')+'　'+esc(p.item)+'　'+esc(p.profile)+'　种子 '+esc(p.seed)
+ el('stamp').innerHTML=esc(label[s.status]||s.status)+'　'+clock(s.updated)+'<br><small>'+esc(s.id)+'</small>'
+ const body=[]
+ body.push('<section><div class="row"><h2>'+esc(a?(a.eligible?'通过效果门槛':'保留 v2 · 未达效果门槛'):lastEvent.stage)+'</h2><span>'+esc(lastEvent.detail)+'</span></div>'+
+ (p.total&&!a?'<progress value="'+p.done+'" max="'+p.total+'"></progress><small>'+esc(label[p.stage])+'　场景 '+info+'　批内 '+p.done+'/'+p.total+'</small>':'')+
+ '<p>主 Agent 联合方案　'+esc(s.pair?.join(' + '))+'　　训练入选　'+esc(s.challenger)+'　　可启用区域　'+(s.certificates?.length??'—')+'　　实测 '+m.length+' 次</p>'+
+ (a?'<small>审计 '+(a.integrity?'通过':'异常')+'　最优 '+a.optimal+'　不可行 '+a.infeasible+'　限时 '+a.timeouts+'　含回调异常 '+a.callback_errors+'</small>':'')+'</section>')
+ body.push('<div class="grid">'+Object.entries(stages).map(([key,title])=>{
+  const q=r[key]?.[key==='train'?s.challenger:'forced'],z=r[key]?.adaptive,n=d[key==='train'?'training':key]?.length
+  return metric(title+'　'+(n??'—')+' 场景',q?speed(q.geo):'待测',q?'同质量 '+q.count+'/'+n+(z?' · 自适应启用 '+z.enabled:' · '+esc(s.challenger)):'等待完成该阶段',key===stage)
+ }).join('')+'</div>')
+ body.push('<section><div class="row"><h2>泛化表现　<span class="muted">/　冻结 v2 为基线</span></h2><small>上方为固定候选速度比　·　超过 1× 更快</small></div>')
+ if(pairs.length){
+  const opts=[...new Set((d[stage==='train'?'training':stage]||[]).map(x=>x.params.TopologyParams.name))]
+  body.push('<div class="row"><nav>'+pairs.map(k=>'<button class="'+(stage===k?'on':'')+'" onclick="selectStage(this.value)" value="'+esc(k)+'">'+esc(stages[k])+'</button>').join('')+'</nav><select aria-label="筛选明细拓扑" onchange="filter=this.value;show(current)"><option value="">全部拓扑</option>'+opts.map(n=>'<option '+(n===filter?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select></div>')
+  const arms=Object.entries(r[stage])
+  body.push('<p>'+arms.map(([k,q])=>esc(({forced:'强制入选组合',adaptive:'自适应策略'})[k]||k)+'　<b>'+speed(q.geo)+'</b>　启用 '+q.enabled+'/'+q.cases.length).join('　　 ')+'</p>')
+  body.push(table(['输入场景','α / μs','β / μs 每块','带宽倍率','块数','时隙','v2 秒',...arms.flatMap(([k])=>[esc(k)+' 秒','速度比']),'启用 / 状态'],
+   arms[0][1].cases.flatMap(c=>{
+    const x=samples[c.id],t=x.TopologyParams,i=x.InstanceParams
+    if(filter&&filter!==t.name)return []
+    const ys=arms.map(([,v])=>v.cases.find(j=>j.id===c.id))
+    const beta=s.breakdown?.beta[c.id]
+    return [[esc(c.id),t.latency_us,beta?[...new Set(beta.map(v=>fx(v,1)))].join('–'):'待审计',t.bandwidth_scale,i.num_chunks,i.num_epochs,fx(c.base),...ys.flatMap(y=>[fx(y.seconds),chart(y.ratio)]),
+     ys.map(y=>esc(y.operators?.join('+')||'v2')+' '+esc([...new Set(y.statuses)].join('/'))).join('<br>')]]
+   })))
+  body.push('<small>时间含建模、求解及校验，取两种子的中位数。速度比按完整同质量场景取几何平均，限时缺项显示横线。中线为 1×，对数条形范围 0.5–2×。回退时的波动不计作算子贡献。筛选仅影响明细。</small>')
+ }else body.push('<p>训练复评完成后展示配对结果。下方可查看实时执行记录。</p>')
+ body.push('</section>')
+ if(s.breakdown)body.push('<section><h2>测试集分组 · 固定组合</h2><small>每例按多个维度分组。β 为各链路传输一块的耗时，由实际吞吐取倒数。参数共同变化，分组不能单独归因。</small>'+table(['输入特征','同质量 / 总数','快于 v2','几何平均速度比'],s.breakdown.groups.map(([k,n,total,wins,g])=>[esc(k),n+'/'+total,wins,chart(g)]))+'</section>')
+ const z=s.projection
+ if(z){
+  const q=z.progress||{},za=z.audit
+  body.push('<section><div class="row"><h2>第二轮 · 流变量投影与启发式</h2><b>'+esc(za?(za.eligible?'通过门槛':'保留 v2'):label[z.status]||z.status)+'</b></div>')
+  body.push('<p>仅 GPU 拓扑　·　冻结 '+esc(z.champion)+'　·　'+z.measurements.length+' 次求解　'+(za?'最优 '+za.optimal+'　不可行 '+za.infeasible+'　限时 '+za.timeouts+'　接受解 '+za.heur_accepted:esc(q.item)+' '+esc(q.profile))+'</p>')
+  body.push('<small>独立输入。以 Mesh 训练，在本轮留出 DGX1。投影直接消去缓冲区与需求变量。两列速度比都以 v2 为基线。</small>')
+  body.push(table(['阶段','场景数','纯投影','投影 + 启发式','冻结组合达标'],Object.entries(z.results).map(([k,j])=>[esc(stages[k]),j.arrival.cases.length,chart(j.arrival.geo),chart(j['arrival.heur'].geo),k==='train'||!z.gates?'—':z.gates[k]?'是':'否'])))
+  body.push('<small>下表累计本轮全部测量，含训练与复评。求解时间为 SCIP 内部计时，端到端另含建模、解重建及原问题校验。</small>')
+  body.push(table(['组合','次数','变量','约束','LP 迭代','SCIP 秒','端到端秒'],['v2','arrival','arrival.heur'].map(k=>{
+   const rows=z.measurements.filter(r=>r.profile===k)
+   const sum=n=>rows.reduce((v,x)=>v+x[n],0)
+   return [k,rows.length,sum('n_vars'),sum('n_cons'),sum('lp_iterations'),fx(sum('solve_seconds')),fx(sum('pipeline_seconds'))]
+  })))
+  body.push('<details data-key="projection" '+(expanded.has('projection')?'open':'')+' ontoggle="this.open?expanded.add(this.dataset.key):expanded.delete(this.dataset.key)"><summary>逐例查看变量规模与用时</summary>'+table(['场景','α / μs','带宽倍率','块数','时隙','原变量','投影变量','v2 秒','纯投影秒','含启发式秒'],Object.entries(z.results).flatMap(([k,j])=>j.arrival.cases.map(c=>{
+   const x=z.design[k].find(i=>i.id===c.id).params,t=x.TopologyParams,i=x.InstanceParams,v=z.measurements.filter(r=>r.instance_id===c.id)
+   return [esc(c.id),t.latency_us,t.bandwidth_scale,i.num_chunks,i.num_epochs,v.find(r=>r.profile==='v2').n_vars,v.find(r=>r.profile==='arrival').n_vars,fx(c.base),fx(c.seconds),fx(j['arrival.heur'].cases.find(a=>a.id===c.id).seconds)]
+  })))+'</details></section>')
+ }
+ const screen=m.filter(x=>x.stage==='screen')
+ body.push('<section><div class="row"><h2>五类 SCIP 算子</h2><small>初筛 '+screen.length+' 次求解 · 含组合与跳过的调用</small></div>')
+ body.push(table(['专用回调','动作范围','Agent 生成的优先级','回调次数','有效动作','回调秒','错误'],Object.entries(names).map(([k,n])=>{
+   const prog=s.programs?.[k],data=screen.map(x=>x.operator_stats?.[k]).filter(Boolean),sum=key=>data.reduce((v,x)=>v+x[key],0)
+   return [n,esc(prog?.actions.join(' · ')),'<code>'+esc(prog?.expression)+'</code>',sum('calls'),kinds[k]+' '+sum('actions'),fx(sum('seconds'),4),sum('errors')]
+ })))
+ const probe=s.branchProbe
+ if(probe)body.push('<p>独立分支诊断　'+probe.operator.stats.branch.actions+' 次有效分支 · 自定义 '+probe.operator.nodes+' 节点 / 原生 '+probe.control.nodes+' 节点 · 目标 '+probe.operator.objective+' / '+probe.control.objective+'</p><small>关闭对称处理、预求解、分离和启发式，仅验证回调，排除在上方统计之外。</small><br><br>')
+ if(s.ranking){
+  body.push('<h2>MILP × 算子交叉初筛</h2><small>同一 SCIP 参数下，代价越低越好。有效场景要求组合内每个算子都产生动作。星号标记入围组合。</small>')
+  body.push(table(['组合','原模型代价','有效场景','优化模型代价','有效场景'],['plain',...Object.keys(names),'lead','all'].map(k=>[
+   esc(({lead:'主 Agent 组合',plain:'无新增算子',all:'五项联合'})[k]||names[k]),...['ref','milp'].flatMap(prefix=>{
+    const id=prefix+'.'+k,x=s.ranking[id]
+    return [fx(x.cost)+(s.finalists.includes(id)?' ★':''),x.effective+'/'+d.screen_ids.length]
+   })])))
+ }
+ body.push('</section><section><h2>Claude Code 团队执行记录</h2><small>展开查看设计理由与风险，时间为本地时间。</small>')
+ for(const [k,node] of Object.entries(s.team||{})){
+  const g=s.agents[k]||{}
+  body.push('<details '+(expanded.has(k)?'open':'')+' data-key="'+esc(k)+'" ontoggle="this.open?expanded.add(this.dataset.key):expanded.delete(this.dataset.key)"><summary>'+esc(node.title)+'　<span class="'+(g.status==='failed'?'bad':'good')+'">'+esc(label[g.status]||g.status||'等待')+'</span>　<small>'+clock(g.start)+' — '+clock(g.finish)+'</small></summary><p>'+esc(g.summary||g.error)+'</p><small>'+esc(g.risks?.join('　'))+'</small></details>')
+ }
+ body.push('</section><section><h2>求解记录 · 最近十次</h2>'+table(['阶段','场景','策略','种子','状态','节点','LP 迭代','求解秒','总秒'],m.slice(-10).reverse().map(x=>[esc(label[x.stage]),esc(x.instance_id),esc(x.profile),x.seed,esc(x.status),x.nodes,x.lp_iterations,fx(x.solve_seconds),fx(x.pipeline_seconds)])))
+ body.push('<h2>事件流</h2><div id="events">'+events.slice().reverse().map(x=>'<div><small>'+clock(x.time)+'</small>　'+esc(x.stage)+'　'+esc(x.detail)+'</div>').join('')+'</div></section>')
+ el('view').innerHTML=body.join('')
+}
+const startLive=()=>{
+ const poll=()=>{
+  const js=document.createElement('script')
+  js.src='runs/operators/latest.js?t='+Date.now()
+  js.onload=()=>{
+   js.remove()
+   const s=window.snapshot
+   if(!s)return
+   const render=()=>{const token=s.id+s.updated+(s.projection?.updated||'')+(s.projection?.status||'');if(last!==token){show(s);last=token}}
+   if(s.status!=='completed'||s.projection||!/^\d{8}-\d{6}-[a-f0-9]{6}$/.test(s.id))return render()
+   const sub=document.createElement('script')
+   sub.src='runs/operators/'+s.id+'/projection/progress.js?t='+Date.now()
+   sub.onerror=()=>{sub.remove();render()}
+   sub.onload=()=>{sub.remove();s.projection=window.projection;render()}
+   document.head.appendChild(sub)
+  }
+  js.onerror=()=>{js.remove();el('stamp').textContent='暂时无法读取实验，正在重试';last=''}
+  document.head.appendChild(js)
+ }
+ poll();setInterval(poll,3500)
+}
+startLive()
+</script></html>

@@ -1,0 +1,16 @@
+{
+  "integrity": true,
+  "eligible": false,
+  "manifest": "254d485c46da9f6004692227ac09d71456a76c80ba5e0f0644e2f7c89cfc8995",
+  "gates": {
+    "validation": false,
+    "configuration_test": false,
+    "topology_test": false
+  },
+  "experiments": 132,
+  "optimal": 132,
+  "infeasible": 0,
+  "timeouts": 0,
+  "callback_errors": 0,
+  "heur_accepted": 38
+}

@@ -1,0 +1,12 @@
+{
+  "time": "2026-12-14T03:01:59.676524+00:00",
+  "manifest": "2b922726b057276fa9f44612180c830c651376c2f782f1d1c18cf5fdb3c94edc",
+  "plan": "ce8e69b189e6514544823b2790f6ddedd3ea9fab59790f796cdd28ade264aa25",
+  "programs": "f8ad0c78a6903ea42bb84660c8a93e8493b25140a2edc20f4d07405166938673",
+  "challenger": "milp.prop",
+  "finalists": [
+    "milp.prop",
+    "milp.heur"
+  ],
+  "training": "61dbb740141ffd30518d8356c441a5a3ce772af795b61697e1d104711b7780a7"
+}

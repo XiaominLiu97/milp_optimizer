@@ -1,0 +1,6607 @@
+{
+  "events": [
+    {
+      "time": "2026-12-14T03:08:52.041338+00:00",
+      "stage": "train",
+      "detail": "6 次串行求解"
+    },
+    {
+      "time": "2026-12-14T03:08:53.852969+00:00",
+      "stage": "train",
+      "detail": "6 次串行求解"
+    },
+    {
+      "time": "2026-12-14T03:08:57.811882+00:00",
+      "stage": "train",
+      "detail": "6 次串行求解"
+    },
+    {
+      "time": "2026-12-14T03:09:00.593541+00:00",
+      "stage": "train",
+      "detail": "6 次串行求解"
+    },
+    {
+      "time": "2026-12-14T03:09:02.504682+00:00",
+      "stage": "train",
+      "detail": "6 次串行求解"
+    },
+    {
+      "time": "2026-12-14T03:09:03.963879+00:00",
+      "stage": "train",
+      "detail": "6 次串行求解"
+    },
+    {
+      "time": "2026-12-14T03:09:06.140559+00:00",
+      "stage": "train",
+      "detail": "6 次串行求解"
+    },
+    {
+      "time": "2026-12-14T03:09:09.921627+00:00",
+      "stage": "train",
+      "detail": "6 次串行求解"
+    },
+    {
+      "time": "2026-12-14T03:09:17.409248+00:00",
+      "stage": "冻结投影组合",
+      "detail": "arrival"
+    },
+    {
+      "time": "2026-12-14T03:09:17.516876+00:00",
+      "stage": "validation",
+      "detail": "6 次串行求解"
+    },
+    {
+      "time": "2026-12-14T03:09:19.764801+00:00",
+      "stage": "validation",
+      "detail": "6 次串行求解"
+    },
+    {
+      "time": "2026-12-14T03:09:23.483273+00:00",
+      "stage": "validation",
+      "detail": "6 次串行求解"
+    },
+    {
+      "time": "2026-12-14T03:09:25.868115+00:00",
+      "stage": "validation",
+      "detail": "6 次串行求解"
+    },
+    {
+      "time": "2026-12-14T03:09:30.831822+00:00",
+      "stage": "validation",
+      "detail": "False"
+    },
+    {
+      "time": "2026-12-14T03:09:30.853084+00:00",
+      "stage": "configuration_test",
+      "detail": "6 次串行求解"
+    },
+    {
+      "time": "2026-12-14T03:09:31.791493+00:00",
+      "stage": "configuration_test",
+      "detail": "6 次串行求解"
+    },
+    {
+      "time": "2026-12-14T03:09:33.458920+00:00",
+      "stage": "configuration_test",
+      "detail": "6 次串行求解"
+    },
+    {
+      "time": "2026-12-14T03:09:39.298782+00:00",
+      "stage": "configuration_test",
+      "detail": "6 次串行求解"
+    },
+    {
+      "time": "2026-12-14T03:09:41.959076+00:00",
+      "stage": "configuration_test",
+      "detail": "6 次串行求解"
+    },
+    {
+      "time": "2026-12-14T03:09:43.794778+00:00",
+      "stage": "configuration_test",
+      "detail": "6 次串行求解"
+    },
+    {
+      "time": "2026-12-14T03:09:47.912159+00:00",
+      "stage": "configuration_test",
+      "detail": "False"
+    },
+    {
+      "time": "2026-12-14T03:09:47.960805+00:00",
+      "stage": "topology_test",
+      "detail": "6 次串行求解"
+    },
+    {
+      "time": "2026-12-14T03:09:50.039986+00:00",
+      "stage": "topology_test",
+      "detail": "6 次串行求解"
+    },
+    {
+      "time": "2026-12-14T03:09:54.699089+00:00",
+      "stage": "topology_test",
+      "detail": "6 次串行求解"
+    },
+    {
+      "time": "2026-12-14T03:10:03.513753+00:00",
+      "stage": "topology_test",
+      "detail": "6 次串行求解"
+    },
+    {
+      "time": "2026-12-14T03:10:05.153187+00:00",
+      "stage": "topology_test",
+      "detail": "False"
+    },
+    {
+      "time": "2026-12-14T03:10:05.182468+00:00",
+      "stage": "完成投影复评",
+      "detail": "arrival"
+    }
+  ],
+  "status": "completed",
+  "measurements": [
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 107,
+      "effective_topology_sha256": "3212a875a53561588e01285859c9f7eb48b751ab3f3653cc37052632257ad09b",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "outside_training_feature_range",
+          "outside_training_feature_range"
+        ]
+      },
+      "selection_seconds": 3.13709999772982e-05,
+      "preparation_seconds": 0.038881798000033996,
+      "solve_seconds": 0.053099999999999994,
+      "nodes": 1,
+      "n_vars": 984,
+      "n_cons": 1338,
+      "formulation": "candidate",
+      "lp_iterations": 14,
+      "primal_bound": -17400.0,
+      "dual_bound": -17400.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -17400.0,
+      "gap": 0.0,
+      "original_objective": -17400.0,
+      "pipeline_seconds": 0.1258430819999603,
+      "stage": "train",
+      "instance_id": "Mesh-train-0",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 107,
+      "effective_topology_sha256": "3212a875a53561588e01285859c9f7eb48b751ab3f3653cc37052632257ad09b",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 3.664000018943625e-06,
+      "preparation_seconds": 0.29736516299999494,
+      "solve_seconds": 0.084408,
+      "nodes": 1,
+      "n_vars": 384,
+      "n_cons": 328,
+      "formulation": "arrival",
+      "lp_iterations": 39,
+      "primal_bound": -17400.0,
+      "dual_bound": -17400.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -17400.0,
+      "gap": 0.0,
+      "early_flows_removed": 96,
+      "original_objective": -17400.0,
+      "pipeline_seconds": 0.45276042299997243,
+      "stage": "train",
+      "instance_id": "Mesh-train-0",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 107,
+      "effective_topology_sha256": "3212a875a53561588e01285859c9f7eb48b751ab3f3653cc37052632257ad09b",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 4.5140000111132395e-06,
+      "preparation_seconds": 0.05538864699997248,
+      "solve_seconds": 0.079598,
+      "nodes": 1,
+      "n_vars": 384,
+      "n_cons": 328,
+      "formulation": "arrival",
+      "lp_iterations": 39,
+      "primal_bound": -17400.0,
+      "dual_bound": -17400.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.0008644609999919339
+        }
+      },
+      "feasible": true,
+      "objective": -17400.0,
+      "gap": 0.0,
+      "early_flows_removed": 96,
+      "original_objective": -17400.0,
+      "pipeline_seconds": 0.21038363100001334,
+      "stage": "train",
+      "instance_id": "Mesh-train-0",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 109,
+      "effective_topology_sha256": "3212a875a53561588e01285859c9f7eb48b751ab3f3653cc37052632257ad09b",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 3.6000000136482413e-06,
+      "preparation_seconds": 0.03954233700005716,
+      "solve_seconds": 0.08166999999999999,
+      "nodes": 1,
+      "n_vars": 384,
+      "n_cons": 328,
+      "formulation": "arrival",
+      "lp_iterations": 38,
+      "primal_bound": -17400.0,
+      "dual_bound": -17400.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.0011161789999505345
+        }
+      },
+      "feasible": true,
+      "objective": -17400.0,
+      "gap": 0.0,
+      "early_flows_removed": 96,
+      "original_objective": -17400.0,
+      "pipeline_seconds": 0.2135003890000462,
+      "stage": "train",
+      "instance_id": "Mesh-train-0",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 109,
+      "effective_topology_sha256": "3212a875a53561588e01285859c9f7eb48b751ab3f3653cc37052632257ad09b",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "outside_training_feature_range",
+          "outside_training_feature_range"
+        ]
+      },
+      "selection_seconds": 3.7346999988585594e-05,
+      "preparation_seconds": 0.05588270600003398,
+      "solve_seconds": 0.033986999999999996,
+      "nodes": 1,
+      "n_vars": 984,
+      "n_cons": 1338,
+      "formulation": "candidate",
+      "lp_iterations": 12,
+      "primal_bound": -17400.0,
+      "dual_bound": -17400.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -17400.0,
+      "gap": 0.0,
+      "original_objective": -17400.0,
+      "pipeline_seconds": 0.1879413830000658,
+      "stage": "train",
+      "instance_id": "Mesh-train-0",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 109,
+      "effective_topology_sha256": "3212a875a53561588e01285859c9f7eb48b751ab3f3653cc37052632257ad09b",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 3.472000003057474e-06,
+      "preparation_seconds": 0.04775224900004105,
+      "solve_seconds": 0.07801999999999999,
+      "nodes": 1,
+      "n_vars": 384,
+      "n_cons": 328,
+      "formulation": "arrival",
+      "lp_iterations": 38,
+      "primal_bound": -17400.0,
+      "dual_bound": -17400.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -17400.0,
+      "gap": 0.0,
+      "early_flows_removed": 96,
+      "original_objective": -17400.0,
+      "pipeline_seconds": 0.18990244300005088,
+      "stage": "train",
+      "instance_id": "Mesh-train-0",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 107,
+      "effective_topology_sha256": "6c729ebe89302b8bc1eff1016f03f67f83f2597d3d3f69be40d1e82edebea8ba",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "unseen_structure_or_semantics",
+          "unseen_structure_or_semantics"
+        ]
+      },
+      "selection_seconds": 2.9482000059033453e-05,
+      "preparation_seconds": 0.07714284100006807,
+      "solve_seconds": 0.178953,
+      "nodes": 1,
+      "n_vars": 1740,
+      "n_cons": 2176,
+      "formulation": "candidate",
+      "lp_iterations": 417,
+      "primal_bound": -31000.0,
+      "dual_bound": -31000.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -31000.0,
+      "gap": 0.0,
+      "original_objective": -31000.0,
+      "pipeline_seconds": 0.32231073100001595,
+      "stage": "train",
+      "instance_id": "Mesh-train-1",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 107,
+      "effective_topology_sha256": "6c729ebe89302b8bc1eff1016f03f67f83f2597d3d3f69be40d1e82edebea8ba",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 4.554000042844564e-06,
+      "preparation_seconds": 0.06724880299998404,
+      "solve_seconds": 0.5223249999999999,
+      "nodes": 1,
+      "n_vars": 828,
+      "n_cons": 664,
+      "formulation": "arrival",
+      "lp_iterations": 184,
+      "primal_bound": -31000.0,
+      "dual_bound": -31000.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.0016112509999857139
+        }
+      },
+      "feasible": true,
+      "objective": -31000.0,
+      "gap": 0.0,
+      "early_flows_removed": 72,
+      "original_objective": -31000.0,
+      "pipeline_seconds": 0.630967399000042,
+      "stage": "train",
+      "instance_id": "Mesh-train-1",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 107,
+      "effective_topology_sha256": "6c729ebe89302b8bc1eff1016f03f67f83f2597d3d3f69be40d1e82edebea8ba",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 4.3720000348912436e-06,
+      "preparation_seconds": 0.07310312099991734,
+      "solve_seconds": 0.519934,
+      "nodes": 1,
+      "n_vars": 828,
+      "n_cons": 664,
+      "formulation": "arrival",
+      "lp_iterations": 184,
+      "primal_bound": -31000.0,
+      "dual_bound": -31000.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -31000.0,
+      "gap": 0.0,
+      "early_flows_removed": 72,
+      "original_objective": -31000.0,
+      "pipeline_seconds": 0.6780486619999238,
+      "stage": "train",
+      "instance_id": "Mesh-train-1",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 109,
+      "effective_topology_sha256": "6c729ebe89302b8bc1eff1016f03f67f83f2597d3d3f69be40d1e82edebea8ba",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 4.2100000428035855e-06,
+      "preparation_seconds": 0.1015614220000316,
+      "solve_seconds": 0.519875,
+      "nodes": 1,
+      "n_vars": 828,
+      "n_cons": 664,
+      "formulation": "arrival",
+      "lp_iterations": 169,
+      "primal_bound": -31000.0,
+      "dual_bound": -31000.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.0015864490000012665
+        }
+      },
+      "feasible": true,
+      "objective": -31000.0,
+      "gap": 0.0,
+      "early_flows_removed": 72,
+      "original_objective": -31000.0,
+      "pipeline_seconds": 0.6648990140000706,
+      "stage": "train",
+      "instance_id": "Mesh-train-1",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 109,
+      "effective_topology_sha256": "6c729ebe89302b8bc1eff1016f03f67f83f2597d3d3f69be40d1e82edebea8ba",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 3.923000008398958e-06,
+      "preparation_seconds": 0.05149159799998415,
+      "solve_seconds": 0.5274059999999999,
+      "nodes": 1,
+      "n_vars": 828,
+      "n_cons": 664,
+      "formulation": "arrival",
+      "lp_iterations": 169,
+      "primal_bound": -31000.0,
+      "dual_bound": -31000.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -31000.0,
+      "gap": 0.0,
+      "early_flows_removed": 72,
+      "original_objective": -31000.0,
+      "pipeline_seconds": 0.6551107239999965,
+      "stage": "train",
+      "instance_id": "Mesh-train-1",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 109,
+      "effective_topology_sha256": "6c729ebe89302b8bc1eff1016f03f67f83f2597d3d3f69be40d1e82edebea8ba",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "unseen_structure_or_semantics",
+          "unseen_structure_or_semantics"
+        ]
+      },
+      "selection_seconds": 3.076299992699205e-05,
+      "preparation_seconds": 0.06959215300003052,
+      "solve_seconds": 0.089936,
+      "nodes": 1,
+      "n_vars": 1740,
+      "n_cons": 2176,
+      "formulation": "candidate",
+      "lp_iterations": 332,
+      "primal_bound": -31000.0,
+      "dual_bound": -31000.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -31000.0,
+      "gap": 0.0,
+      "original_objective": -31000.0,
+      "pipeline_seconds": 0.2356132110000999,
+      "stage": "train",
+      "instance_id": "Mesh-train-1",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 107,
+      "effective_topology_sha256": "8c629c67ef2adbf8c00a33bf2c980cea150361d50eb9dec5479874daa8e7558d",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "unseen_structure_or_semantics",
+          "unseen_structure_or_semantics"
+        ]
+      },
+      "selection_seconds": 2.4485000039931037e-05,
+      "preparation_seconds": 0.0548304010000038,
+      "solve_seconds": 0.102964,
+      "nodes": 1,
+      "n_vars": 2432,
+      "n_cons": 3150,
+      "formulation": "candidate",
+      "lp_iterations": 74,
+      "primal_bound": -44400.0,
+      "dual_bound": -44400.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -44400.0,
+      "gap": 0.0,
+      "original_objective": -44400.0,
+      "pipeline_seconds": 0.31596907100004046,
+      "stage": "train",
+      "instance_id": "Mesh-train-2",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 107,
+      "effective_topology_sha256": "8c629c67ef2adbf8c00a33bf2c980cea150361d50eb9dec5479874daa8e7558d",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 4.574000058710226e-06,
+      "preparation_seconds": 0.038995568000018466,
+      "solve_seconds": 0.25571,
+      "nodes": 1,
+      "n_vars": 1008,
+      "n_cons": 756,
+      "formulation": "arrival",
+      "lp_iterations": 81,
+      "primal_bound": -44400.0,
+      "dual_bound": -44400.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -44400.0,
+      "gap": 0.0,
+      "early_flows_removed": 192,
+      "original_objective": -44400.0,
+      "pipeline_seconds": 0.37600649500006966,
+      "stage": "train",
+      "instance_id": "Mesh-train-2",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 107,
+      "effective_topology_sha256": "8c629c67ef2adbf8c00a33bf2c980cea150361d50eb9dec5479874daa8e7558d",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 2.6048999984595866e-05,
+      "preparation_seconds": 0.04740907900009006,
+      "solve_seconds": 0.262157,
+      "nodes": 1,
+      "n_vars": 1008,
+      "n_cons": 756,
+      "formulation": "arrival",
+      "lp_iterations": 81,
+      "primal_bound": -44400.0,
+      "dual_bound": -44400.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.001912009999955444
+        }
+      },
+      "feasible": true,
+      "objective": -44400.0,
+      "gap": 0.0,
+      "early_flows_removed": 192,
+      "original_objective": -44400.0,
+      "pipeline_seconds": 0.36963719800007766,
+      "stage": "train",
+      "instance_id": "Mesh-train-2",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 109,
+      "effective_topology_sha256": "8c629c67ef2adbf8c00a33bf2c980cea150361d50eb9dec5479874daa8e7558d",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 5.793000013909477e-06,
+      "preparation_seconds": 0.05746707000002971,
+      "solve_seconds": 0.260627,
+      "nodes": 1,
+      "n_vars": 1008,
+      "n_cons": 756,
+      "formulation": "arrival",
+      "lp_iterations": 81,
+      "primal_bound": -44400.0,
+      "dual_bound": -44400.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -44400.0,
+      "gap": 0.0,
+      "early_flows_removed": 192,
+      "original_objective": -44400.0,
+      "pipeline_seconds": 0.3901536359999227,
+      "stage": "train",
+      "instance_id": "Mesh-train-2",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 109,
+      "effective_topology_sha256": "8c629c67ef2adbf8c00a33bf2c980cea150361d50eb9dec5479874daa8e7558d",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "unseen_structure_or_semantics",
+          "unseen_structure_or_semantics"
+        ]
+      },
+      "selection_seconds": 3.1577000072502415e-05,
+      "preparation_seconds": 0.06587666300004003,
+      "solve_seconds": 0.111756,
+      "nodes": 1,
+      "n_vars": 2432,
+      "n_cons": 3150,
+      "formulation": "candidate",
+      "lp_iterations": 80,
+      "primal_bound": -44400.0,
+      "dual_bound": -44400.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -44400.0,
+      "gap": 0.0,
+      "original_objective": -44400.0,
+      "pipeline_seconds": 0.2773477450000428,
+      "stage": "train",
+      "instance_id": "Mesh-train-2",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 109,
+      "effective_topology_sha256": "8c629c67ef2adbf8c00a33bf2c980cea150361d50eb9dec5479874daa8e7558d",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 5.123999926581746e-06,
+      "preparation_seconds": 0.05403642999999647,
+      "solve_seconds": 0.256107,
+      "nodes": 1,
+      "n_vars": 1008,
+      "n_cons": 756,
+      "formulation": "arrival",
+      "lp_iterations": 81,
+      "primal_bound": -44400.0,
+      "dual_bound": -44400.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.0018758430001071247
+        }
+      },
+      "feasible": true,
+      "objective": -44400.0,
+      "gap": 0.0,
+      "early_flows_removed": 192,
+      "original_objective": -44400.0,
+      "pipeline_seconds": 0.3680156430000352,
+      "stage": "train",
+      "instance_id": "Mesh-train-2",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 107,
+      "effective_topology_sha256": "387b96e7e90250bd90a62c338fc8b5ad7439bad3fe603718a730135ebc0de908",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 3.7779999502163264e-06,
+      "preparation_seconds": 0.04211060800002997,
+      "solve_seconds": 0.074197,
+      "nodes": 1,
+      "n_vars": 1410,
+      "n_cons": 1030,
+      "formulation": "arrival",
+      "lp_iterations": 129,
+      "primal_bound": -59400.0,
+      "dual_bound": -59400.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.002545047000012346
+        }
+      },
+      "feasible": true,
+      "objective": -59400.0,
+      "gap": 0.0,
+      "early_flows_removed": 240,
+      "original_objective": -59400.0,
+      "pipeline_seconds": 0.1878705810000838,
+      "stage": "train",
+      "instance_id": "Mesh-train-3",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 107,
+      "effective_topology_sha256": "387b96e7e90250bd90a62c338fc8b5ad7439bad3fe603718a730135ebc0de908",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 3.816999992523051e-06,
+      "preparation_seconds": 0.05598254500000621,
+      "solve_seconds": 0.071453,
+      "nodes": 1,
+      "n_vars": 1410,
+      "n_cons": 1030,
+      "formulation": "arrival",
+      "lp_iterations": 129,
+      "primal_bound": -59400.0,
+      "dual_bound": -59400.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -59400.0,
+      "gap": 0.0,
+      "early_flows_removed": 240,
+      "original_objective": -59400.0,
+      "pipeline_seconds": 0.20068710300006387,
+      "stage": "train",
+      "instance_id": "Mesh-train-3",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 107,
+      "effective_topology_sha256": "387b96e7e90250bd90a62c338fc8b5ad7439bad3fe603718a730135ebc0de908",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "unseen_structure_or_semantics",
+          "unseen_structure_or_semantics"
+        ]
+      },
+      "selection_seconds": 2.642100002958614e-05,
+      "preparation_seconds": 0.06904014299993833,
+      "solve_seconds": 0.171393,
+      "nodes": 1,
+      "n_vars": 3330,
+      "n_cons": 4260,
+      "formulation": "candidate",
+      "lp_iterations": 178,
+      "primal_bound": -59400.0,
+      "dual_bound": -59400.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -59400.0,
+      "gap": 0.0,
+      "original_objective": -59400.0,
+      "pipeline_seconds": 0.33384474399997544,
+      "stage": "train",
+      "instance_id": "Mesh-train-3",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 109,
+      "effective_topology_sha256": "387b96e7e90250bd90a62c338fc8b5ad7439bad3fe603718a730135ebc0de908",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 5.597000040324929e-06,
+      "preparation_seconds": 0.04623499799993169,
+      "solve_seconds": 0.07849199999999999,
+      "nodes": 1,
+      "n_vars": 1410,
+      "n_cons": 1030,
+      "formulation": "arrival",
+      "lp_iterations": 124,
+      "primal_bound": -59400.0,
+      "dual_bound": -59400.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -59400.0,
+      "gap": 0.0,
+      "early_flows_removed": 240,
+      "original_objective": -59400.0,
+      "pipeline_seconds": 0.21953554499998518,
+      "stage": "train",
+      "instance_id": "Mesh-train-3",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 109,
+      "effective_topology_sha256": "387b96e7e90250bd90a62c338fc8b5ad7439bad3fe603718a730135ebc0de908",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "unseen_structure_or_semantics",
+          "unseen_structure_or_semantics"
+        ]
+      },
+      "selection_seconds": 3.1040000067150686e-05,
+      "preparation_seconds": 0.06962622200001078,
+      "solve_seconds": 0.15952,
+      "nodes": 1,
+      "n_vars": 3330,
+      "n_cons": 4260,
+      "formulation": "candidate",
+      "lp_iterations": 181,
+      "primal_bound": -59400.0,
+      "dual_bound": -59400.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -59400.0,
+      "gap": 0.0,
+      "original_objective": -59400.0,
+      "pipeline_seconds": 0.3326737590000448,
+      "stage": "train",
+      "instance_id": "Mesh-train-3",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 109,
+      "effective_topology_sha256": "387b96e7e90250bd90a62c338fc8b5ad7439bad3fe603718a730135ebc0de908",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 4.2579999899317045e-06,
+      "preparation_seconds": 0.04268020900008196,
+      "solve_seconds": 0.07807,
+      "nodes": 1,
+      "n_vars": 1410,
+      "n_cons": 1030,
+      "formulation": "arrival",
+      "lp_iterations": 124,
+      "primal_bound": -59400.0,
+      "dual_bound": -59400.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.0026176210000130595
+        }
+      },
+      "feasible": true,
+      "objective": -59400.0,
+      "gap": 0.0,
+      "early_flows_removed": 240,
+      "original_objective": -59400.0,
+      "pipeline_seconds": 0.25742546000003586,
+      "stage": "train",
+      "instance_id": "Mesh-train-3",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 107,
+      "effective_topology_sha256": "6f6a2415ea39938d63c41db97ab81be744af1ec80cba8edb58b590e177e26a0d",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 3.4469999263819773e-06,
+      "preparation_seconds": 0.03736790999994355,
+      "solve_seconds": 0.057228999999999995,
+      "nodes": 1,
+      "n_vars": 1052,
+      "n_cons": 1124,
+      "formulation": "arrival",
+      "lp_iterations": 53,
+      "primal_bound": -45200.0,
+      "dual_bound": -45200.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.002401185999929112
+        }
+      },
+      "feasible": true,
+      "objective": -45200.0,
+      "gap": 0.0,
+      "early_flows_removed": 740,
+      "original_objective": -45200.0,
+      "pipeline_seconds": 0.15883460099996682,
+      "stage": "train",
+      "instance_id": "Mesh-train-4",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 107,
+      "effective_topology_sha256": "6f6a2415ea39938d63c41db97ab81be744af1ec80cba8edb58b590e177e26a0d",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 3.982000066571345e-06,
+      "preparation_seconds": 0.0543440339999961,
+      "solve_seconds": 0.053423,
+      "nodes": 1,
+      "n_vars": 1052,
+      "n_cons": 1124,
+      "formulation": "arrival",
+      "lp_iterations": 55,
+      "primal_bound": -45200.0,
+      "dual_bound": -45200.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -45200.0,
+      "gap": 0.0,
+      "early_flows_removed": 740,
+      "original_objective": -45200.0,
+      "pipeline_seconds": 0.17060591400002068,
+      "stage": "train",
+      "instance_id": "Mesh-train-4",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 107,
+      "effective_topology_sha256": "6f6a2415ea39938d63c41db97ab81be744af1ec80cba8edb58b590e177e26a0d",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "unseen_structure_or_semantics",
+          "unseen_structure_or_semantics"
+        ]
+      },
+      "selection_seconds": 2.5459000084993022e-05,
+      "preparation_seconds": 0.05948427000009815,
+      "solve_seconds": 0.038034,
+      "nodes": 1,
+      "n_vars": 3169,
+      "n_cons": 3969,
+      "formulation": "candidate",
+      "lp_iterations": 49,
+      "primal_bound": -45200.0,
+      "dual_bound": -45200.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -45200.0,
+      "gap": 0.0,
+      "original_objective": -45200.0,
+      "pipeline_seconds": 0.15932412300003307,
+      "stage": "train",
+      "instance_id": "Mesh-train-4",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 109,
+      "effective_topology_sha256": "6f6a2415ea39938d63c41db97ab81be744af1ec80cba8edb58b590e177e26a0d",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 4.836000016439357e-06,
+      "preparation_seconds": 0.049467918999994254,
+      "solve_seconds": 0.05411,
+      "nodes": 1,
+      "n_vars": 1052,
+      "n_cons": 1124,
+      "formulation": "arrival",
+      "lp_iterations": 55,
+      "primal_bound": -45200.0,
+      "dual_bound": -45200.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -45200.0,
+      "gap": 0.0,
+      "early_flows_removed": 740,
+      "original_objective": -45200.0,
+      "pipeline_seconds": 0.17313625799999954,
+      "stage": "train",
+      "instance_id": "Mesh-train-4",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 109,
+      "effective_topology_sha256": "6f6a2415ea39938d63c41db97ab81be744af1ec80cba8edb58b590e177e26a0d",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 3.9079999396562926e-06,
+      "preparation_seconds": 0.04000102500003777,
+      "solve_seconds": 0.056613,
+      "nodes": 1,
+      "n_vars": 1052,
+      "n_cons": 1124,
+      "formulation": "arrival",
+      "lp_iterations": 53,
+      "primal_bound": -45200.0,
+      "dual_bound": -45200.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.0020312100000410283
+        }
+      },
+      "feasible": true,
+      "objective": -45200.0,
+      "gap": 0.0,
+      "early_flows_removed": 740,
+      "original_objective": -45200.0,
+      "pipeline_seconds": 0.174311929000055,
+      "stage": "train",
+      "instance_id": "Mesh-train-4",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 109,
+      "effective_topology_sha256": "6f6a2415ea39938d63c41db97ab81be744af1ec80cba8edb58b590e177e26a0d",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "unseen_structure_or_semantics",
+          "unseen_structure_or_semantics"
+        ]
+      },
+      "selection_seconds": 3.174300002228847e-05,
+      "preparation_seconds": 0.08482563199993365,
+      "solve_seconds": 0.037575,
+      "nodes": 1,
+      "n_vars": 3169,
+      "n_cons": 3969,
+      "formulation": "candidate",
+      "lp_iterations": 51,
+      "primal_bound": -45200.0,
+      "dual_bound": -45200.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -45200.0,
+      "gap": 0.0,
+      "original_objective": -45200.0,
+      "pipeline_seconds": 0.20490485200002695,
+      "stage": "train",
+      "instance_id": "Mesh-train-4",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 107,
+      "effective_topology_sha256": "152dab0c9e3b02e6f16e1164705ffd2eabe9d8a3635203dd2fa72f519cc3b543",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 5.049999913353531e-06,
+      "preparation_seconds": 0.047180861000015284,
+      "solve_seconds": 0.035717,
+      "nodes": 0,
+      "n_vars": 1870,
+      "n_cons": 1942,
+      "formulation": "arrival",
+      "lp_iterations": 0,
+      "primal_bound": -66000.0,
+      "dual_bound": -66000.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -66000.0,
+      "gap": 0.0,
+      "early_flows_removed": 370,
+      "original_objective": -66000.0,
+      "pipeline_seconds": 0.18868543400003546,
+      "stage": "train",
+      "instance_id": "Mesh-train-5",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 107,
+      "effective_topology_sha256": "152dab0c9e3b02e6f16e1164705ffd2eabe9d8a3635203dd2fa72f519cc3b543",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 4.8800000058690784e-06,
+      "preparation_seconds": 0.1740495199999259,
+      "solve_seconds": 0.03657,
+      "nodes": 0,
+      "n_vars": 1870,
+      "n_cons": 1942,
+      "formulation": "arrival",
+      "lp_iterations": 0,
+      "primal_bound": -66000.0,
+      "dual_bound": -66000.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 0,
+          "actions": 0,
+          "errors": 0,
+          "seconds": 0.0
+        }
+      },
+      "feasible": true,
+      "objective": -66000.0,
+      "gap": 0.0,
+      "early_flows_removed": 370,
+      "original_objective": -66000.0,
+      "pipeline_seconds": 0.3220806409999568,
+      "stage": "train",
+      "instance_id": "Mesh-train-5",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 107,
+      "effective_topology_sha256": "152dab0c9e3b02e6f16e1164705ffd2eabe9d8a3635203dd2fa72f519cc3b543",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "unseen_structure_or_semantics",
+          "unseen_structure_or_semantics"
+        ]
+      },
+      "selection_seconds": 2.6472999934412655e-05,
+      "preparation_seconds": 0.09460242300008304,
+      "solve_seconds": 0.029658,
+      "nodes": 0,
+      "n_vars": 3770,
+      "n_cons": 4402,
+      "formulation": "candidate",
+      "lp_iterations": 0,
+      "primal_bound": -66000.0,
+      "dual_bound": -66000.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -66000.0,
+      "gap": 0.0,
+      "original_objective": -66000.0,
+      "pipeline_seconds": 0.21489532800001143,
+      "stage": "train",
+      "instance_id": "Mesh-train-5",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 109,
+      "effective_topology_sha256": "152dab0c9e3b02e6f16e1164705ffd2eabe9d8a3635203dd2fa72f519cc3b543",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "unseen_structure_or_semantics",
+          "unseen_structure_or_semantics"
+        ]
+      },
+      "selection_seconds": 2.7133999992656754e-05,
+      "preparation_seconds": 0.06654918900005669,
+      "solve_seconds": 0.027578,
+      "nodes": 0,
+      "n_vars": 3770,
+      "n_cons": 4402,
+      "formulation": "candidate",
+      "lp_iterations": 0,
+      "primal_bound": -66000.0,
+      "dual_bound": -66000.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -66000.0,
+      "gap": 0.0,
+      "original_objective": -66000.0,
+      "pipeline_seconds": 0.23423700299997563,
+      "stage": "train",
+      "instance_id": "Mesh-train-5",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 109,
+      "effective_topology_sha256": "152dab0c9e3b02e6f16e1164705ffd2eabe9d8a3635203dd2fa72f519cc3b543",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 3.5390000903134933e-06,
+      "preparation_seconds": 0.1542651060000253,
+      "solve_seconds": 0.03524,
+      "nodes": 0,
+      "n_vars": 1870,
+      "n_cons": 1942,
+      "formulation": "arrival",
+      "lp_iterations": 0,
+      "primal_bound": -66000.0,
+      "dual_bound": -66000.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 0,
+          "actions": 0,
+          "errors": 0,
+          "seconds": 0.0
+        }
+      },
+      "feasible": true,
+      "objective": -66000.0,
+      "gap": 0.0,
+      "early_flows_removed": 370,
+      "original_objective": -66000.0,
+      "pipeline_seconds": 0.3237075460000369,
+      "stage": "train",
+      "instance_id": "Mesh-train-5",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 109,
+      "effective_topology_sha256": "152dab0c9e3b02e6f16e1164705ffd2eabe9d8a3635203dd2fa72f519cc3b543",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 4.9450000005890615e-06,
+      "preparation_seconds": 0.0930442269999503,
+      "solve_seconds": 0.037132,
+      "nodes": 0,
+      "n_vars": 1870,
+      "n_cons": 1942,
+      "formulation": "arrival",
+      "lp_iterations": 0,
+      "primal_bound": -66000.0,
+      "dual_bound": -66000.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -66000.0,
+      "gap": 0.0,
+      "early_flows_removed": 370,
+      "original_objective": -66000.0,
+      "pipeline_seconds": 0.22348143800002163,
+      "stage": "train",
+      "instance_id": "Mesh-train-5",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 107,
+      "effective_topology_sha256": "70ff5359b2cb73ea6767cd6afaf5a2d8c44e0cca8e9b501afd2a1da38d392ecf",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 3.72600004538981e-06,
+      "preparation_seconds": 0.11874240299994199,
+      "solve_seconds": 0.221196,
+      "nodes": 1,
+      "n_vars": 3000,
+      "n_cons": 2864,
+      "formulation": "arrival",
+      "lp_iterations": 115,
+      "primal_bound": -119200.0,
+      "dual_bound": -119200.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.005330152000055932
+        }
+      },
+      "feasible": true,
+      "objective": -119200.0,
+      "gap": 0.0,
+      "early_flows_removed": 1480,
+      "original_objective": -119200.0,
+      "pipeline_seconds": 0.4789609229999314,
+      "stage": "train",
+      "instance_id": "Mesh-train-6",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 107,
+      "effective_topology_sha256": "70ff5359b2cb73ea6767cd6afaf5a2d8c44e0cca8e9b501afd2a1da38d392ecf",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 4.4790000401917496e-06,
+      "preparation_seconds": 0.10809555299999829,
+      "solve_seconds": 0.19924799999999998,
+      "nodes": 1,
+      "n_vars": 3000,
+      "n_cons": 2864,
+      "formulation": "arrival",
+      "lp_iterations": 133,
+      "primal_bound": -119200.0,
+      "dual_bound": -119200.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -119200.0,
+      "gap": 0.0,
+      "early_flows_removed": 1480,
+      "original_objective": -119200.0,
+      "pipeline_seconds": 0.46050632599997243,
+      "stage": "train",
+      "instance_id": "Mesh-train-6",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 107,
+      "effective_topology_sha256": "70ff5359b2cb73ea6767cd6afaf5a2d8c44e0cca8e9b501afd2a1da38d392ecf",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "insufficient_consistent_training_benefit",
+          "outside_training_feature_range"
+        ]
+      },
+      "selection_seconds": 0.00015095200001269404,
+      "preparation_seconds": 0.16086562800001047,
+      "solve_seconds": 0.137072,
+      "nodes": 1,
+      "n_vars": 7846,
+      "n_cons": 9362,
+      "formulation": "candidate",
+      "lp_iterations": 84,
+      "primal_bound": -119200.0,
+      "dual_bound": -119200.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -119200.0,
+      "gap": 0.0,
+      "original_objective": -119200.0,
+      "pipeline_seconds": 0.5332256230000212,
+      "stage": "train",
+      "instance_id": "Mesh-train-6",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 109,
+      "effective_topology_sha256": "70ff5359b2cb73ea6767cd6afaf5a2d8c44e0cca8e9b501afd2a1da38d392ecf",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "insufficient_consistent_training_benefit",
+          "outside_training_feature_range"
+        ]
+      },
+      "selection_seconds": 0.00015387299993108172,
+      "preparation_seconds": 0.1470384169999761,
+      "solve_seconds": 0.14749299999999999,
+      "nodes": 1,
+      "n_vars": 7846,
+      "n_cons": 9362,
+      "formulation": "candidate",
+      "lp_iterations": 85,
+      "primal_bound": -119200.0,
+      "dual_bound": -119200.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -119200.0,
+      "gap": 0.0,
+      "original_objective": -119200.0,
+      "pipeline_seconds": 0.4691849789999196,
+      "stage": "train",
+      "instance_id": "Mesh-train-6",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 109,
+      "effective_topology_sha256": "70ff5359b2cb73ea6767cd6afaf5a2d8c44e0cca8e9b501afd2a1da38d392ecf",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 4.054999976688123e-06,
+      "preparation_seconds": 0.07225530099992739,
+      "solve_seconds": 0.206032,
+      "nodes": 1,
+      "n_vars": 3000,
+      "n_cons": 2864,
+      "formulation": "arrival",
+      "lp_iterations": 137,
+      "primal_bound": -119200.0,
+      "dual_bound": -119200.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -119200.0,
+      "gap": 0.0,
+      "early_flows_removed": 1480,
+      "original_objective": -119200.0,
+      "pipeline_seconds": 0.452697417999957,
+      "stage": "train",
+      "instance_id": "Mesh-train-6",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 109,
+      "effective_topology_sha256": "70ff5359b2cb73ea6767cd6afaf5a2d8c44e0cca8e9b501afd2a1da38d392ecf",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 3.9860000242697424e-06,
+      "preparation_seconds": 0.11307956500002092,
+      "solve_seconds": 0.20657399999999998,
+      "nodes": 1,
+      "n_vars": 3000,
+      "n_cons": 2864,
+      "formulation": "arrival",
+      "lp_iterations": 114,
+      "primal_bound": -119200.0,
+      "dual_bound": -119200.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.004972981999912918
+        }
+      },
+      "feasible": true,
+      "objective": -119200.0,
+      "gap": 0.0,
+      "early_flows_removed": 1480,
+      "original_objective": -119200.0,
+      "pipeline_seconds": 0.5017635020000171,
+      "stage": "train",
+      "instance_id": "Mesh-train-6",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 107,
+      "effective_topology_sha256": "4686fa5f4ab8ba53cefdceaffdfee3cd909eb098c992849997c87a9481aafd26",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 4.955000008521893e-06,
+      "preparation_seconds": 0.1379554110000072,
+      "solve_seconds": 0.609324,
+      "nodes": 1,
+      "n_vars": 4636,
+      "n_cons": 4444,
+      "formulation": "arrival",
+      "lp_iterations": 141,
+      "primal_bound": -159600.0,
+      "dual_bound": -159600.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.007760299999972631
+        }
+      },
+      "feasible": true,
+      "objective": -159600.0,
+      "gap": 0.0,
+      "early_flows_removed": 740,
+      "original_objective": -159600.0,
+      "pipeline_seconds": 0.9323777330000667,
+      "stage": "train",
+      "instance_id": "Mesh-train-7",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 107,
+      "effective_topology_sha256": "4686fa5f4ab8ba53cefdceaffdfee3cd909eb098c992849997c87a9481aafd26",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 4.797999963557231e-06,
+      "preparation_seconds": 0.12390941199998906,
+      "solve_seconds": 0.581541,
+      "nodes": 1,
+      "n_vars": 4636,
+      "n_cons": 4444,
+      "formulation": "arrival",
+      "lp_iterations": 157,
+      "primal_bound": -159600.0,
+      "dual_bound": -159600.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -159600.0,
+      "gap": 0.0,
+      "early_flows_removed": 740,
+      "original_objective": -159600.0,
+      "pipeline_seconds": 0.9031991090000702,
+      "stage": "train",
+      "instance_id": "Mesh-train-7",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 107,
+      "effective_topology_sha256": "4686fa5f4ab8ba53cefdceaffdfee3cd909eb098c992849997c87a9481aafd26",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "outside_training_feature_range",
+          "outside_training_feature_range"
+        ]
+      },
+      "selection_seconds": 4.104300001017691e-05,
+      "preparation_seconds": 0.16831715499995425,
+      "solve_seconds": 0.263969,
+      "nodes": 1,
+      "n_vars": 9048,
+      "n_cons": 10200,
+      "formulation": "candidate",
+      "lp_iterations": 120,
+      "primal_bound": -159600.0,
+      "dual_bound": -159600.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -159600.0,
+      "gap": 0.0,
+      "original_objective": -159600.0,
+      "pipeline_seconds": 0.5927260309999838,
+      "stage": "train",
+      "instance_id": "Mesh-train-7",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 109,
+      "effective_topology_sha256": "4686fa5f4ab8ba53cefdceaffdfee3cd909eb098c992849997c87a9481aafd26",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 3.810000066550856e-06,
+      "preparation_seconds": 0.17654353399996126,
+      "solve_seconds": 0.602541,
+      "nodes": 1,
+      "n_vars": 4636,
+      "n_cons": 4444,
+      "formulation": "arrival",
+      "lp_iterations": 139,
+      "primal_bound": -159600.0,
+      "dual_bound": -159600.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.00789730500002861
+        }
+      },
+      "feasible": true,
+      "objective": -159600.0,
+      "gap": 0.0,
+      "early_flows_removed": 740,
+      "original_objective": -159600.0,
+      "pipeline_seconds": 0.9806921580000107,
+      "stage": "train",
+      "instance_id": "Mesh-train-7",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 109,
+      "effective_topology_sha256": "4686fa5f4ab8ba53cefdceaffdfee3cd909eb098c992849997c87a9481aafd26",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "outside_training_feature_range",
+          "outside_training_feature_range"
+        ]
+      },
+      "selection_seconds": 4.164800009220926e-05,
+      "preparation_seconds": 0.12795253299998421,
+      "solve_seconds": 0.272902,
+      "nodes": 1,
+      "n_vars": 9048,
+      "n_cons": 10200,
+      "formulation": "candidate",
+      "lp_iterations": 117,
+      "primal_bound": -159600.0,
+      "dual_bound": -159600.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -159600.0,
+      "gap": 0.0,
+      "original_objective": -159600.0,
+      "pipeline_seconds": 0.6040598490000093,
+      "stage": "train",
+      "instance_id": "Mesh-train-7",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 109,
+      "effective_topology_sha256": "4686fa5f4ab8ba53cefdceaffdfee3cd909eb098c992849997c87a9481aafd26",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 4.504999992605008e-06,
+      "preparation_seconds": 0.10305143800007954,
+      "solve_seconds": 0.565261,
+      "nodes": 1,
+      "n_vars": 4636,
+      "n_cons": 4444,
+      "formulation": "arrival",
+      "lp_iterations": 153,
+      "primal_bound": -159600.0,
+      "dual_bound": -159600.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -159600.0,
+      "gap": 0.0,
+      "early_flows_removed": 740,
+      "original_objective": -159600.0,
+      "pipeline_seconds": 0.8693898899999795,
+      "stage": "train",
+      "instance_id": "Mesh-train-7",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "b2c4b1569db40eab43feb34be719e69673a664a6d0df8ad4dd1c79cd50da9c99",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 4.1450000480836025e-06,
+      "preparation_seconds": 0.031554573999983404,
+      "solve_seconds": 0.300222,
+      "nodes": 1,
+      "n_vars": 666,
+      "n_cons": 522,
+      "formulation": "arrival",
+      "lp_iterations": 99,
+      "primal_bound": -27400.0,
+      "dual_bound": -27400.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -27400.0,
+      "gap": 0.0,
+      "early_flows_removed": 144,
+      "original_objective": -27400.0,
+      "pipeline_seconds": 0.42384961499999463,
+      "stage": "validation",
+      "instance_id": "Mesh-validation-0",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "b2c4b1569db40eab43feb34be719e69673a664a6d0df8ad4dd1c79cd50da9c99",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "unseen_structure_or_semantics",
+          "unseen_structure_or_semantics"
+        ]
+      },
+      "selection_seconds": 2.695899991067563e-05,
+      "preparation_seconds": 0.040156367000008686,
+      "solve_seconds": 0.065097,
+      "nodes": 1,
+      "n_vars": 1650,
+      "n_cons": 2176,
+      "formulation": "candidate",
+      "lp_iterations": 151,
+      "primal_bound": -27400.0,
+      "dual_bound": -27400.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -27400.0,
+      "gap": 0.0,
+      "original_objective": -27400.0,
+      "pipeline_seconds": 0.14610653600004753,
+      "stage": "validation",
+      "instance_id": "Mesh-validation-0",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "b2c4b1569db40eab43feb34be719e69673a664a6d0df8ad4dd1c79cd50da9c99",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 3.5159999924871954e-06,
+      "preparation_seconds": 0.03173816200001056,
+      "solve_seconds": 0.313286,
+      "nodes": 1,
+      "n_vars": 666,
+      "n_cons": 522,
+      "formulation": "arrival",
+      "lp_iterations": 98,
+      "primal_bound": -27400.0,
+      "dual_bound": -27400.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.001323477000028106
+        }
+      },
+      "feasible": true,
+      "objective": -27400.0,
+      "gap": 0.0,
+      "early_flows_removed": 144,
+      "original_objective": -27400.0,
+      "pipeline_seconds": 0.38449518300001273,
+      "stage": "validation",
+      "instance_id": "Mesh-validation-0",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "b2c4b1569db40eab43feb34be719e69673a664a6d0df8ad4dd1c79cd50da9c99",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 3.3320000056846766e-06,
+      "preparation_seconds": 0.027145353000037176,
+      "solve_seconds": 0.193826,
+      "nodes": 1,
+      "n_vars": 666,
+      "n_cons": 522,
+      "formulation": "arrival",
+      "lp_iterations": 113,
+      "primal_bound": -27400.0,
+      "dual_bound": -27400.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -27400.0,
+      "gap": 0.0,
+      "early_flows_removed": 144,
+      "original_objective": -27400.0,
+      "pipeline_seconds": 0.33681988199998614,
+      "stage": "validation",
+      "instance_id": "Mesh-validation-0",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "b2c4b1569db40eab43feb34be719e69673a664a6d0df8ad4dd1c79cd50da9c99",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "unseen_structure_or_semantics",
+          "unseen_structure_or_semantics"
+        ]
+      },
+      "selection_seconds": 2.648899999257992e-05,
+      "preparation_seconds": 0.042779970999959005,
+      "solve_seconds": 0.065636,
+      "nodes": 1,
+      "n_vars": 1650,
+      "n_cons": 2176,
+      "formulation": "candidate",
+      "lp_iterations": 147,
+      "primal_bound": -27400.0,
+      "dual_bound": -27400.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -27400.0,
+      "gap": 0.0,
+      "original_objective": -27400.0,
+      "pipeline_seconds": 0.16235933600000862,
+      "stage": "validation",
+      "instance_id": "Mesh-validation-0",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "b2c4b1569db40eab43feb34be719e69673a664a6d0df8ad4dd1c79cd50da9c99",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 4.5689999979003915e-06,
+      "preparation_seconds": 0.05085537700006171,
+      "solve_seconds": 0.19655399999999998,
+      "nodes": 1,
+      "n_vars": 666,
+      "n_cons": 522,
+      "formulation": "arrival",
+      "lp_iterations": 104,
+      "primal_bound": -27400.0,
+      "dual_bound": -27400.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.0013764459999947576
+        }
+      },
+      "feasible": true,
+      "objective": -27400.0,
+      "gap": 0.0,
+      "early_flows_removed": 144,
+      "original_objective": -27400.0,
+      "pipeline_seconds": 0.314082223000014,
+      "stage": "validation",
+      "instance_id": "Mesh-validation-0",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "f69a1d18adf74d91b8822394f023381e398067bbc129f67c05b0bed37f0d0b6e",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 5.903999976908381e-06,
+      "preparation_seconds": 0.18846595999991678,
+      "solve_seconds": 0.39037299999999997,
+      "nodes": 1,
+      "n_vars": 1224,
+      "n_cons": 942,
+      "formulation": "arrival",
+      "lp_iterations": 81,
+      "primal_bound": -49200.0,
+      "dual_bound": -49200.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.0023984260000133872
+        }
+      },
+      "feasible": true,
+      "objective": -49200.0,
+      "gap": 0.0,
+      "early_flows_removed": 96,
+      "original_objective": -49200.0,
+      "pipeline_seconds": 0.6411921219998931,
+      "stage": "validation",
+      "instance_id": "Mesh-validation-1",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "f69a1d18adf74d91b8822394f023381e398067bbc129f67c05b0bed37f0d0b6e",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "unseen_structure_or_semantics",
+          "unseen_structure_or_semantics"
+        ]
+      },
+      "selection_seconds": 2.8869999937342072e-05,
+      "preparation_seconds": 0.11124784499997986,
+      "solve_seconds": 0.12670299999999998,
+      "nodes": 1,
+      "n_vars": 2552,
+      "n_cons": 3150,
+      "formulation": "candidate",
+      "lp_iterations": 137,
+      "primal_bound": -49200.0,
+      "dual_bound": -49200.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -49200.0,
+      "gap": 0.0,
+      "original_objective": -49200.0,
+      "pipeline_seconds": 0.29331033200003276,
+      "stage": "validation",
+      "instance_id": "Mesh-validation-1",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "f69a1d18adf74d91b8822394f023381e398067bbc129f67c05b0bed37f0d0b6e",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 4.348000061327184e-06,
+      "preparation_seconds": 0.11098831599997538,
+      "solve_seconds": 0.387382,
+      "nodes": 1,
+      "n_vars": 1224,
+      "n_cons": 942,
+      "formulation": "arrival",
+      "lp_iterations": 107,
+      "primal_bound": -49200.0,
+      "dual_bound": -49200.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -49200.0,
+      "gap": 0.0,
+      "early_flows_removed": 96,
+      "original_objective": -49200.0,
+      "pipeline_seconds": 0.6177320000000464,
+      "stage": "validation",
+      "instance_id": "Mesh-validation-1",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "f69a1d18adf74d91b8822394f023381e398067bbc129f67c05b0bed37f0d0b6e",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 4.130999968765536e-06,
+      "preparation_seconds": 0.03457820700009506,
+      "solve_seconds": 0.39763,
+      "nodes": 1,
+      "n_vars": 1224,
+      "n_cons": 942,
+      "formulation": "arrival",
+      "lp_iterations": 120,
+      "primal_bound": -49200.0,
+      "dual_bound": -49200.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -49200.0,
+      "gap": 0.0,
+      "early_flows_removed": 96,
+      "original_objective": -49200.0,
+      "pipeline_seconds": 0.5107518860000937,
+      "stage": "validation",
+      "instance_id": "Mesh-validation-1",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "f69a1d18adf74d91b8822394f023381e398067bbc129f67c05b0bed37f0d0b6e",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "unseen_structure_or_semantics",
+          "unseen_structure_or_semantics"
+        ]
+      },
+      "selection_seconds": 2.8768999982276e-05,
+      "preparation_seconds": 0.05486635499994463,
+      "solve_seconds": 0.129105,
+      "nodes": 1,
+      "n_vars": 2552,
+      "n_cons": 3150,
+      "formulation": "candidate",
+      "lp_iterations": 152,
+      "primal_bound": -49200.0,
+      "dual_bound": -49200.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -49200.0,
+      "gap": 0.0,
+      "original_objective": -49200.0,
+      "pipeline_seconds": 0.2586354029999711,
+      "stage": "validation",
+      "instance_id": "Mesh-validation-1",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "f69a1d18adf74d91b8822394f023381e398067bbc129f67c05b0bed37f0d0b6e",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 4.662000037569669e-06,
+      "preparation_seconds": 0.09810327499997129,
+      "solve_seconds": 0.387497,
+      "nodes": 1,
+      "n_vars": 1224,
+      "n_cons": 942,
+      "formulation": "arrival",
+      "lp_iterations": 83,
+      "primal_bound": -49200.0,
+      "dual_bound": -49200.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.002221791000010853
+        }
+      },
+      "feasible": true,
+      "objective": -49200.0,
+      "gap": 0.0,
+      "early_flows_removed": 96,
+      "original_objective": -49200.0,
+      "pipeline_seconds": 0.592479045999994,
+      "stage": "validation",
+      "instance_id": "Mesh-validation-1",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "5af2d92d522a16b424d0a296bb4fdaeca878a5671e9b0249bd90f7ebb8ac42b0",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 5.2069999583181925e-06,
+      "preparation_seconds": 0.07361191699999381,
+      "solve_seconds": 0.095263,
+      "nodes": 1,
+      "n_vars": 1276,
+      "n_cons": 1348,
+      "formulation": "arrival",
+      "lp_iterations": 58,
+      "primal_bound": -52400.0,
+      "dual_bound": -52400.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.002473777000091104
+        }
+      },
+      "feasible": true,
+      "objective": -52400.0,
+      "gap": 0.0,
+      "early_flows_removed": 740,
+      "original_objective": -52400.0,
+      "pipeline_seconds": 0.23793447000002743,
+      "stage": "validation",
+      "instance_id": "Mesh-validation-2",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "5af2d92d522a16b424d0a296bb4fdaeca878a5671e9b0249bd90f7ebb8ac42b0",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "unseen_structure_or_semantics",
+          "unseen_structure_or_semantics"
+        ]
+      },
+      "selection_seconds": 2.6426999966133735e-05,
+      "preparation_seconds": 0.1087311779999709,
+      "solve_seconds": 0.048565,
+      "nodes": 1,
+      "n_vars": 3546,
+      "n_cons": 4402,
+      "formulation": "candidate",
+      "lp_iterations": 48,
+      "primal_bound": -52400.0,
+      "dual_bound": -52400.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -52400.0,
+      "gap": 0.0,
+      "original_objective": -52400.0,
+      "pipeline_seconds": 0.2573701799999526,
+      "stage": "validation",
+      "instance_id": "Mesh-validation-2",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "5af2d92d522a16b424d0a296bb4fdaeca878a5671e9b0249bd90f7ebb8ac42b0",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 4.4040000375389354e-06,
+      "preparation_seconds": 0.06074315500006833,
+      "solve_seconds": 0.08311299999999999,
+      "nodes": 1,
+      "n_vars": 1276,
+      "n_cons": 1348,
+      "formulation": "arrival",
+      "lp_iterations": 62,
+      "primal_bound": -52400.0,
+      "dual_bound": -52400.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -52400.0,
+      "gap": 0.0,
+      "early_flows_removed": 740,
+      "original_objective": -52400.0,
+      "pipeline_seconds": 0.27033634500003245,
+      "stage": "validation",
+      "instance_id": "Mesh-validation-2",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "5af2d92d522a16b424d0a296bb4fdaeca878a5671e9b0249bd90f7ebb8ac42b0",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 5.147000024408044e-06,
+      "preparation_seconds": 0.0813281339999321,
+      "solve_seconds": 0.089421,
+      "nodes": 1,
+      "n_vars": 1276,
+      "n_cons": 1348,
+      "formulation": "arrival",
+      "lp_iterations": 60,
+      "primal_bound": -52400.0,
+      "dual_bound": -52400.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.0024235340000586802
+        }
+      },
+      "feasible": true,
+      "objective": -52400.0,
+      "gap": 0.0,
+      "early_flows_removed": 740,
+      "original_objective": -52400.0,
+      "pipeline_seconds": 0.27656626099997084,
+      "stage": "validation",
+      "instance_id": "Mesh-validation-2",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "5af2d92d522a16b424d0a296bb4fdaeca878a5671e9b0249bd90f7ebb8ac42b0",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 4.699999976764957e-06,
+      "preparation_seconds": 0.04838270399989142,
+      "solve_seconds": 0.088236,
+      "nodes": 1,
+      "n_vars": 1276,
+      "n_cons": 1348,
+      "formulation": "arrival",
+      "lp_iterations": 61,
+      "primal_bound": -52400.0,
+      "dual_bound": -52400.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -52400.0,
+      "gap": 0.0,
+      "early_flows_removed": 740,
+      "original_objective": -52400.0,
+      "pipeline_seconds": 0.2740681099999165,
+      "stage": "validation",
+      "instance_id": "Mesh-validation-2",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "5af2d92d522a16b424d0a296bb4fdaeca878a5671e9b0249bd90f7ebb8ac42b0",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "unseen_structure_or_semantics",
+          "unseen_structure_or_semantics"
+        ]
+      },
+      "selection_seconds": 3.1124999964049493e-05,
+      "preparation_seconds": 0.06444554800009428,
+      "solve_seconds": 0.050572,
+      "nodes": 1,
+      "n_vars": 3546,
+      "n_cons": 4402,
+      "formulation": "candidate",
+      "lp_iterations": 45,
+      "primal_bound": -52400.0,
+      "dual_bound": -52400.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -52400.0,
+      "gap": 0.0,
+      "original_objective": -52400.0,
+      "pipeline_seconds": 0.24184727200008638,
+      "stage": "validation",
+      "instance_id": "Mesh-validation-2",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "2526b765da448cffe15fc3c072e294194457b328b037f59203fdb0052ccab741",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 4.287000024305598e-06,
+      "preparation_seconds": 0.07701942900007452,
+      "solve_seconds": 0.49319799999999997,
+      "nodes": 1,
+      "n_vars": 4188,
+      "n_cons": 4024,
+      "formulation": "arrival",
+      "lp_iterations": 143,
+      "primal_bound": -145200.0,
+      "dual_bound": -145200.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.007216878999997789
+        }
+      },
+      "feasible": true,
+      "objective": -145200.0,
+      "gap": 0.0,
+      "early_flows_removed": 740,
+      "original_objective": -145200.0,
+      "pipeline_seconds": 0.7348414389999789,
+      "stage": "validation",
+      "instance_id": "Mesh-validation-3",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "2526b765da448cffe15fc3c072e294194457b328b037f59203fdb0052ccab741",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "outside_local_feature_range",
+          "outside_training_feature_range"
+        ]
+      },
+      "selection_seconds": 6.878099998175458e-05,
+      "preparation_seconds": 0.14803284599997824,
+      "solve_seconds": 0.24184499999999998,
+      "nodes": 1,
+      "n_vars": 8294,
+      "n_cons": 9362,
+      "formulation": "candidate",
+      "lp_iterations": 116,
+      "primal_bound": -145200.0,
+      "dual_bound": -145200.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -145200.0,
+      "gap": 0.0,
+      "original_objective": -145200.0,
+      "pipeline_seconds": 0.5537728659999175,
+      "stage": "validation",
+      "instance_id": "Mesh-validation-3",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "2526b765da448cffe15fc3c072e294194457b328b037f59203fdb0052ccab741",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 5.115000021760352e-06,
+      "preparation_seconds": 0.10949657300000126,
+      "solve_seconds": 0.507869,
+      "nodes": 1,
+      "n_vars": 4188,
+      "n_cons": 4024,
+      "formulation": "arrival",
+      "lp_iterations": 152,
+      "primal_bound": -145200.0,
+      "dual_bound": -145200.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -145200.0,
+      "gap": 0.0,
+      "early_flows_removed": 740,
+      "original_objective": -145200.0,
+      "pipeline_seconds": 0.8420106840000017,
+      "stage": "validation",
+      "instance_id": "Mesh-validation-3",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "2526b765da448cffe15fc3c072e294194457b328b037f59203fdb0052ccab741",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 5.8260000059817685e-06,
+      "preparation_seconds": 0.16284311999993406,
+      "solve_seconds": 0.515384,
+      "nodes": 1,
+      "n_vars": 4188,
+      "n_cons": 4024,
+      "formulation": "arrival",
+      "lp_iterations": 141,
+      "primal_bound": -145200.0,
+      "dual_bound": -145200.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.007068161999995937
+        }
+      },
+      "feasible": true,
+      "objective": -145200.0,
+      "gap": 0.0,
+      "early_flows_removed": 740,
+      "original_objective": -145200.0,
+      "pipeline_seconds": 0.865765902000021,
+      "stage": "validation",
+      "instance_id": "Mesh-validation-3",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "2526b765da448cffe15fc3c072e294194457b328b037f59203fdb0052ccab741",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 4.225999987284013e-06,
+      "preparation_seconds": 0.10165766199997961,
+      "solve_seconds": 0.48865899999999995,
+      "nodes": 1,
+      "n_vars": 4188,
+      "n_cons": 4024,
+      "formulation": "arrival",
+      "lp_iterations": 156,
+      "primal_bound": -145200.0,
+      "dual_bound": -145200.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -145200.0,
+      "gap": 0.0,
+      "early_flows_removed": 740,
+      "original_objective": -145200.0,
+      "pipeline_seconds": 0.7703251899999941,
+      "stage": "validation",
+      "instance_id": "Mesh-validation-3",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "2526b765da448cffe15fc3c072e294194457b328b037f59203fdb0052ccab741",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "outside_local_feature_range",
+          "outside_training_feature_range"
+        ]
+      },
+      "selection_seconds": 6.0688000075970194e-05,
+      "preparation_seconds": 0.1294705929999509,
+      "solve_seconds": 0.257749,
+      "nodes": 1,
+      "n_vars": 8294,
+      "n_cons": 9362,
+      "formulation": "candidate",
+      "lp_iterations": 123,
+      "primal_bound": -145200.0,
+      "dual_bound": -145200.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -145200.0,
+      "gap": 0.0,
+      "original_objective": -145200.0,
+      "pipeline_seconds": 0.6140858029999663,
+      "stage": "validation",
+      "instance_id": "Mesh-validation-3",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "65463cfbcbbf2c97e22bd101a90fe7fef9895e1cf394cf8b52268b436a8b6702",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 5.148000013832643e-06,
+      "preparation_seconds": 0.06753559300000234,
+      "solve_seconds": 0.001937,
+      "nodes": 0,
+      "n_vars": 162,
+      "n_cons": 174,
+      "formulation": "arrival",
+      "lp_iterations": 0,
+      "primal_bound": -8000.0,
+      "dual_bound": -8000.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -8000.0,
+      "gap": 0.0,
+      "early_flows_removed": 48,
+      "original_objective": -8000.0,
+      "pipeline_seconds": 0.11845636200007448,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-0",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "65463cfbcbbf2c97e22bd101a90fe7fef9895e1cf394cf8b52268b436a8b6702",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "unseen_structure_or_semantics",
+          "unseen_structure_or_semantics"
+        ]
+      },
+      "selection_seconds": 2.729700008785585e-05,
+      "preparation_seconds": 0.06544946600001822,
+      "solve_seconds": 0.0030169999999999997,
+      "nodes": 0,
+      "n_vars": 434,
+      "n_cons": 626,
+      "formulation": "candidate",
+      "lp_iterations": 0,
+      "primal_bound": -8000.0,
+      "dual_bound": -8000.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -8000.0,
+      "gap": 0.0,
+      "original_objective": -8000.0,
+      "pipeline_seconds": 0.11976201200002379,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-0",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "65463cfbcbbf2c97e22bd101a90fe7fef9895e1cf394cf8b52268b436a8b6702",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 6.624999969062628e-06,
+      "preparation_seconds": 0.06735646699996778,
+      "solve_seconds": 0.00209,
+      "nodes": 0,
+      "n_vars": 162,
+      "n_cons": 174,
+      "formulation": "arrival",
+      "lp_iterations": 0,
+      "primal_bound": -8000.0,
+      "dual_bound": -8000.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 0,
+          "actions": 0,
+          "errors": 0,
+          "seconds": 0.0
+        }
+      },
+      "feasible": true,
+      "objective": -8000.0,
+      "gap": 0.0,
+      "early_flows_removed": 48,
+      "original_objective": -8000.0,
+      "pipeline_seconds": 0.14150056000005407,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-0",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "65463cfbcbbf2c97e22bd101a90fe7fef9895e1cf394cf8b52268b436a8b6702",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 6.373000019266328e-06,
+      "preparation_seconds": 0.029661316999977316,
+      "solve_seconds": 0.0019679999999999997,
+      "nodes": 0,
+      "n_vars": 162,
+      "n_cons": 174,
+      "formulation": "arrival",
+      "lp_iterations": 0,
+      "primal_bound": -8000.0,
+      "dual_bound": -8000.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -8000.0,
+      "gap": 0.0,
+      "early_flows_removed": 48,
+      "original_objective": -8000.0,
+      "pipeline_seconds": 0.05947922300003938,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-0",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "65463cfbcbbf2c97e22bd101a90fe7fef9895e1cf394cf8b52268b436a8b6702",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 5.486000077326025e-06,
+      "preparation_seconds": 0.03584089100002075,
+      "solve_seconds": 0.002182,
+      "nodes": 0,
+      "n_vars": 162,
+      "n_cons": 174,
+      "formulation": "arrival",
+      "lp_iterations": 0,
+      "primal_bound": -8000.0,
+      "dual_bound": -8000.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 0,
+          "actions": 0,
+          "errors": 0,
+          "seconds": 0.0
+        }
+      },
+      "feasible": true,
+      "objective": -8000.0,
+      "gap": 0.0,
+      "early_flows_removed": 48,
+      "original_objective": -8000.0,
+      "pipeline_seconds": 0.06656444700001884,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-0",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "65463cfbcbbf2c97e22bd101a90fe7fef9895e1cf394cf8b52268b436a8b6702",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "unseen_structure_or_semantics",
+          "unseen_structure_or_semantics"
+        ]
+      },
+      "selection_seconds": 2.8533999966384727e-05,
+      "preparation_seconds": 0.03312682500006758,
+      "solve_seconds": 0.003032,
+      "nodes": 0,
+      "n_vars": 434,
+      "n_cons": 626,
+      "formulation": "candidate",
+      "lp_iterations": 0,
+      "primal_bound": -8000.0,
+      "dual_bound": -8000.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -8000.0,
+      "gap": 0.0,
+      "original_objective": -8000.0,
+      "pipeline_seconds": 0.059715192999988176,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-0",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "4ac48492c999634ed0f7f5b32f5afedbc750a3c76b1aaf9f0c61c76f4bcf6f0c",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 7.1380000008502975e-06,
+      "preparation_seconds": 0.03920908099996723,
+      "solve_seconds": 0.11520999999999999,
+      "nodes": 1,
+      "n_vars": 444,
+      "n_cons": 378,
+      "formulation": "arrival",
+      "lp_iterations": 39,
+      "primal_bound": -19800.0,
+      "dual_bound": -19800.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.0020764979999512434
+        }
+      },
+      "feasible": true,
+      "objective": -19800.0,
+      "gap": 0.0,
+      "early_flows_removed": 96,
+      "original_objective": -19800.0,
+      "pipeline_seconds": 0.19671756599996115,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-1",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "4ac48492c999634ed0f7f5b32f5afedbc750a3c76b1aaf9f0c61c76f4bcf6f0c",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "outside_training_feature_range",
+          "outside_training_feature_range"
+        ]
+      },
+      "selection_seconds": 8.146400000441645e-05,
+      "preparation_seconds": 0.044770212000003085,
+      "solve_seconds": 0.040361,
+      "nodes": 1,
+      "n_vars": 1100,
+      "n_cons": 1484,
+      "formulation": "candidate",
+      "lp_iterations": 14,
+      "primal_bound": -19800.0,
+      "dual_bound": -19800.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -19800.0,
+      "gap": 0.0,
+      "original_objective": -19800.0,
+      "pipeline_seconds": 0.122588597999993,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-1",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "4ac48492c999634ed0f7f5b32f5afedbc750a3c76b1aaf9f0c61c76f4bcf6f0c",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 4.178000040155894e-06,
+      "preparation_seconds": 0.03155873800005793,
+      "solve_seconds": 0.11190599999999999,
+      "nodes": 1,
+      "n_vars": 444,
+      "n_cons": 378,
+      "formulation": "arrival",
+      "lp_iterations": 39,
+      "primal_bound": -19800.0,
+      "dual_bound": -19800.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -19800.0,
+      "gap": 0.0,
+      "early_flows_removed": 96,
+      "original_objective": -19800.0,
+      "pipeline_seconds": 0.27293488700001944,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-1",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "4ac48492c999634ed0f7f5b32f5afedbc750a3c76b1aaf9f0c61c76f4bcf6f0c",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 5.680999947799137e-06,
+      "preparation_seconds": 0.05126568100001805,
+      "solve_seconds": 0.16073099999999998,
+      "nodes": 1,
+      "n_vars": 444,
+      "n_cons": 378,
+      "formulation": "arrival",
+      "lp_iterations": 39,
+      "primal_bound": -19800.0,
+      "dual_bound": -19800.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.0009983559999682257
+        }
+      },
+      "feasible": true,
+      "objective": -19800.0,
+      "gap": 0.0,
+      "early_flows_removed": 96,
+      "original_objective": -19800.0,
+      "pipeline_seconds": 0.2522215830000505,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-1",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "4ac48492c999634ed0f7f5b32f5afedbc750a3c76b1aaf9f0c61c76f4bcf6f0c",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "outside_training_feature_range",
+          "outside_training_feature_range"
+        ]
+      },
+      "selection_seconds": 4.015599995454977e-05,
+      "preparation_seconds": 0.04463089900002615,
+      "solve_seconds": 0.039199,
+      "nodes": 1,
+      "n_vars": 1100,
+      "n_cons": 1484,
+      "formulation": "candidate",
+      "lp_iterations": 13,
+      "primal_bound": -19800.0,
+      "dual_bound": -19800.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -19800.0,
+      "gap": 0.0,
+      "original_objective": -19800.0,
+      "pipeline_seconds": 0.15083569299997635,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-1",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "4ac48492c999634ed0f7f5b32f5afedbc750a3c76b1aaf9f0c61c76f4bcf6f0c",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 5.435000048237271e-06,
+      "preparation_seconds": 0.03087976400001935,
+      "solve_seconds": 0.156018,
+      "nodes": 1,
+      "n_vars": 444,
+      "n_cons": 378,
+      "formulation": "arrival",
+      "lp_iterations": 39,
+      "primal_bound": -19800.0,
+      "dual_bound": -19800.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -19800.0,
+      "gap": 0.0,
+      "early_flows_removed": 96,
+      "original_objective": -19800.0,
+      "pipeline_seconds": 0.22679270500009352,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-1",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "526ef201023f424cdec55d3f2129ce381ab2b7bdd0aae8db53ba8ffd4e0e8b0c",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 4.760000024361943e-06,
+      "preparation_seconds": 0.03397581599995192,
+      "solve_seconds": 0.9840669999999999,
+      "nodes": 1,
+      "n_vars": 1128,
+      "n_cons": 846,
+      "formulation": "arrival",
+      "lp_iterations": 318,
+      "primal_bound": -43200.0,
+      "dual_bound": -43200.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -43200.0,
+      "gap": 0.0,
+      "early_flows_removed": 192,
+      "original_objective": -43200.0,
+      "pipeline_seconds": 1.0908258829999795,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-2",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "526ef201023f424cdec55d3f2129ce381ab2b7bdd0aae8db53ba8ffd4e0e8b0c",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 5.807999968965305e-06,
+      "preparation_seconds": 0.04742168200004926,
+      "solve_seconds": 0.864234,
+      "nodes": 1,
+      "n_vars": 1128,
+      "n_cons": 846,
+      "formulation": "arrival",
+      "lp_iterations": 190,
+      "primal_bound": -43200.0,
+      "dual_bound": -43200.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.0022589559999914854
+        }
+      },
+      "feasible": true,
+      "objective": -43200.0,
+      "gap": 0.0,
+      "early_flows_removed": 192,
+      "original_objective": -43200.0,
+      "pipeline_seconds": 0.9932065919999786,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-2",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "526ef201023f424cdec55d3f2129ce381ab2b7bdd0aae8db53ba8ffd4e0e8b0c",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "unseen_structure_or_semantics",
+          "unseen_structure_or_semantics"
+        ]
+      },
+      "selection_seconds": 3.0357000014191726e-05,
+      "preparation_seconds": 0.06106883900008597,
+      "solve_seconds": 0.16752599999999998,
+      "nodes": 1,
+      "n_vars": 2664,
+      "n_cons": 3432,
+      "formulation": "candidate",
+      "lp_iterations": 423,
+      "primal_bound": -43200.0,
+      "dual_bound": -43200.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -43200.0,
+      "gap": 0.0,
+      "original_objective": -43200.0,
+      "pipeline_seconds": 0.29129220200002237,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-2",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "526ef201023f424cdec55d3f2129ce381ab2b7bdd0aae8db53ba8ffd4e0e8b0c",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 5.249000082585553e-06,
+      "preparation_seconds": 0.03217836799990437,
+      "solve_seconds": 1.451982,
+      "nodes": 1,
+      "n_vars": 1128,
+      "n_cons": 846,
+      "formulation": "arrival",
+      "lp_iterations": 394,
+      "primal_bound": -43200.0,
+      "dual_bound": -43200.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -43200.0,
+      "gap": 0.0,
+      "early_flows_removed": 192,
+      "original_objective": -43200.0,
+      "pipeline_seconds": 1.5561440789999779,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-2",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "526ef201023f424cdec55d3f2129ce381ab2b7bdd0aae8db53ba8ffd4e0e8b0c",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 5.369000064092688e-06,
+      "preparation_seconds": 0.046336311999993995,
+      "solve_seconds": 1.177022,
+      "nodes": 1,
+      "n_vars": 1128,
+      "n_cons": 846,
+      "formulation": "arrival",
+      "lp_iterations": 276,
+      "primal_bound": -43200.0,
+      "dual_bound": -43200.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.0022488930000008622
+        }
+      },
+      "feasible": true,
+      "objective": -43200.0,
+      "gap": 0.0,
+      "early_flows_removed": 192,
+      "original_objective": -43200.0,
+      "pipeline_seconds": 1.3239256609999757,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-2",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "526ef201023f424cdec55d3f2129ce381ab2b7bdd0aae8db53ba8ffd4e0e8b0c",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "unseen_structure_or_semantics",
+          "unseen_structure_or_semantics"
+        ]
+      },
+      "selection_seconds": 2.9495000035240082e-05,
+      "preparation_seconds": 0.05776792699998623,
+      "solve_seconds": 0.125827,
+      "nodes": 1,
+      "n_vars": 2664,
+      "n_cons": 3432,
+      "formulation": "candidate",
+      "lp_iterations": 331,
+      "primal_bound": -43200.0,
+      "dual_bound": -43200.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -43200.0,
+      "gap": 0.0,
+      "original_objective": -43200.0,
+      "pipeline_seconds": 0.24857692900002348,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-2",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "b2bacd79cf082ff57fe50db45a17aea14412d6957b98fd6f79cdf3eae7a0ef42",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 4.7770000719538075e-06,
+      "preparation_seconds": 0.05364547599992875,
+      "solve_seconds": 0.129843,
+      "nodes": 1,
+      "n_vars": 1830,
+      "n_cons": 1370,
+      "formulation": "arrival",
+      "lp_iterations": 143,
+      "primal_bound": -71400.0,
+      "dual_bound": -71400.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.0034392589999470147
+        }
+      },
+      "feasible": true,
+      "objective": -71400.0,
+      "gap": 0.0,
+      "early_flows_removed": 120,
+      "original_objective": -71400.0,
+      "pipeline_seconds": 0.28596706500002256,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-3",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "b2bacd79cf082ff57fe50db45a17aea14412d6957b98fd6f79cdf3eae7a0ef42",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "unseen_structure_or_semantics",
+          "unseen_structure_or_semantics"
+        ]
+      },
+      "selection_seconds": 6.255499999952008e-05,
+      "preparation_seconds": 0.06886346099997809,
+      "solve_seconds": 0.218215,
+      "nodes": 1,
+      "n_vars": 3770,
+      "n_cons": 4610,
+      "formulation": "candidate",
+      "lp_iterations": 385,
+      "primal_bound": -71400.0,
+      "dual_bound": -71400.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -71400.0,
+      "gap": 0.0,
+      "original_objective": -71400.0,
+      "pipeline_seconds": 0.36742944100001296,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-3",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "b2bacd79cf082ff57fe50db45a17aea14412d6957b98fd6f79cdf3eae7a0ef42",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 4.230000058669248e-06,
+      "preparation_seconds": 0.06410503000006429,
+      "solve_seconds": 0.367058,
+      "nodes": 1,
+      "n_vars": 1830,
+      "n_cons": 1370,
+      "formulation": "arrival",
+      "lp_iterations": 619,
+      "primal_bound": -71400.0,
+      "dual_bound": -71400.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -71400.0,
+      "gap": 0.0,
+      "early_flows_removed": 120,
+      "original_objective": -71400.0,
+      "pipeline_seconds": 0.5404220770000165,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-3",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "b2bacd79cf082ff57fe50db45a17aea14412d6957b98fd6f79cdf3eae7a0ef42",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 4.451999984667054e-06,
+      "preparation_seconds": 0.07697543300002962,
+      "solve_seconds": 0.135093,
+      "nodes": 1,
+      "n_vars": 1830,
+      "n_cons": 1370,
+      "formulation": "arrival",
+      "lp_iterations": 170,
+      "primal_bound": -71400.0,
+      "dual_bound": -71400.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.003651805999993485
+        }
+      },
+      "feasible": true,
+      "objective": -71400.0,
+      "gap": 0.0,
+      "early_flows_removed": 120,
+      "original_objective": -71400.0,
+      "pipeline_seconds": 0.29709401100001287,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-3",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "b2bacd79cf082ff57fe50db45a17aea14412d6957b98fd6f79cdf3eae7a0ef42",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 5.021999982091074e-06,
+      "preparation_seconds": 0.07079370899998594,
+      "solve_seconds": 0.168354,
+      "nodes": 1,
+      "n_vars": 1830,
+      "n_cons": 1370,
+      "formulation": "arrival",
+      "lp_iterations": 281,
+      "primal_bound": -71400.0,
+      "dual_bound": -71400.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -71400.0,
+      "gap": 0.0,
+      "early_flows_removed": 120,
+      "original_objective": -71400.0,
+      "pipeline_seconds": 0.320689141999992,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-3",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "b2bacd79cf082ff57fe50db45a17aea14412d6957b98fd6f79cdf3eae7a0ef42",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "unseen_structure_or_semantics",
+          "unseen_structure_or_semantics"
+        ]
+      },
+      "selection_seconds": 2.77440000218121e-05,
+      "preparation_seconds": 0.09469392400001198,
+      "solve_seconds": 0.220436,
+      "nodes": 1,
+      "n_vars": 3770,
+      "n_cons": 4610,
+      "formulation": "candidate",
+      "lp_iterations": 355,
+      "primal_bound": -71400.00000000003,
+      "dual_bound": -71400.00000000003,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -71400.00000000003,
+      "gap": 0.0,
+      "original_objective": -71400.0,
+      "pipeline_seconds": 0.4160060809999777,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-3",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "401fe7eb86d71f2cda73120d1e82c3d54b6f9a246097103172b8cb871e89f054",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 4.819999958272092e-06,
+      "preparation_seconds": 0.053539673000045696,
+      "solve_seconds": 0.056532,
+      "nodes": 1,
+      "n_vars": 1052,
+      "n_cons": 1124,
+      "formulation": "arrival",
+      "lp_iterations": 53,
+      "primal_bound": -45200.0,
+      "dual_bound": -45200.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.002515511000069637
+        }
+      },
+      "feasible": true,
+      "objective": -45200.0,
+      "gap": 0.0,
+      "early_flows_removed": 740,
+      "original_objective": -45200.0,
+      "pipeline_seconds": 0.2097698790000777,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-4",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "401fe7eb86d71f2cda73120d1e82c3d54b6f9a246097103172b8cb871e89f054",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 4.458000034901488e-06,
+      "preparation_seconds": 0.061543645000028846,
+      "solve_seconds": 0.056464999999999994,
+      "nodes": 1,
+      "n_vars": 1052,
+      "n_cons": 1124,
+      "formulation": "arrival",
+      "lp_iterations": 57,
+      "primal_bound": -45200.0,
+      "dual_bound": -45200.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -45200.0,
+      "gap": 0.0,
+      "early_flows_removed": 740,
+      "original_objective": -45200.0,
+      "pipeline_seconds": 0.2115175310000268,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-4",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "401fe7eb86d71f2cda73120d1e82c3d54b6f9a246097103172b8cb871e89f054",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "unseen_structure_or_semantics",
+          "unseen_structure_or_semantics"
+        ]
+      },
+      "selection_seconds": 3.055099989524024e-05,
+      "preparation_seconds": 0.09044933699999547,
+      "solve_seconds": 0.039626,
+      "nodes": 1,
+      "n_vars": 3169,
+      "n_cons": 3969,
+      "formulation": "candidate",
+      "lp_iterations": 52,
+      "primal_bound": -45200.0,
+      "dual_bound": -45200.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -45200.0,
+      "gap": 0.0,
+      "original_objective": -45200.0,
+      "pipeline_seconds": 0.21153266199996779,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-4",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "401fe7eb86d71f2cda73120d1e82c3d54b6f9a246097103172b8cb871e89f054",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 5.89299997955095e-06,
+      "preparation_seconds": 0.04925442600006136,
+      "solve_seconds": 0.05411,
+      "nodes": 1,
+      "n_vars": 1052,
+      "n_cons": 1124,
+      "formulation": "arrival",
+      "lp_iterations": 53,
+      "primal_bound": -45200.0,
+      "dual_bound": -45200.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -45200.0,
+      "gap": 0.0,
+      "early_flows_removed": 740,
+      "original_objective": -45200.0,
+      "pipeline_seconds": 0.21175455600007353,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-4",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "401fe7eb86d71f2cda73120d1e82c3d54b6f9a246097103172b8cb871e89f054",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 4.130999968765536e-06,
+      "preparation_seconds": 0.0781095390000246,
+      "solve_seconds": 0.065813,
+      "nodes": 1,
+      "n_vars": 1052,
+      "n_cons": 1124,
+      "formulation": "arrival",
+      "lp_iterations": 51,
+      "primal_bound": -45200.0,
+      "dual_bound": -45200.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.0020596010000417664
+        }
+      },
+      "feasible": true,
+      "objective": -45200.0,
+      "gap": 0.0,
+      "early_flows_removed": 740,
+      "original_objective": -45200.0,
+      "pipeline_seconds": 0.22139166800002386,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-4",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "401fe7eb86d71f2cda73120d1e82c3d54b6f9a246097103172b8cb871e89f054",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "unseen_structure_or_semantics",
+          "unseen_structure_or_semantics"
+        ]
+      },
+      "selection_seconds": 2.8443000019251485e-05,
+      "preparation_seconds": 0.07897074000004523,
+      "solve_seconds": 0.036345999999999996,
+      "nodes": 1,
+      "n_vars": 3169,
+      "n_cons": 3969,
+      "formulation": "candidate",
+      "lp_iterations": 46,
+      "primal_bound": -45200.0,
+      "dual_bound": -45200.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -45200.0,
+      "gap": 0.0,
+      "original_objective": -45200.0,
+      "pipeline_seconds": 0.21448091100000966,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-4",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "34e840fb5523088877a3cade705ce65935cbf4b40a419690d0379afba94bc492",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 5.117000000609551e-06,
+      "preparation_seconds": 0.07183949000000212,
+      "solve_seconds": 0.293767,
+      "nodes": 1,
+      "n_vars": 3448,
+      "n_cons": 3284,
+      "formulation": "arrival",
+      "lp_iterations": 151,
+      "primal_bound": -133600.0,
+      "dual_bound": -133600.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -133600.0,
+      "gap": 0.0,
+      "early_flows_removed": 1480,
+      "original_objective": -133600.0,
+      "pipeline_seconds": 0.5642826790000299,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-5",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "34e840fb5523088877a3cade705ce65935cbf4b40a419690d0379afba94bc492",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 4.6180000481399475e-06,
+      "preparation_seconds": 0.14503949699997065,
+      "solve_seconds": 0.27175299999999997,
+      "nodes": 1,
+      "n_vars": 3448,
+      "n_cons": 3284,
+      "formulation": "arrival",
+      "lp_iterations": 128,
+      "primal_bound": -133600.0,
+      "dual_bound": -133600.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.006092535000107091
+        }
+      },
+      "feasible": true,
+      "objective": -133600.0,
+      "gap": 0.0,
+      "early_flows_removed": 1480,
+      "original_objective": -133600.0,
+      "pipeline_seconds": 0.6294361039999785,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-5",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "34e840fb5523088877a3cade705ce65935cbf4b40a419690d0379afba94bc492",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "outside_training_feature_range",
+          "outside_training_feature_range"
+        ]
+      },
+      "selection_seconds": 3.534799998305971e-05,
+      "preparation_seconds": 0.15866068700006508,
+      "solve_seconds": 0.179231,
+      "nodes": 1,
+      "n_vars": 8600,
+      "n_cons": 10200,
+      "formulation": "candidate",
+      "lp_iterations": 106,
+      "primal_bound": -133600.0,
+      "dual_bound": -133600.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -133600.0,
+      "gap": 0.0,
+      "original_objective": -133600.0,
+      "pipeline_seconds": 0.5128493400000025,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-5",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "34e840fb5523088877a3cade705ce65935cbf4b40a419690d0379afba94bc492",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "outside_training_feature_range",
+          "outside_training_feature_range"
+        ]
+      },
+      "selection_seconds": 3.543099990110932e-05,
+      "preparation_seconds": 0.14764975799994318,
+      "solve_seconds": 0.17255399999999999,
+      "nodes": 1,
+      "n_vars": 8600,
+      "n_cons": 10200,
+      "formulation": "candidate",
+      "lp_iterations": 108,
+      "primal_bound": -133600.0,
+      "dual_bound": -133600.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -133600.0,
+      "gap": 0.0,
+      "original_objective": -133600.0,
+      "pipeline_seconds": 0.5099653329999683,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-5",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "34e840fb5523088877a3cade705ce65935cbf4b40a419690d0379afba94bc492",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 4.302999968786025e-06,
+      "preparation_seconds": 0.10473563400000785,
+      "solve_seconds": 0.278479,
+      "nodes": 1,
+      "n_vars": 3448,
+      "n_cons": 3284,
+      "formulation": "arrival",
+      "lp_iterations": 125,
+      "primal_bound": -133600.0,
+      "dual_bound": -133600.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.006338645000028009
+        }
+      },
+      "feasible": true,
+      "objective": -133600.0,
+      "gap": 0.0,
+      "early_flows_removed": 1480,
+      "original_objective": -133600.0,
+      "pipeline_seconds": 0.5898564920000808,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-5",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "34e840fb5523088877a3cade705ce65935cbf4b40a419690d0379afba94bc492",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 4.426000032253796e-06,
+      "preparation_seconds": 0.07816200800004935,
+      "solve_seconds": 0.284985,
+      "nodes": 1,
+      "n_vars": 3448,
+      "n_cons": 3284,
+      "formulation": "arrival",
+      "lp_iterations": 151,
+      "primal_bound": -133600.0,
+      "dual_bound": -133600.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -133600.0,
+      "gap": 0.0,
+      "early_flows_removed": 1480,
+      "original_objective": -133600.0,
+      "pipeline_seconds": 0.5505624009999792,
+      "stage": "configuration_test",
+      "instance_id": "Mesh-configuration_test-5",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "f92dba31b3eb9d40a6c22b26c156c205594c77f685b51eee708f9a29ef8802b2",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "unseen_structure_or_semantics",
+          "unseen_structure_or_semantics"
+        ]
+      },
+      "selection_seconds": 2.849200006949104e-05,
+      "preparation_seconds": 0.07654525199995987,
+      "solve_seconds": 0.073839,
+      "nodes": 1,
+      "n_vars": 2984,
+      "n_cons": 3712,
+      "formulation": "candidate",
+      "lp_iterations": 16,
+      "primal_bound": -44400.0,
+      "dual_bound": -44400.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -44400.0,
+      "gap": 0.0,
+      "original_objective": -44400.0,
+      "pipeline_seconds": 0.26491405299998405,
+      "stage": "topology_test",
+      "instance_id": "DGX1-topology_test-0",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "f92dba31b3eb9d40a6c22b26c156c205594c77f685b51eee708f9a29ef8802b2",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 5.708999992748431e-06,
+      "preparation_seconds": 0.05750789299997905,
+      "solve_seconds": 0.07984999999999999,
+      "nodes": 1,
+      "n_vars": 1504,
+      "n_cons": 1560,
+      "formulation": "arrival",
+      "lp_iterations": 23,
+      "primal_bound": -44400.0,
+      "dual_bound": -44400.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -44400.0,
+      "gap": 0.0,
+      "early_flows_removed": 400,
+      "original_objective": -44400.0,
+      "pipeline_seconds": 0.25942679000002045,
+      "stage": "topology_test",
+      "instance_id": "DGX1-topology_test-0",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "f92dba31b3eb9d40a6c22b26c156c205594c77f685b51eee708f9a29ef8802b2",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 3.823000042757485e-06,
+      "preparation_seconds": 0.08138470999995207,
+      "solve_seconds": 0.082273,
+      "nodes": 1,
+      "n_vars": 1504,
+      "n_cons": 1560,
+      "formulation": "arrival",
+      "lp_iterations": 23,
+      "primal_bound": -44400.0,
+      "dual_bound": -44400.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.0026194079999868336
+        }
+      },
+      "feasible": true,
+      "objective": -44400.0,
+      "gap": 0.0,
+      "early_flows_removed": 400,
+      "original_objective": -44400.0,
+      "pipeline_seconds": 0.26901576900002055,
+      "stage": "topology_test",
+      "instance_id": "DGX1-topology_test-0",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "f92dba31b3eb9d40a6c22b26c156c205594c77f685b51eee708f9a29ef8802b2",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 4.149999995206599e-06,
+      "preparation_seconds": 0.07754559999989397,
+      "solve_seconds": 0.081638,
+      "nodes": 1,
+      "n_vars": 1504,
+      "n_cons": 1560,
+      "formulation": "arrival",
+      "lp_iterations": 23,
+      "primal_bound": -44400.0,
+      "dual_bound": -44400.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.002579499000034957
+        }
+      },
+      "feasible": true,
+      "objective": -44400.0,
+      "gap": 0.0,
+      "early_flows_removed": 400,
+      "original_objective": -44400.0,
+      "pipeline_seconds": 0.24692025899992132,
+      "stage": "topology_test",
+      "instance_id": "DGX1-topology_test-0",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "f92dba31b3eb9d40a6c22b26c156c205594c77f685b51eee708f9a29ef8802b2",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "unseen_structure_or_semantics",
+          "unseen_structure_or_semantics"
+        ]
+      },
+      "selection_seconds": 2.8146999966338626e-05,
+      "preparation_seconds": 0.07311733799997455,
+      "solve_seconds": 0.052301999999999994,
+      "nodes": 1,
+      "n_vars": 2984,
+      "n_cons": 3712,
+      "formulation": "candidate",
+      "lp_iterations": 16,
+      "primal_bound": -44400.0,
+      "dual_bound": -44400.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -44400.0,
+      "gap": 0.0,
+      "original_objective": -44400.0,
+      "pipeline_seconds": 0.24634832300000653,
+      "stage": "topology_test",
+      "instance_id": "DGX1-topology_test-0",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "f92dba31b3eb9d40a6c22b26c156c205594c77f685b51eee708f9a29ef8802b2",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 7.362000019384141e-06,
+      "preparation_seconds": 0.05088944500005255,
+      "solve_seconds": 0.084039,
+      "nodes": 1,
+      "n_vars": 1504,
+      "n_cons": 1560,
+      "formulation": "arrival",
+      "lp_iterations": 23,
+      "primal_bound": -44400.0,
+      "dual_bound": -44400.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -44400.0,
+      "gap": 0.0,
+      "early_flows_removed": 400,
+      "original_objective": -44400.0,
+      "pipeline_seconds": 0.22303676700005326,
+      "stage": "topology_test",
+      "instance_id": "DGX1-topology_test-0",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "7fb4be7877aafbda93bb6ebd7303c2fccac13db11d715f51cd2b85a121456101",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 4.11400003486051e-06,
+      "preparation_seconds": 0.08110221100002946,
+      "solve_seconds": 0.5460929999999999,
+      "nodes": 1,
+      "n_vars": 2880,
+      "n_cons": 2704,
+      "formulation": "arrival",
+      "lp_iterations": 191,
+      "primal_bound": -88800.0,
+      "dual_bound": -88800.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.005087359000071956
+        }
+      },
+      "feasible": true,
+      "objective": -88800.0,
+      "gap": 0.0,
+      "early_flows_removed": 1152,
+      "original_objective": -88800.0,
+      "pipeline_seconds": 0.764845193000042,
+      "stage": "topology_test",
+      "instance_id": "DGX1-topology_test-1",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "7fb4be7877aafbda93bb6ebd7303c2fccac13db11d715f51cd2b85a121456101",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "outside_local_feature_range",
+          "outside_local_feature_range"
+        ]
+      },
+      "selection_seconds": 6.71359999842025e-05,
+      "preparation_seconds": 0.1016284119999682,
+      "solve_seconds": 0.224246,
+      "nodes": 1,
+      "n_vars": 6432,
+      "n_cons": 7952,
+      "formulation": "candidate",
+      "lp_iterations": 187,
+      "primal_bound": -88800.0,
+      "dual_bound": -88800.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -88800.0,
+      "gap": 0.0,
+      "original_objective": -88800.0,
+      "pipeline_seconds": 0.48217087299997274,
+      "stage": "topology_test",
+      "instance_id": "DGX1-topology_test-1",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "7fb4be7877aafbda93bb6ebd7303c2fccac13db11d715f51cd2b85a121456101",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 5.075999979453627e-06,
+      "preparation_seconds": 0.06355905200007328,
+      "solve_seconds": 0.5286219999999999,
+      "nodes": 1,
+      "n_vars": 2880,
+      "n_cons": 2704,
+      "formulation": "arrival",
+      "lp_iterations": 192,
+      "primal_bound": -88800.0,
+      "dual_bound": -88800.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -88800.0,
+      "gap": 0.0,
+      "early_flows_removed": 1152,
+      "original_objective": -88800.0,
+      "pipeline_seconds": 0.7631261870000117,
+      "stage": "topology_test",
+      "instance_id": "DGX1-topology_test-1",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "7fb4be7877aafbda93bb6ebd7303c2fccac13db11d715f51cd2b85a121456101",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 3.7150000480323797e-06,
+      "preparation_seconds": 0.05671164599993972,
+      "solve_seconds": 0.5456099999999999,
+      "nodes": 1,
+      "n_vars": 2880,
+      "n_cons": 2704,
+      "formulation": "arrival",
+      "lp_iterations": 190,
+      "primal_bound": -88800.0,
+      "dual_bound": -88800.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.005369270000073811
+        }
+      },
+      "feasible": true,
+      "objective": -88800.0,
+      "gap": 0.0,
+      "early_flows_removed": 1152,
+      "original_objective": -88800.0,
+      "pipeline_seconds": 0.7505462249999937,
+      "stage": "topology_test",
+      "instance_id": "DGX1-topology_test-1",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "7fb4be7877aafbda93bb6ebd7303c2fccac13db11d715f51cd2b85a121456101",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 5.438000016511069e-06,
+      "preparation_seconds": 0.06250863000002482,
+      "solve_seconds": 0.539565,
+      "nodes": 1,
+      "n_vars": 2880,
+      "n_cons": 2704,
+      "formulation": "arrival",
+      "lp_iterations": 190,
+      "primal_bound": -88800.0,
+      "dual_bound": -88800.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -88800.0,
+      "gap": 0.0,
+      "early_flows_removed": 1152,
+      "original_objective": -88800.0,
+      "pipeline_seconds": 0.7602706480000734,
+      "stage": "topology_test",
+      "instance_id": "DGX1-topology_test-1",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "7fb4be7877aafbda93bb6ebd7303c2fccac13db11d715f51cd2b85a121456101",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "outside_local_feature_range",
+          "outside_local_feature_range"
+        ]
+      },
+      "selection_seconds": 7.134200006930769e-05,
+      "preparation_seconds": 0.09595106400001896,
+      "solve_seconds": 0.22638999999999998,
+      "nodes": 1,
+      "n_vars": 6432,
+      "n_cons": 7952,
+      "formulation": "candidate",
+      "lp_iterations": 285,
+      "primal_bound": -88800.0,
+      "dual_bound": -88800.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -88800.0,
+      "gap": 0.0,
+      "original_objective": -88800.0,
+      "pipeline_seconds": 0.4991564780000317,
+      "stage": "topology_test",
+      "instance_id": "DGX1-topology_test-1",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "acfa6caf69dd50e04e1ffe44f121f75554cc1be7a9b43ca891df43654238895a",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 3.859000003103574e-06,
+      "preparation_seconds": 0.15922086699993088,
+      "solve_seconds": 1.37385,
+      "nodes": 1,
+      "n_vars": 4352,
+      "n_cons": 4112,
+      "formulation": "arrival",
+      "lp_iterations": 221,
+      "primal_bound": -116000.0,
+      "dual_bound": -116000.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.008367237000015848
+        }
+      },
+      "feasible": true,
+      "objective": -116000.0,
+      "gap": 0.0,
+      "early_flows_removed": 576,
+      "original_objective": -116000.0,
+      "pipeline_seconds": 1.7142981849999614,
+      "stage": "topology_test",
+      "instance_id": "DGX1-topology_test-2",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "acfa6caf69dd50e04e1ffe44f121f75554cc1be7a9b43ca891df43654238895a",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 5.683000040335173e-06,
+      "preparation_seconds": 0.10272587500003283,
+      "solve_seconds": 1.4128859999999999,
+      "nodes": 1,
+      "n_vars": 4352,
+      "n_cons": 4112,
+      "formulation": "arrival",
+      "lp_iterations": 226,
+      "primal_bound": -116000.0,
+      "dual_bound": -116000.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -116000.0,
+      "gap": 0.0,
+      "early_flows_removed": 576,
+      "original_objective": -116000.0,
+      "pipeline_seconds": 1.6769840540000587,
+      "stage": "topology_test",
+      "instance_id": "DGX1-topology_test-2",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "acfa6caf69dd50e04e1ffe44f121f75554cc1be7a9b43ca891df43654238895a",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "outside_local_feature_range",
+          "outside_local_feature_range"
+        ]
+      },
+      "selection_seconds": 7.574200003546139e-05,
+      "preparation_seconds": 0.10663171900000634,
+      "solve_seconds": 0.388364,
+      "nodes": 1,
+      "n_vars": 7568,
+      "n_cons": 8736,
+      "formulation": "candidate",
+      "lp_iterations": 228,
+      "primal_bound": -116000.0,
+      "dual_bound": -116000.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -116000.0,
+      "gap": 0.0,
+      "original_objective": -116000.0,
+      "pipeline_seconds": 0.658711530000005,
+      "stage": "topology_test",
+      "instance_id": "DGX1-topology_test-2",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "acfa6caf69dd50e04e1ffe44f121f75554cc1be7a9b43ca891df43654238895a",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 4.891999992651108e-06,
+      "preparation_seconds": 0.16569673000003604,
+      "solve_seconds": 1.353224,
+      "nodes": 1,
+      "n_vars": 4352,
+      "n_cons": 4112,
+      "formulation": "arrival",
+      "lp_iterations": 232,
+      "primal_bound": -116000.0,
+      "dual_bound": -116000.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -116000.0,
+      "gap": 0.0,
+      "early_flows_removed": 576,
+      "original_objective": -116000.0,
+      "pipeline_seconds": 1.650835164,
+      "stage": "topology_test",
+      "instance_id": "DGX1-topology_test-2",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "acfa6caf69dd50e04e1ffe44f121f75554cc1be7a9b43ca891df43654238895a",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 4.748000037579914e-06,
+      "preparation_seconds": 0.10760158499999761,
+      "solve_seconds": 1.575087,
+      "nodes": 1,
+      "n_vars": 4352,
+      "n_cons": 4112,
+      "formulation": "arrival",
+      "lp_iterations": 232,
+      "primal_bound": -116000.0,
+      "dual_bound": -116000.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 1,
+          "actions": 1,
+          "errors": 0,
+          "seconds": 0.009652398999946854
+        }
+      },
+      "feasible": true,
+      "objective": -116000.0,
+      "gap": 0.0,
+      "early_flows_removed": 576,
+      "original_objective": -116000.0,
+      "pipeline_seconds": 1.8244873209999923,
+      "stage": "topology_test",
+      "instance_id": "DGX1-topology_test-2",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "acfa6caf69dd50e04e1ffe44f121f75554cc1be7a9b43ca891df43654238895a",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "outside_local_feature_range",
+          "outside_local_feature_range"
+        ]
+      },
+      "selection_seconds": 8.438899999418936e-05,
+      "preparation_seconds": 0.15386638699999367,
+      "solve_seconds": 0.47453599999999996,
+      "nodes": 1,
+      "n_vars": 7568,
+      "n_cons": 8736,
+      "formulation": "candidate",
+      "lp_iterations": 213,
+      "primal_bound": -116000.0,
+      "dual_bound": -116000.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -116000.0,
+      "gap": 0.0,
+      "original_objective": -116000.0,
+      "pipeline_seconds": 0.8091195839999727,
+      "stage": "topology_test",
+      "instance_id": "DGX1-topology_test-2",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "480090b41c54711d105ddae56dda59bc5baffcffb70c1aef415375eb87c7aeec",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 5.782000016552047e-06,
+      "preparation_seconds": 0.06463193299998693,
+      "solve_seconds": 0.044759,
+      "nodes": 0,
+      "n_vars": 1888,
+      "n_cons": 1944,
+      "formulation": "arrival",
+      "lp_iterations": 0,
+      "primal_bound": -56800.0,
+      "dual_bound": -56800.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 0,
+          "actions": 0,
+          "errors": 0,
+          "seconds": 0.0
+        }
+      },
+      "feasible": true,
+      "objective": -56800.0,
+      "gap": 0.0,
+      "early_flows_removed": 576,
+      "original_objective": -56800.0,
+      "pipeline_seconds": 0.2185473770000499,
+      "stage": "topology_test",
+      "instance_id": "DGX1-topology_test-3",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "480090b41c54711d105ddae56dda59bc5baffcffb70c1aef415375eb87c7aeec",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 7.749000019430241e-06,
+      "preparation_seconds": 0.061485086999937266,
+      "solve_seconds": 0.044635999999999995,
+      "nodes": 0,
+      "n_vars": 1888,
+      "n_cons": 1944,
+      "formulation": "arrival",
+      "lp_iterations": 0,
+      "primal_bound": -56800.0,
+      "dual_bound": -56800.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -56800.0,
+      "gap": 0.0,
+      "early_flows_removed": 576,
+      "original_objective": -56800.0,
+      "pipeline_seconds": 0.2525415069999326,
+      "stage": "topology_test",
+      "instance_id": "DGX1-topology_test-3",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 113,
+      "effective_topology_sha256": "480090b41c54711d105ddae56dda59bc5baffcffb70c1aef415375eb87c7aeec",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "unseen_structure_or_semantics",
+          "unseen_structure_or_semantics"
+        ]
+      },
+      "selection_seconds": 3.5339999953976076e-05,
+      "preparation_seconds": 0.07469647999994322,
+      "solve_seconds": 0.032119,
+      "nodes": 0,
+      "n_vars": 3904,
+      "n_cons": 4952,
+      "formulation": "candidate",
+      "lp_iterations": 0,
+      "primal_bound": -56800.0,
+      "dual_bound": -56800.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -56800.0,
+      "gap": 0.0,
+      "original_objective": -56800.0,
+      "pipeline_seconds": 0.18930101900002683,
+      "stage": "topology_test",
+      "instance_id": "DGX1-topology_test-3",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "480090b41c54711d105ddae56dda59bc5baffcffb70c1aef415375eb87c7aeec",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": []
+      },
+      "selection_seconds": 6.3350000800710404e-06,
+      "preparation_seconds": 0.08406127599994306,
+      "solve_seconds": 0.036657999999999996,
+      "nodes": 0,
+      "n_vars": 1888,
+      "n_cons": 1944,
+      "formulation": "arrival",
+      "lp_iterations": 0,
+      "primal_bound": -56800.0,
+      "dual_bound": -56800.0,
+      "policy_stats": {},
+      "operator_stats": {},
+      "feasible": true,
+      "objective": -56800.0,
+      "gap": 0.0,
+      "early_flows_removed": 576,
+      "original_objective": -56800.0,
+      "pipeline_seconds": 0.20662220400004117,
+      "stage": "topology_test",
+      "instance_id": "DGX1-topology_test-3",
+      "profile": "arrival",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "480090b41c54711d105ddae56dda59bc5baffcffb70c1aef415375eb87c7aeec",
+      "settings": {},
+      "policy_reason": "no_supported_region",
+      "selection": {
+        "profile": "default",
+        "settings": {},
+        "reason": "no_supported_region",
+        "region_reasons": [
+          "unseen_structure_or_semantics",
+          "unseen_structure_or_semantics"
+        ]
+      },
+      "selection_seconds": 3.2934999921963026e-05,
+      "preparation_seconds": 0.08747362599990538,
+      "solve_seconds": 0.039714,
+      "nodes": 0,
+      "n_vars": 3904,
+      "n_cons": 4952,
+      "formulation": "candidate",
+      "lp_iterations": 0,
+      "primal_bound": -56800.0,
+      "dual_bound": -56800.0,
+      "policy_stats": {},
+      "feasible": true,
+      "objective": -56800.0,
+      "gap": 0.0,
+      "original_objective": -56800.0,
+      "pipeline_seconds": 0.24277857999993557,
+      "stage": "topology_test",
+      "instance_id": "DGX1-topology_test-3",
+      "profile": "v2",
+      "time_limit": 8
+    },
+    {
+      "status": "optimal",
+      "mode": "accelerated",
+      "seed": 127,
+      "effective_topology_sha256": "480090b41c54711d105ddae56dda59bc5baffcffb70c1aef415375eb87c7aeec",
+      "settings": {},
+      "policy_reason": "offline_factorial",
+      "selection": {
+        "profile": "arrival.heur",
+        "formulation": "arrival",
+        "settings": {},
+        "operators": [
+          "heur"
+        ]
+      },
+      "selection_seconds": 5.64200001917925e-06,
+      "preparation_seconds": 0.06503041599989956,
+      "solve_seconds": 0.035296999999999995,
+      "nodes": 0,
+      "n_vars": 1888,
+      "n_cons": 1944,
+      "formulation": "arrival",
+      "lp_iterations": 0,
+      "primal_bound": -56800.0,
+      "dual_bound": -56800.0,
+      "policy_stats": {},
+      "operator_stats": {
+        "heur": {
+          "calls": 0,
+          "actions": 0,
+          "errors": 0,
+          "seconds": 0.0
+        }
+      },
+      "feasible": true,
+      "objective": -56800.0,
+      "gap": 0.0,
+      "early_flows_removed": 576,
+      "original_objective": -56800.0,
+      "pipeline_seconds": 0.19956948300000477,
+      "stage": "topology_test",
+      "instance_id": "DGX1-topology_test-3",
+      "profile": "arrival.heur",
+      "time_limit": 8
+    }
+  ],
+  "results": {
+    "train": {
+      "arrival": {
+        "cases": [
+          {
+            "id": "Mesh-train-0",
+            "base": 0.15689223250001305,
+            "seconds": 0.32133143300001166,
+            "ratio": 0.488256723082573,
+            "route": "arrival",
+            "operators": [],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 0
+          },
+          {
+            "id": "Mesh-train-1",
+            "base": 0.27896197100005793,
+            "seconds": 0.6665796929999601,
+            "ratio": 0.4184975539002425,
+            "route": "arrival",
+            "operators": [],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 0
+          },
+          {
+            "id": "Mesh-train-2",
+            "base": 0.2966584080000416,
+            "seconds": 0.3830800654999962,
+            "ratio": 0.7744031462792067,
+            "route": "arrival",
+            "operators": [],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 0
+          },
+          {
+            "id": "Mesh-train-3",
+            "base": 0.3332592515000101,
+            "seconds": 0.21011132400002452,
+            "ratio": 1.5861079981580204,
+            "route": "arrival",
+            "operators": [],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 0
+          },
+          {
+            "id": "Mesh-train-4",
+            "base": 0.18211448750003,
+            "seconds": 0.1718710860000101,
+            "ratio": 1.0595993295813544,
+            "route": "arrival",
+            "operators": [],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 0
+          },
+          {
+            "id": "Mesh-train-5",
+            "base": 0.22456616549999353,
+            "seconds": 0.20608343600002854,
+            "ratio": 1.0896856625583553,
+            "route": "arrival",
+            "operators": [],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 0
+          },
+          {
+            "id": "Mesh-train-6",
+            "base": 0.5012053009999704,
+            "seconds": 0.4566018719999647,
+            "ratio": 1.097685602568027,
+            "route": "arrival",
+            "operators": [],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 0
+          },
+          {
+            "id": "Mesh-train-7",
+            "base": 0.5983929399999965,
+            "seconds": 0.8862944995000248,
+            "ratio": 0.675162646657021,
+            "route": "arrival",
+            "operators": [],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 0
+          }
+        ],
+        "count": 8,
+        "geo": 0.8250804338834032,
+        "enabled": 0
+      },
+      "arrival.heur": {
+        "cases": [
+          {
+            "id": "Mesh-train-0",
+            "base": 0.15689223250001305,
+            "seconds": 0.21194201000002977,
+            "ratio": 0.7402601895678493,
+            "route": "arrival.heur",
+            "operators": [
+              "heur"
+            ],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 2
+          },
+          {
+            "id": "Mesh-train-1",
+            "base": 0.27896197100005793,
+            "seconds": 0.6479332065000563,
+            "ratio": 0.43054124746426886,
+            "route": "arrival.heur",
+            "operators": [
+              "heur"
+            ],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 2
+          },
+          {
+            "id": "Mesh-train-2",
+            "base": 0.2966584080000416,
+            "seconds": 0.36882642050005643,
+            "ratio": 0.8043306864997114,
+            "route": "arrival.heur",
+            "operators": [
+              "heur"
+            ],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 2
+          },
+          {
+            "id": "Mesh-train-3",
+            "base": 0.3332592515000101,
+            "seconds": 0.22264802050005983,
+            "ratio": 1.4967986274996798,
+            "route": "arrival.heur",
+            "operators": [
+              "heur"
+            ],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 2
+          },
+          {
+            "id": "Mesh-train-4",
+            "base": 0.18211448750003,
+            "seconds": 0.1665732650000109,
+            "ratio": 1.093299621040736,
+            "route": "arrival.heur",
+            "operators": [
+              "heur"
+            ],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 2
+          },
+          {
+            "id": "Mesh-train-5",
+            "base": 0.22456616549999353,
+            "seconds": 0.32289409349999687,
+            "ratio": 0.6954793228510874,
+            "route": "arrival.heur",
+            "operators": [
+              "heur"
+            ],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 0
+          },
+          {
+            "id": "Mesh-train-6",
+            "base": 0.5012053009999704,
+            "seconds": 0.49036221249997425,
+            "ratio": 1.0221124063469649,
+            "route": "arrival.heur",
+            "operators": [
+              "heur"
+            ],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 2
+          },
+          {
+            "id": "Mesh-train-7",
+            "base": 0.5983929399999965,
+            "seconds": 0.9565349455000387,
+            "ratio": 0.6255839818661098,
+            "route": "arrival.heur",
+            "operators": [
+              "heur"
+            ],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 2
+          }
+        ],
+        "count": 8,
+        "geo": 0.8106821472729988,
+        "enabled": 8
+      }
+    },
+    "validation": {
+      "arrival": {
+        "cases": [
+          {
+            "id": "Mesh-validation-0",
+            "base": 0.15423293600002808,
+            "seconds": 0.3803347484999904,
+            "ratio": 0.405518918816412,
+            "route": "arrival",
+            "operators": [],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 0
+          },
+          {
+            "id": "Mesh-validation-1",
+            "base": 0.27597286750000194,
+            "seconds": 0.56424194300007,
+            "ratio": 0.4891037806098858,
+            "route": "arrival",
+            "operators": [],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 0
+          },
+          {
+            "id": "Mesh-validation-2",
+            "base": 0.2496087260000195,
+            "seconds": 0.27220222749997447,
+            "ratio": 0.9169973673343393,
+            "route": "arrival",
+            "operators": [],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 0
+          },
+          {
+            "id": "Mesh-validation-3",
+            "base": 0.5839293344999419,
+            "seconds": 0.8061679369999979,
+            "ratio": 0.7243271627409605,
+            "route": "arrival",
+            "operators": [],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 0
+          }
+        ],
+        "count": 4,
+        "geo": 0.6024607390101722,
+        "enabled": 0
+      },
+      "arrival.heur": {
+        "cases": [
+          {
+            "id": "Mesh-validation-0",
+            "base": 0.15423293600002808,
+            "seconds": 0.34928870300001336,
+            "ratio": 0.4415629096370236,
+            "route": "arrival.heur",
+            "operators": [
+              "heur"
+            ],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 2
+          },
+          {
+            "id": "Mesh-validation-1",
+            "base": 0.27597286750000194,
+            "seconds": 0.6168355839999435,
+            "ratio": 0.4474010168324323,
+            "route": "arrival.heur",
+            "operators": [
+              "heur"
+            ],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 2
+          },
+          {
+            "id": "Mesh-validation-2",
+            "base": 0.2496087260000195,
+            "seconds": 0.25725036549999913,
+            "ratio": 0.970294932389592,
+            "route": "arrival.heur",
+            "operators": [
+              "heur"
+            ],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 2
+          },
+          {
+            "id": "Mesh-validation-3",
+            "base": 0.5839293344999419,
+            "seconds": 0.8003036705,
+            "ratio": 0.7296347074543899,
+            "route": "arrival.heur",
+            "operators": [
+              "heur"
+            ],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 2
+          }
+        ],
+        "count": 4,
+        "geo": 0.6115397624484191,
+        "enabled": 4
+      }
+    },
+    "configuration_test": {
+      "arrival": {
+        "cases": [
+          {
+            "id": "Mesh-configuration_test-0",
+            "base": 0.08973860250000598,
+            "seconds": 0.08896779250005693,
+            "ratio": 1.0086639218338318,
+            "route": "arrival",
+            "operators": [],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 0
+          },
+          {
+            "id": "Mesh-configuration_test-1",
+            "base": 0.13671214549998467,
+            "seconds": 0.24986379600005648,
+            "ratio": 0.5471466762633902,
+            "route": "arrival",
+            "operators": [],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 0
+          },
+          {
+            "id": "Mesh-configuration_test-2",
+            "base": 0.2699345655000229,
+            "seconds": 1.3234849809999787,
+            "ratio": 0.20395740743205856,
+            "route": "arrival",
+            "operators": [],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 0
+          },
+          {
+            "id": "Mesh-configuration_test-3",
+            "base": 0.39171776099999533,
+            "seconds": 0.43055560950000427,
+            "ratio": 0.9097959760758649,
+            "route": "arrival",
+            "operators": [],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 0
+          },
+          {
+            "id": "Mesh-configuration_test-4",
+            "base": 0.21300678649998872,
+            "seconds": 0.21163604350005016,
+            "ratio": 1.0064768882335406,
+            "route": "arrival",
+            "operators": [],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 0
+          },
+          {
+            "id": "Mesh-configuration_test-5",
+            "base": 0.5114073364999854,
+            "seconds": 0.5574225400000046,
+            "ratio": 0.9174500487547224,
+            "route": "arrival",
+            "operators": [],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 0
+          }
+        ],
+        "count": 6,
+        "geo": 0.6749734086275434,
+        "enabled": 0
+      },
+      "arrival.heur": {
+        "cases": [
+          {
+            "id": "Mesh-configuration_test-0",
+            "base": 0.08973860250000598,
+            "seconds": 0.10403250350003646,
+            "ratio": 0.8626015858589285,
+            "route": "arrival.heur",
+            "operators": [
+              "heur"
+            ],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 0
+          },
+          {
+            "id": "Mesh-configuration_test-1",
+            "base": 0.13671214549998467,
+            "seconds": 0.22446957450000582,
+            "ratio": 0.6090453274324763,
+            "route": "arrival.heur",
+            "operators": [
+              "heur"
+            ],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 2
+          },
+          {
+            "id": "Mesh-configuration_test-2",
+            "base": 0.2699345655000229,
+            "seconds": 1.1585661264999771,
+            "ratio": 0.23299021033481618,
+            "route": "arrival.heur",
+            "operators": [
+              "heur"
+            ],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 2
+          },
+          {
+            "id": "Mesh-configuration_test-3",
+            "base": 0.39171776099999533,
+            "seconds": 0.2915305380000177,
+            "ratio": 1.3436594453784856,
+            "route": "arrival.heur",
+            "operators": [
+              "heur"
+            ],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 2
+          },
+          {
+            "id": "Mesh-configuration_test-4",
+            "base": 0.21300678649998872,
+            "seconds": 0.21558077350005078,
+            "ratio": 0.9880602200359883,
+            "route": "arrival.heur",
+            "operators": [
+              "heur"
+            ],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 2
+          },
+          {
+            "id": "Mesh-configuration_test-5",
+            "base": 0.5114073364999854,
+            "seconds": 0.6096462980000297,
+            "ratio": 0.8388590862893429,
+            "route": "arrival.heur",
+            "operators": [
+              "heur"
+            ],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 2
+          }
+        ],
+        "count": 6,
+        "geo": 0.7173975068865986,
+        "enabled": 6
+      }
+    },
+    "topology_test": {
+      "arrival": {
+        "cases": [
+          {
+            "id": "DGX1-topology_test-0",
+            "base": 0.2556311879999953,
+            "seconds": 0.24123177850003685,
+            "ratio": 1.0596911799493955,
+            "route": "arrival",
+            "operators": [],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 0
+          },
+          {
+            "id": "DGX1-topology_test-1",
+            "base": 0.4906636755000022,
+            "seconds": 0.7616984175000425,
+            "ratio": 0.6441705328867574,
+            "route": "arrival",
+            "operators": [],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 0
+          },
+          {
+            "id": "DGX1-topology_test-2",
+            "base": 0.7339155569999889,
+            "seconds": 1.6639096090000294,
+            "ratio": 0.44107898231386194,
+            "route": "arrival",
+            "operators": [],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 0
+          },
+          {
+            "id": "DGX1-topology_test-3",
+            "base": 0.2160397994999812,
+            "seconds": 0.2295818554999869,
+            "ratio": 0.9410142584198843,
+            "route": "arrival",
+            "operators": [],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 0
+          }
+        ],
+        "count": 4,
+        "geo": 0.7295804457285835,
+        "enabled": 0
+      },
+      "arrival.heur": {
+        "cases": [
+          {
+            "id": "DGX1-topology_test-0",
+            "base": 0.2556311879999953,
+            "seconds": 0.25796801399997094,
+            "ratio": 0.990941411829546,
+            "route": "arrival.heur",
+            "operators": [
+              "heur"
+            ],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 2
+          },
+          {
+            "id": "DGX1-topology_test-1",
+            "base": 0.4906636755000022,
+            "seconds": 0.7576957090000178,
+            "ratio": 0.6475735175372238,
+            "route": "arrival.heur",
+            "operators": [
+              "heur"
+            ],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 2
+          },
+          {
+            "id": "DGX1-topology_test-2",
+            "base": 0.7339155569999889,
+            "seconds": 1.769392752999977,
+            "ratio": 0.4147838605960417,
+            "route": "arrival.heur",
+            "operators": [
+              "heur"
+            ],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 2
+          },
+          {
+            "id": "DGX1-topology_test-3",
+            "base": 0.2160397994999812,
+            "seconds": 0.20905843000002733,
+            "ratio": 1.0333943457814783,
+            "route": "arrival.heur",
+            "operators": [
+              "heur"
+            ],
+            "statuses": [
+              "optimal",
+              "optimal"
+            ],
+            "regression": false,
+            "errors": 0,
+            "effective": 0
+          }
+        ],
+        "count": 4,
+        "geo": 0.7241962091513017,
+        "enabled": 4
+      }
+    }
+  },
+  "design": {
+    "train": [
+      {
+        "id": "Mesh-train-0",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.0615,
+            "bandwidth_scale": 0.76,
+            "latency_us": 147
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 9,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        }
+      },
+      {
+        "id": "Mesh-train-1",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.0616,
+            "bandwidth_scale": 0.88,
+            "latency_us": 41
+          },
+          "InstanceParams": {
+            "num_chunks": 3,
+            "num_epochs": 10,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        }
+      },
+      {
+        "id": "Mesh-train-2",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.0617,
+            "bandwidth_scale": 1.42,
+            "latency_us": 421
+          },
+          "InstanceParams": {
+            "num_chunks": 4,
+            "num_epochs": 11,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        }
+      },
+      {
+        "id": "Mesh-train-3",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.0618,
+            "bandwidth_scale": 1.63,
+            "latency_us": 111
+          },
+          "InstanceParams": {
+            "num_chunks": 5,
+            "num_epochs": 12,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        }
+      },
+      {
+        "id": "Mesh-train-4",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.0619,
+            "bandwidth_scale": 0.93,
+            "latency_us": 208
+          },
+          "InstanceParams": {
+            "num_chunks": 1,
+            "num_epochs": 9,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        }
+      },
+      {
+        "id": "Mesh-train-5",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.062,
+            "bandwidth_scale": 1.27,
+            "latency_us": 54
+          },
+          "InstanceParams": {
+            "num_chunks": 1,
+            "num_epochs": 10,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        }
+      },
+      {
+        "id": "Mesh-train-6",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.0621,
+            "bandwidth_scale": 1.41,
+            "latency_us": 231
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 11,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        }
+      },
+      {
+        "id": "Mesh-train-7",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.0622,
+            "bandwidth_scale": 1.73,
+            "latency_us": 74
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 12,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        }
+      }
+    ],
+    "validation": [
+      {
+        "id": "Mesh-validation-0",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.0615,
+            "bandwidth_scale": 0.91,
+            "latency_us": 254
+          },
+          "InstanceParams": {
+            "num_chunks": 3,
+            "num_epochs": 10,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        }
+      },
+      {
+        "id": "Mesh-validation-1",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.0616,
+            "bandwidth_scale": 1.63,
+            "latency_us": 55
+          },
+          "InstanceParams": {
+            "num_chunks": 4,
+            "num_epochs": 11,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        }
+      },
+      {
+        "id": "Mesh-validation-2",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.0617,
+            "bandwidth_scale": 1.12,
+            "latency_us": 186
+          },
+          "InstanceParams": {
+            "num_chunks": 1,
+            "num_epochs": 10,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        }
+      },
+      {
+        "id": "Mesh-validation-3",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.0618,
+            "bandwidth_scale": 1.39,
+            "latency_us": 94
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 11,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        }
+      }
+    ],
+    "configuration_test": [
+      {
+        "id": "Mesh-configuration_test-0",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.0615,
+            "bandwidth_scale": 0.49,
+            "latency_us": 91
+          },
+          "InstanceParams": {
+            "num_chunks": 1,
+            "num_epochs": 8,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        }
+      },
+      {
+        "id": "Mesh-configuration_test-1",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.0616,
+            "bandwidth_scale": 1.22,
+            "latency_us": 524
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 10,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        }
+      },
+      {
+        "id": "Mesh-configuration_test-2",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.0617,
+            "bandwidth_scale": 0.87,
+            "latency_us": 236
+          },
+          "InstanceParams": {
+            "num_chunks": 4,
+            "num_epochs": 12,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        }
+      },
+      {
+        "id": "Mesh-configuration_test-3",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.0618,
+            "bandwidth_scale": 1.49,
+            "latency_us": 81
+          },
+          "InstanceParams": {
+            "num_chunks": 5,
+            "num_epochs": 13,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        }
+      },
+      {
+        "id": "Mesh-configuration_test-4",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.0619,
+            "bandwidth_scale": 0.82,
+            "latency_us": 146
+          },
+          "InstanceParams": {
+            "num_chunks": 1,
+            "num_epochs": 9,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        }
+      },
+      {
+        "id": "Mesh-configuration_test-5",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.062,
+            "bandwidth_scale": 1.67,
+            "latency_us": 409
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 12,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        }
+      }
+    ],
+    "topology_test": [
+      {
+        "id": "DGX1-topology_test-0",
+        "params": {
+          "TopologyParams": {
+            "name": "DGX1",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.0615,
+            "bandwidth_scale": 0.74,
+            "latency_us": 107
+          },
+          "InstanceParams": {
+            "num_chunks": 1,
+            "num_epochs": 9,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.0025
+          }
+        }
+      },
+      {
+        "id": "DGX1-topology_test-1",
+        "params": {
+          "TopologyParams": {
+            "name": "DGX1",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.0616,
+            "bandwidth_scale": 1.18,
+            "latency_us": 451
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 10,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.0025
+          }
+        }
+      },
+      {
+        "id": "DGX1-topology_test-2",
+        "params": {
+          "TopologyParams": {
+            "name": "DGX1",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.0617,
+            "bandwidth_scale": 1.52,
+            "latency_us": 164
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 11,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.0025
+          }
+        }
+      },
+      {
+        "id": "DGX1-topology_test-3",
+        "params": {
+          "TopologyParams": {
+            "name": "DGX1",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.0618,
+            "bandwidth_scale": 1.41,
+            "latency_us": 801
+          },
+          "InstanceParams": {
+            "num_chunks": 1,
+            "num_epochs": 12,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.0025
+          }
+        }
+      }
+    ]
+  },
+  "updated": "2026-12-14T03:10:05.185851+00:00",
+  "progress": {
+    "stage": "topology_test",
+    "done": 6,
+    "total": 6,
+    "item": "DGX1-topology_test-3",
+    "profile": "arrival.heur",
+    "seed": 127
+  },
+  "champion": "arrival",
+  "gates": {
+    "validation": false,
+    "configuration_test": false,
+    "topology_test": false
+  },
+  "audit": {
+    "integrity": true,
+    "eligible": false,
+    "manifest": "254d485c46da9f6004692227ac09d71456a76c80ba5e0f0644e2f7c89cfc8995",
+    "gates": {
+      "validation": false,
+      "configuration_test": false,
+      "topology_test": false
+    },
+    "experiments": 132,
+    "optimal": 132,
+    "infeasible": 0,
+    "timeouts": 0,
+    "callback_errors": 0,
+    "heur_accepted": 38
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "version": 3,
+  "claude": {
+    "timeout_seconds": 165,
+    "max_turns": 3,
+    "max_retries": 0,
+    "max_output_tokens": 2200,
+    "max_budget_usd": 2
+  },
+  "nodes": {
+    "lead": {
+      "role": "diagnostic",
+      "title": "主 Agent · 算子设计",
+      "prompt": "Direct five SCIP specialists for time-expanded AllGather. Provide a mathematical design brief, identify two complementary operator types for a joint trial. In assumptions[0] put exactly two distinct operator IDs joined by +, no spaces. No files. No measured claims."
+    },
+    "presol": {
+      "role": "diagnostic",
+      "title": "Presolver · 时域消元",
+      "features": "early lag degree capacity",
+      "choices": "flow,buffer,demand",
+      "prompt": "Prioritize provably zero binary variables before native presolve. early=epochs before earliest possible time (positive), lag=earliest time, degree=sender outdegree, capacity=max outbound capacity/slot. Choose variable families. Design a novel executable score expression and select actions from the provided DSL. Prefer complementary actions. Use at least two features. No files."
+    },
+    "prop": {
+      "role": "diagnostic",
+      "title": "Propagator · 局部推理",
+      "features": "early lag degree capacity",
+      "choices": "forward,backward,inventory",
+      "prompt": "Demand is monotone. forward: 1 propagates to later times. backward: 0 propagates to earlier times. inventory: zero local GPU buffer forces outgoing flows zero. early=remaining slots, lag=current epoch, degree=node outdegree, capacity=max outbound capacity/slot. Design a novel executable score expression and select actions from the provided DSL. Prefer complementary actions. Use at least two features. No files."
+    },
+    "sepa": {
+      "role": "diagnostic",
+      "title": "Separator · 跨时隙割",
+      "features": "violation width capacity delay early",
+      "choices": "prefix,terminal",
+      "prompt": "For GPU to GPU, prefix sum of same commodity on one link through time t <= sender buffer at t (destination receives at most once, persistent sender). Select violated prefixes and/or terminal prefix. violation=positive LP violation, width=term count, capacity=chunks/slot, delay=link travel slots, early=remaining slots. Design a novel executable score expression and select actions from the provided DSL. Prefer complementary actions. Use at least two features. No files."
+    },
+    "heur": {
+      "role": "diagnostic",
+      "title": "Primal Heuristic · 构造调度",
+      "features": "early degree capacity delay remaining fanout",
+      "choices": "direct,relay",
+      "prompt": "Schedule earliest arrivals with persistent GPU buffers and per-edge sliding window quotas. direct uses only original source, relay allows reached GPU forwards. early=remaining slots, degree=target outdegree, fanout=target unreached neighbors, remaining=unreached destinations, delay=travel slots, capacity=chunks/slot. relay includes direct. Design a novel executable score expression and select actions from the provided DSL. Prefer complementary actions. Use at least two features. No files."
+    },
+    "branch": {
+      "role": "diagnostic",
+      "title": "Branching Rule · 分支决策",
+      "features": "frac pseudo early degree capacity delay flow demand locks",
+      "choices": "flow,demand,buffer",
+      "prompt": "Rank eligible fractional LP candidates in a legal priority group. frac=min(f,1-f), pseudo=SCIP pseudocost score, early=remaining slots, degree=node outdegree, capacity=chunks/slot, delay=travel slots, flow/demand=type indicator, locks=sum of locks. Design a novel executable score expression and select actions from the provided DSL. Prefer complementary actions. Use at least two features. No files."
+    },
+    "review": {
+      "role": "verifier",
+      "title": "数学审查",
+      "prompt": "Review ONLY proposed mathematical rules and scoring priorities for controlled experimental admission. Scores never override eligibility. Check proof sketches and guards. State counterexamples for unsupported claims, approve true if valid for trial. No files. Do not require benchmark evidence for experimental admission."
+    }
+  }
+}
