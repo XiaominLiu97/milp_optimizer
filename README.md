@@ -1,17 +1,17 @@
 # TE-CCL 优化实验
 
-## 按任务查找
+[开发迭代与实验效果](DEVELOPMENT.md) 记录每轮改了什么、相对谁比较、是否保留，以及未达标的原因。以下四个目录分别收录代码入口、对照表和原始证据。
 
-| 任务 | 代码与方法 | 实验记录 |
-| --- | --- | --- |
-| 多 Agent 评测与精确重构 | [MILP Lab](claude-milp-lab/README.md) · [Studio](claude-milp-lab/docs/studio.md) | [拓扑划分](claude-milp-lab/docs/topology-split.md) |
-| v2 联合搜索 | [建模与 SCIP 策略](claude-milp-lab/docs/joint-v2.md) | [配对评测](claude-milp-lab/runs/joint/20261214-104331-872941/report.md) |
-| v3 结构算子 | [算子设计](claude-milp-lab/docs/operators-v3.md) | [算子对照](claude-milp-lab/runs/operators/20261214-105446-b9d279/report.md) |
-| v4 算子演化 | [演化流程](claude-milp-lab/docs/evolution-v4.md) | [延迟加载复核](claude-milp-lab/runs/evolution/20261214-111524-43ad8e/deferred/report.md) |
-| v5 难例优化 | [后端设计](claude-milp-lab/docs/hard-backend-v5.md) | [难例评测](claude-milp-lab/runs/hard-backend/20261214-115418-8ed14c/report.md) |
-| v6 自适应求解 | [回调与触发策略](claude-milp-lab/docs/adaptive-v6.md) | [自适应评测](claude-milp-lab/runs/adaptive/20261214-140351-9154e8/report.md) |
-| v7 联合设计 | [四组对照](claude-milp-lab/docs/codesign-v7.md) · [离线求解](claude-milp-lab/runs/codesign/20261214-143342-fb52e6/release/README.md) | [联合评测](claude-milp-lab/runs/codesign/20261214-143342-fb52e6/report.md) |
-| 学习式调度 | [ScheduleGen](teccl-schedule-gen/README.md) · [硬约束](teccl-schedule-gen/v3/README.md) · [价值网络](teccl-schedule-gen/value/README.md) · [FMIP](teccl-schedule-gen/fmip_paper/README.md) | [实验总报告](teccl-schedule-gen/TE-CCL联合决策模型_实验总报告.md) |
+| 方向 | 解决的问题与代码 | 分类结果 | 关键观察 |
+| --- | --- | --- | --- |
+| 01 · TE-CCL | [原始模型](https://github.com/XiaominLiu97/milp_optimizer/tree/778e5b2557739263a6b11f251162501775c7d4df) 与 [SCIP 求解器](https://github.com/XiaominLiu97/milp_optimizer/tree/teccl-scip) | [模型与回归](results/01-teccl/README.md) · [三种子计时](results/01-teccl/ndv2.csv) | NDv2 保持 10 个时隙，端到端耗时中位数从 31.588 降至 4.227 秒 |
+| 02 · Agent Team | [离线团队](claude-milp-lab/) 多轮设计与验证建模、参数和算子 | [逐轮报告](results/02-agent-team/README.md) · [审计表](results/02-agent-team/trials.csv) | v2 和 v4 延迟加载复核通过，v7 联合组未超过固定基线 |
+| 03 · ScheduleGen | [逐时隙决策](teccl-schedule-gen/) 生成满足容量与接收约束的动作 | [版本与规模](results/03-schedulegen/README.md) · [逐例对照](results/03-schedulegen/decisions.csv) | 4–9 卡主测中单步起排加价值搜索 96/96 最短。大规模多块仍受时间和内存限制 |
+| 04 · FMIP | [轻量版](teccl-schedule-gen/fmip_teccl/) 与 [论文配置](teccl-schedule-gen/fmip_paper/) 预测全时域变量 | [两版对照](results/04-fmip/README.md) · [配对计时](results/04-fmip/comparison.csv) | 论文配置裸预测 76/96 最短，接入 SCIP 后 95/96 最短 |
+
+TE-CCL 提供模型和约束校验。Agent Team 改进求解流程。ScheduleGen 与 FMIP 共用数据和评测接口，分别预测一个时隙和整个时域。后两条路线中的时隙数衡量排程质量，CPU 毫秒数衡量生成排程的开销。这里没有实测 GPU 通信吞吐。
+
+[技术路线图](MILP_技术路线_2026-12-09/MILP_加速技术路线_单页.pptx) · [专家轨迹与约束学习](TE-CCL调研_MILP专家轨迹与PINN式约束学习.md) · [团队演化调研](EAT-source-research.md) · [一步决策调研](MILP一步决策文献调研.md) · [新实验记录方法](DEVELOPMENT.md#update)
 
 ## 获取代码
 
