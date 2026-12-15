@@ -1,0 +1,320 @@
+{
+  "programs": {
+    "prop": "def propose(rows, rhs):\n    base = 0\n    maxabs = 0\n    n = len(rows)\n    for i in range(n):\n        r = rows[i]\n        c = r[1]\n        if r[2] == r[3]:\n            if r[2] == 1:\n                base = base + c\n        else:\n            if c < 0:\n                base = base + c\n            if c > 0:\n                if c > maxabs:\n                    maxabs = c\n            else:\n                if -c > maxabs:\n                    maxabs = -c\n    slack = rhs - base\n    if slack >= maxabs:\n        return []\n    out = []\n    for i in range(n):\n        r = rows[i]\n        if r[2] == r[3]:\n            continue\n        c = r[1]\n        if c > 0:\n            if c > slack:\n                out.append((r[0], 0))\n        else:\n            if -c > slack:\n                out.append((r[0], 1))\n    return out\n",
+    "sepa": "def propose(rows):\n    n = len(rows)\n    if n == 0:\n        return {}\n    src = rows[0][5]\n    dst = rows[0][6]\n    D = rows[0][7]\n    best = {}\n    wsum = {}\n    for i in range(n):\n        r = rows[i]\n        u = r[0]\n        v = r[1]\n        s = r[2]\n        a = r[3]\n        w = r[4]\n        if v != dst or u == dst or u == src:\n            continue\n        if s < 0 or a > D:\n            continue\n        if s > best.get(u, -1):\n            best[u] = s\n        if w > 0:\n            wsum[u] = wsum.get(u, 0) + w\n    lab = {}\n    for u in best:\n        t = best[u]\n        if t > D - 1:\n            t = D - 1\n        if t >= 0:\n            lab[u] = t\n    if len(lab) == 0 and D > 0:\n        for i in range(n):\n            r = rows[i]\n            u = r[0]\n            if u != r[1] and u != src and u != dst:\n                lab[u] = r[2]\n                break\n    out = {}\n    for k in lab:\n        out[k] = int(lab[k])\n    return out\n",
+    "branch": "def propose(rows):\n    out = {}\n    inn = {}\n    bucket = {}\n    min_s = rows[0][3]\n    max_s = rows[0][3]\n    for k, u, v, s, d, c, l, f, p, sl in rows:\n        out[u] = out.get(u, 0.0) + l\n        inn[v] = inn.get(v, 0.0) + l\n        if s < min_s:\n            min_s = s\n        if s > max_s:\n            max_s = s\n    width = (max_s - min_s) // 4 + 1\n    for k, u, v, s, d, c, l, f, p, sl in rows:\n        b = (s - min_s) // width\n        bucket[b] = bucket.get(b, 0.0) + l\n    best = rows[0][0]\n    best_score = -1.0\n    for k, u, v, s, d, c, l, f, p, sl in rows:\n        b = (s - min_s) // width\n        win = bucket.get(b, 0.0)\n        sat_u = out.get(u, 0.0) + inn.get(u, 0.0)\n        sat_v = out.get(v, 0.0) + inn.get(v, 0.0)\n        pressure = l + sat_u + sat_v + win\n        score = pressure * f * p\n        if c <= 0:\n            c = 1.0\n        if sl >= 0:\n            score = score / (sl + 1.0)\n        else:\n            score = score / (1.0 - sl)\n        score = score / c\n        if score > best_score:\n            best_score = score\n            best = k\n    return best\n",
+    "trigger": "def propose(rows):\n    r = rows[0]\n    k = r[0]\n    d = r[1]\n    lp = r[3]\n    f = r[4]\n    inc = r[5]\n    gap = r[6]\n    opp = r[7]\n    en = r[8]\n    ok = r[9]\n    cap = r[12]\n    delay = r[13]\n    lps = r[14]\n    cz = r[15]\n    prog = 0\n    if lp > 0:\n        prog = (lps * 100) // lp\n    prod = 0\n    if en > 0:\n        prod = (ok * 100) // en\n    b = 0\n    if k == 1:\n        b = 1\n        if d < 3:\n            b = b + 2\n        if inc == 0:\n            b = b + 1\n        if prog < 8:\n            b = b + 1\n        if f > 0:\n            b = b + 1\n        if prod < 20:\n            b = b - 2\n        if cz > 2:\n            b = b - 3\n    if k == 2:\n        if prog > 12 and f > 2:\n            b = 2\n        if gap < 0.05:\n            b = b + 1\n        if prod < 15:\n            b = 0\n        if cz > 1:\n            b = b - 2\n    if k == 3:\n        if d % 2 == 0 and f > 0:\n            b = 3\n        if inc == 0:\n            b = b + 1\n        if prog > 6:\n            b = b + 1\n        if cz > 3:\n            b = 0\n    if cap > delay and b > 0:\n        b = b + 1\n    if b > 8:\n        b = 8\n    if b < 0:\n        b = 0\n    return int(b)\n"
+  },
+  "feedback": {
+    "aggregate": {
+      "open": {
+        "reward": 1.60085,
+        "proofs": 3,
+        "lost": 0,
+        "rescued": 1,
+        "nodes": 347,
+        "lp": 32588,
+        "actions": {
+          "prop": [
+            228,
+            0,
+            76,
+            0
+          ],
+          "sepa": [
+            15,
+            0,
+            12,
+            0
+          ],
+          "branch": [
+            88,
+            0,
+            88,
+            0
+          ]
+        }
+      },
+      "branch": {
+        "reward": 1.11083,
+        "proofs": 2,
+        "lost": 0,
+        "rescued": 0,
+        "nodes": 120,
+        "lp": 24597,
+        "actions": {
+          "branch": [
+            78,
+            0,
+            78,
+            0
+          ]
+        }
+      },
+      "fixed": {
+        "reward": 1.0,
+        "proofs": 2,
+        "lost": 0,
+        "rescued": 0,
+        "nodes": 73,
+        "lp": 20549,
+        "actions": {}
+      },
+      "prop": {
+        "reward": 1.51567,
+        "proofs": 3,
+        "lost": 0,
+        "rescued": 1,
+        "nodes": 234,
+        "lp": 28184,
+        "actions": {
+          "prop": [
+            219,
+            8644,
+            47,
+            0
+          ]
+        }
+      },
+      "sepa": {
+        "reward": 1.01051,
+        "proofs": 2,
+        "lost": 0,
+        "rescued": 0,
+        "nodes": 640,
+        "lp": 37900,
+        "actions": {
+          "sepa": [
+            11,
+            56,
+            3,
+            0
+          ]
+        }
+      },
+      "joint": {
+        "reward": 1.09854,
+        "proofs": 2,
+        "lost": 0,
+        "rescued": 0,
+        "nodes": 480,
+        "lp": 42496,
+        "actions": {
+          "prop": [
+            219,
+            6767,
+            47,
+            0
+          ],
+          "sepa": [
+            11,
+            35,
+            6,
+            0
+          ],
+          "branch": [
+            239,
+            0,
+            239,
+            0
+          ]
+        }
+      }
+    },
+    "counts": "enabled, skipped, actions, errors. open=joint with all gates bypassed.",
+    "review": "Check zero-based columns in separator. Always destructure for u,v,send,arrival,x,src,dest,D in rows. Return labels for outgoing senders. Repeated sends at 1 and 3 from any relabeled intermediate need its cutoff >=3. Branch actions equal prior enables on successful runs: use observed evidence and depth so the policy truly alternates skip/execute on depths 0..10 with zero stale. Revisit an unproductive family after LP progress.",
+    "examples": [
+      [
+        "branch",
+        4,
+        2967,
+        "optimal",
+        2.8823,
+        5,
+        [
+          [
+            4,
+            5,
+            2967,
+            303,
+            1,
+            0.05181,
+            4,
+            0,
+            2
+          ]
+        ]
+      ],
+      [
+        "prop",
+        4,
+        3238,
+        "optimal",
+        2.8823,
+        12,
+        [
+          [
+            56,
+            1,
+            0,
+            2,
+            0,
+            1.0,
+            12,
+            22,
+            1
+          ]
+        ]
+      ],
+      [
+        "sepa",
+        4,
+        3071,
+        "optimal",
+        3.6173,
+        0,
+        [
+          [
+            4,
+            5,
+            3051,
+            262,
+            1,
+            0.05181,
+            0,
+            3,
+            0
+          ]
+        ]
+      ],
+      [
+        "sepa",
+        13,
+        8699,
+        "optimal",
+        2.4619,
+        0,
+        [
+          [
+            4,
+            6,
+            7947,
+            321,
+            1,
+            0.0021,
+            0,
+            3,
+            0
+          ]
+        ]
+      ],
+      [
+        "prop",
+        13,
+        8699,
+        "optimal",
+        2.561,
+        7,
+        [
+          [
+            5,
+            1,
+            0,
+            3,
+            0,
+            1.0,
+            7,
+            21,
+            1
+          ]
+        ]
+      ],
+      [
+        "branch",
+        11,
+        8413,
+        "optimal",
+        2.3246,
+        12,
+        [
+          [
+            10,
+            12,
+            8190,
+            263,
+            1,
+            0.0021,
+            11,
+            0,
+            2
+          ]
+        ]
+      ],
+      [
+        "branch",
+        17,
+        13217,
+        "timelimit",
+        13.0449,
+        61,
+        [
+          [
+            10,
+            36,
+            7754,
+            167,
+            1,
+            0.00188,
+            23,
+            0,
+            2
+          ]
+        ]
+      ],
+      [
+        "prop",
+        13,
+        16247,
+        "optimal",
+        4.6613,
+        28,
+        [
+          [
+            11,
+            1,
+            0,
+            53,
+            0,
+            1.0,
+            15,
+            9,
+            1
+          ]
+        ]
+      ],
+      [
+        "sepa",
+        25,
+        26130,
+        "timelimit",
+        13.0372,
+        3,
+        [
+          [
+            0,
+            1,
+            4884,
+            324,
+            1,
+            0.00565,
+            3,
+            3,
+            2
+          ]
+        ]
+      ]
+    ],
+    "schema": "op, maxDepth, LP, status, cost, actions, sampled [depth,nodes,lp,available,inc,gap,actions,stale,effort]"
+  },
+  "brief": "训练反馈显示：单独 Prop 收益最高（1.52），Branch 次之（1.11），Separator 几乎无收益（1.01）；三者联用时收益反而降至 1.10，说明触发策略重叠导致冗余。建议：1) Prop 在深度较低或 LP 界无进展时触发，减少高频 skip；2) Branch 按深度奇偶交替执行/跳过，结合证据避免 stale；3) Separator 仅在有 LP 进展后重访未产割族，并修正零基列与输出标签。保持模型与求解器设置不变。"
+}

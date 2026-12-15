@@ -1,0 +1,81 @@
+{
+  "programs": {
+    "prop": "def propose(rows, rhs):\n    total = 0\n    n = len(rows)\n    for i in range(n):\n        r = rows[i]\n        c = r[1]\n        if r[2] == r[3]:\n            if r[2] == 1:\n                total = total + c\n        else:\n            if c < 0:\n                total = total + c\n    out = []\n    for i in range(n):\n        r = rows[i]\n        if r[2] == r[3]:\n            continue\n        c = r[1]\n        if c == 0:\n            continue\n        if c > 0:\n            if total + c > rhs:\n                out.append((r[0], 0))\n        else:\n            if total - c > rhs:\n                out.append((r[0], 1))\n    return out\n",
+    "sepa": "def propose(rows):\n    n = len(rows)\n    if n == 0:\n        return {}\n    D = rows[0][7]\n    dst = rows[0][6]\n    src = rows[0][5]\n    lab = {}\n    for r in rows:\n        u = r[1]\n        v = r[2]\n        s = r[3]\n        a = r[4]\n        w = r[5]\n        d = r[6]\n        if u == v or u == src or d != dst:\n            continue\n        if a > D or s < 0:\n            continue\n        t = s + 1\n        if w >= 0 and t * w > 1:\n            t = a\n        if t <= lab.get(u, -1):\n            continue\n        if t >= D:\n            t = D - 1\n        if t > s and t >= a - 1:\n            lab[u] = t\n    if len(lab) == 0:\n        for r in rows:\n            u = r[1]\n            if u != r[2] and u != src and u != dst:\n                lab[u] = min(r[3] + 1, max(D - 1, 0))\n                break\n    out = {}\n    for k in lab:\n        out[k] = int(lab[k])\n    return out\n",
+    "branch": "def propose(rows):\n    out = {}\n    inn = {}\n    for k, u, v, t, delay, cap, load, frac, pseudo, slack in rows:\n        out[u] = out.get(u, 0.0) + load\n        inn[v] = inn.get(v, 0.0) + load\n    best = rows[0][0]\n    best_score = -1.0\n    for k, u, v, t, delay, cap, load, frac, pseudo, slack in rows:\n        pressure = load + out.get(u, 0.0) + inn.get(v, 0.0)\n        score = pressure * frac * pseudo\n        if slack >= 0:\n            score = score / (slack + 1.0)\n        else:\n            score = score / (1.0 - slack)\n        if cap <= 0:\n            cap = 1.0\n        score = score / cap\n        if score > best_score:\n            best_score = score\n            best = k\n    return best\n",
+    "trigger": "def propose(rows):\n    r = rows[0]\n    k, f, inc, gap = r[0], r[4], r[5], r[6]\n    en, ok, lp, lps, cz = r[8], r[9], r[3], r[14], r[15]\n    cap, delay = r[12], r[13]\n    prod = 0.5\n    if en > 0: prod = ok / en\n    prog = 0.0\n    if lp > 0: prog = lps / lp\n    b = 1\n    b = b + (k == 1) * ((f > 0) * 2 + (inc == 0) + (prog > 0.05))\n    b = b + (k == 2) * ((f > 2) * 2 + (gap < 0.5) + (prog > 0.1))\n    b = b + (k == 3) * ((f > 1) + (inc == 0))\n    b = b + (cap > delay)\n    if prod < 0.2: b = b - 2\n    if cz > 2: b = b - 3\n    if b > 8: b = 8\n    if b < 0: b = 0\n    return b\n"
+  },
+  "feedback": {
+    "previous_training_screen": {
+      "sepa+branch": {
+        "reward": 0.7603,
+        "nodes": 19,
+        "lp": 15104,
+        "actions": {
+          "sepa": 33,
+          "branch": 13
+        }
+      },
+      "sepa": {
+        "reward": 0.7431,
+        "nodes": 18,
+        "lp": 19580,
+        "actions": {
+          "sepa": 33
+        }
+      },
+      "branch": {
+        "reward": 0.9208,
+        "nodes": 3,
+        "lp": 8997,
+        "actions": {
+          "branch": 0
+        }
+      },
+      "prop+branch": {
+        "reward": 0.9591,
+        "nodes": 3,
+        "lp": 8997,
+        "actions": {
+          "prop": 61,
+          "branch": 0
+        }
+      },
+      "prop": {
+        "reward": 1.0421,
+        "nodes": 3,
+        "lp": 8997,
+        "actions": {
+          "prop": 61
+        }
+      },
+      "fixed": {
+        "reward": 1.0,
+        "nodes": 3,
+        "lp": 8997,
+        "actions": {}
+      },
+      "prop+sepa": {
+        "reward": 0.7394,
+        "nodes": 18,
+        "lp": 19580,
+        "actions": {
+          "prop": 61,
+          "sepa": 33
+        }
+      },
+      "prop+sepa+branch": {
+        "reward": 0.7868,
+        "nodes": 19,
+        "lp": 15104,
+        "actions": {
+          "prop": 61,
+          "sepa": 33,
+          "branch": 13
+        }
+      }
+    },
+    "goal": "New natural branch-heavy workloads. Runtime activation must exploit LP progress and avoid redundant callbacks. Never change original problem or SCIP settings."
+  },
+  "brief": "基于训练反馈，prop单独启用奖励最高（1.0421），sepa显著增加节点与LP次数并降低奖励。建议优先启用branch，并在LP进展后按条件触发prop与sepa，避免重复回调。"
+}

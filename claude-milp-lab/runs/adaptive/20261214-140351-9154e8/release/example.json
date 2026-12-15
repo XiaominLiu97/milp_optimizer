@@ -1,0 +1,38 @@
+{
+  "TopologyParams": {
+    "name": "DGX1",
+    "chassis": 1,
+    "side_length": 3,
+    "chunk_size": 0.063866,
+    "bandwidth_scale": 0.66955,
+    "latency_us": 211,
+    "link_overrides": [
+      {
+        "src": 3,
+        "dst": 1,
+        "bandwidth_GBps": 142,
+        "latency_us": 193
+      },
+      {
+        "src": 4,
+        "dst": 7,
+        "bandwidth_GBps": 38,
+        "latency_us": 193
+      },
+      {
+        "src": 7,
+        "dst": 3,
+        "bandwidth_GBps": 38,
+        "latency_us": 193
+      }
+    ]
+  },
+  "InstanceParams": {
+    "num_chunks": 2,
+    "num_epochs": 8,
+    "objective_type": 3,
+    "solution_method": 1,
+    "epoch_type": 3,
+    "epoch_duration": 0.0025
+  }
+}

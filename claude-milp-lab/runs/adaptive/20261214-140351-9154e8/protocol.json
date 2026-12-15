@@ -1,0 +1,1230 @@
+{
+  "pilot": 272,
+  "eligible": 23,
+  "splits": {
+    "train": [
+      {
+        "id": "DGX1-2-002",
+        "params": {
+          "TopologyParams": {
+            "name": "DGX1",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.06228,
+            "bandwidth_scale": 0.67735,
+            "latency_us": 195,
+            "link_overrides": [
+              {
+                "src": 4,
+                "dst": 0,
+                "bandwidth_GBps": 142,
+                "latency_us": 1144
+              },
+              {
+                "src": 5,
+                "dst": 1,
+                "bandwidth_GBps": 142,
+                "latency_us": 193
+              },
+              {
+                "src": 7,
+                "dst": 3,
+                "bandwidth_GBps": 163,
+                "latency_us": 1144
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 8,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.0025
+          }
+        },
+        "discrete": "bdbdf004ccac58c8db126b82d6eb84eadcfa221e6ffd6b0019aca35b0fb9ed98",
+        "depth": 4,
+        "nodes": 5,
+        "lp": 2547,
+        "limit": 5.6
+      },
+      {
+        "id": "DGX1-2-016",
+        "params": {
+          "TopologyParams": {
+            "name": "DGX1",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.063928,
+            "bandwidth_scale": 0.71033,
+            "latency_us": 214,
+            "link_overrides": [
+              {
+                "src": 2,
+                "dst": 0,
+                "bandwidth_GBps": 75,
+                "latency_us": 32
+              },
+              {
+                "src": 6,
+                "dst": 5,
+                "bandwidth_GBps": 75,
+                "latency_us": 1144
+              },
+              {
+                "src": 0,
+                "dst": 3,
+                "bandwidth_GBps": 142,
+                "latency_us": 1144
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 9,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.0025
+          }
+        },
+        "discrete": "6cbaed0458a2d2adcd56362dfa2e0daf61597677a67eac9c2ed404015100babe",
+        "depth": 4,
+        "nodes": 5,
+        "lp": 2892,
+        "limit": 6.2
+      },
+      {
+        "id": "DGX1-2-046",
+        "params": {
+          "TopologyParams": {
+            "name": "DGX1",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.06349,
+            "bandwidth_scale": 0.71508,
+            "latency_us": 201,
+            "link_overrides": [
+              {
+                "src": 5,
+                "dst": 1,
+                "bandwidth_GBps": 142,
+                "latency_us": 32
+              },
+              {
+                "src": 2,
+                "dst": 0,
+                "bandwidth_GBps": 55,
+                "latency_us": 32
+              },
+              {
+                "src": 1,
+                "dst": 2,
+                "bandwidth_GBps": 75,
+                "latency_us": 193
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 8,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.0025
+          }
+        },
+        "discrete": "15e94ec61a8e9856977844c4f0ad5922e4571dc7fe9f61913bbe476f2ddcef98",
+        "depth": 4,
+        "nodes": 5,
+        "lp": 2999,
+        "limit": 5.8
+      },
+      {
+        "id": "DGX1-2-028",
+        "params": {
+          "TopologyParams": {
+            "name": "DGX1",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.061446,
+            "bandwidth_scale": 0.72034,
+            "latency_us": 188,
+            "link_overrides": [
+              {
+                "src": 6,
+                "dst": 7,
+                "bandwidth_GBps": 142,
+                "latency_us": 193
+              },
+              {
+                "src": 7,
+                "dst": 6,
+                "bandwidth_GBps": 163,
+                "latency_us": 193
+              },
+              {
+                "src": 4,
+                "dst": 7,
+                "bandwidth_GBps": 142,
+                "latency_us": 1144
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 9,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.0025
+          }
+        },
+        "discrete": "ad35192a467208ee8baa43d75b222238820de3f2b921cb325205f612377e8d50",
+        "depth": 4,
+        "nodes": 5,
+        "lp": 2757,
+        "limit": 5.9
+      },
+      {
+        "id": "DGX1-2-000",
+        "params": {
+          "TopologyParams": {
+            "name": "DGX1",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.061969,
+            "bandwidth_scale": 0.64547,
+            "latency_us": 195,
+            "link_overrides": [
+              {
+                "src": 7,
+                "dst": 5,
+                "bandwidth_GBps": 55,
+                "latency_us": 32
+              },
+              {
+                "src": 6,
+                "dst": 7,
+                "bandwidth_GBps": 142,
+                "latency_us": 193
+              },
+              {
+                "src": 2,
+                "dst": 3,
+                "bandwidth_GBps": 163,
+                "latency_us": 32
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 9,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.0025
+          }
+        },
+        "discrete": "5ec6f17972fca1664e702c06c5619c27fc11df3959cd2832045078071e700ff2",
+        "depth": 4,
+        "nodes": 5,
+        "lp": 2965,
+        "limit": 4.5
+      },
+      {
+        "id": "DGX1-2-037",
+        "params": {
+          "TopologyParams": {
+            "name": "DGX1",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.062911,
+            "bandwidth_scale": 0.65819,
+            "latency_us": 211,
+            "link_overrides": [
+              {
+                "src": 0,
+                "dst": 1,
+                "bandwidth_GBps": 55,
+                "latency_us": 193
+              },
+              {
+                "src": 7,
+                "dst": 6,
+                "bandwidth_GBps": 163,
+                "latency_us": 32
+              },
+              {
+                "src": 7,
+                "dst": 5,
+                "bandwidth_GBps": 75,
+                "latency_us": 32
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 9,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.0025
+          }
+        },
+        "discrete": "21a6a814773308e056815b2b86f7fedaca4402e8544270a26c4f5ec0f1fa6e1f",
+        "depth": 4,
+        "nodes": 5,
+        "lp": 2745,
+        "limit": 5.0
+      },
+      {
+        "id": "DGX1-2-034",
+        "params": {
+          "TopologyParams": {
+            "name": "DGX1",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.061092,
+            "bandwidth_scale": 0.64454,
+            "latency_us": 197,
+            "link_overrides": [
+              {
+                "src": 4,
+                "dst": 5,
+                "bandwidth_GBps": 163,
+                "latency_us": 32
+              },
+              {
+                "src": 2,
+                "dst": 0,
+                "bandwidth_GBps": 142,
+                "latency_us": 1144
+              },
+              {
+                "src": 1,
+                "dst": 3,
+                "bandwidth_GBps": 163,
+                "latency_us": 193
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 8,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.0025
+          }
+        },
+        "discrete": "636914e3ddbe74661326f2b199c96090ebdece13df6d44c99501d7287853b56f",
+        "depth": 4,
+        "nodes": 5,
+        "lp": 2949,
+        "limit": 5.0
+      },
+      {
+        "id": "DGX1-1-022",
+        "params": {
+          "TopologyParams": {
+            "name": "DGX1",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.062364,
+            "bandwidth_scale": 0.67011,
+            "latency_us": 244,
+            "link_overrides": [
+              {
+                "src": 4,
+                "dst": 6,
+                "bandwidth_GBps": 55,
+                "latency_us": 32
+              },
+              {
+                "src": 5,
+                "dst": 7,
+                "bandwidth_GBps": 75,
+                "latency_us": 193
+              },
+              {
+                "src": 0,
+                "dst": 3,
+                "bandwidth_GBps": 75,
+                "latency_us": 193
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 9,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.0025
+          }
+        },
+        "discrete": "383fb0f13335a9443e72e8b653421c0d1d90ea0f7d2193aa4676dc426b708bab",
+        "depth": 4,
+        "nodes": 5,
+        "lp": 3071,
+        "limit": 6.1
+      },
+      {
+        "id": "Mesh-1-077",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.064089,
+            "bandwidth_scale": 1.06736,
+            "latency_us": 184,
+            "link_overrides": [
+              {
+                "src": 1,
+                "dst": 0,
+                "bandwidth_GBps": 75,
+                "latency_us": 1144
+              },
+              {
+                "src": 1,
+                "dst": 2,
+                "bandwidth_GBps": 55,
+                "latency_us": 193
+              },
+              {
+                "src": 1,
+                "dst": 3,
+                "bandwidth_GBps": 163,
+                "latency_us": 193
+              },
+              {
+                "src": 2,
+                "dst": 3,
+                "bandwidth_GBps": 38,
+                "latency_us": 193
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 6,
+            "num_epochs": 11,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "discrete": "03d59fb41fc1972d28b9d18eaf53917d48090b75a57129564b42dabd4ddd21dd",
+        "depth": 8,
+        "nodes": 12,
+        "lp": 8115,
+        "limit": 4.5
+      },
+      {
+        "id": "Mesh-1-018",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.063231,
+            "bandwidth_scale": 1.11999,
+            "latency_us": 236,
+            "link_overrides": [
+              {
+                "src": 0,
+                "dst": 1,
+                "bandwidth_GBps": 38,
+                "latency_us": 193
+              },
+              {
+                "src": 3,
+                "dst": 2,
+                "bandwidth_GBps": 55,
+                "latency_us": 1144
+              },
+              {
+                "src": 1,
+                "dst": 2,
+                "bandwidth_GBps": 142,
+                "latency_us": 193
+              },
+              {
+                "src": 3,
+                "dst": 1,
+                "bandwidth_GBps": 163,
+                "latency_us": 32
+              },
+              {
+                "src": 2,
+                "dst": 0,
+                "bandwidth_GBps": 163,
+                "latency_us": 193
+              },
+              {
+                "src": 2,
+                "dst": 1,
+                "bandwidth_GBps": 55,
+                "latency_us": 193
+              },
+              {
+                "src": 1,
+                "dst": 3,
+                "bandwidth_GBps": 75,
+                "latency_us": 32
+              },
+              {
+                "src": 2,
+                "dst": 3,
+                "bandwidth_GBps": 75,
+                "latency_us": 1144
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 6,
+            "num_epochs": 12,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "discrete": "a71f82c629ba5932c0e5a4f345fed1cb862d030be74ce5f16515207c02066f1f",
+        "depth": 7,
+        "nodes": 12,
+        "lp": 12497,
+        "limit": 6.6
+      },
+      {
+        "id": "Mesh-0-011",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.061844,
+            "bandwidth_scale": 1.13318,
+            "latency_us": 236,
+            "link_overrides": [
+              {
+                "src": 1,
+                "dst": 0,
+                "bandwidth_GBps": 75,
+                "latency_us": 32
+              },
+              {
+                "src": 0,
+                "dst": 2,
+                "bandwidth_GBps": 142,
+                "latency_us": 1144
+              },
+              {
+                "src": 2,
+                "dst": 0,
+                "bandwidth_GBps": 55,
+                "latency_us": 32
+              },
+              {
+                "src": 2,
+                "dst": 1,
+                "bandwidth_GBps": 38,
+                "latency_us": 1144
+              },
+              {
+                "src": 3,
+                "dst": 1,
+                "bandwidth_GBps": 75,
+                "latency_us": 193
+              },
+              {
+                "src": 2,
+                "dst": 3,
+                "bandwidth_GBps": 38,
+                "latency_us": 1144
+              },
+              {
+                "src": 1,
+                "dst": 3,
+                "bandwidth_GBps": 142,
+                "latency_us": 32
+              },
+              {
+                "src": 0,
+                "dst": 1,
+                "bandwidth_GBps": 55,
+                "latency_us": 32
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 6,
+            "num_epochs": 12,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "discrete": "e24464ee0b90ce601eab1797f47e5a2382e0ae5671119008a162396aa5bf885b",
+        "depth": 4,
+        "nodes": 5,
+        "lp": 5814,
+        "limit": 6.5
+      }
+    ],
+    "validation": [
+      {
+        "id": "DGX1-2-042",
+        "params": {
+          "TopologyParams": {
+            "name": "DGX1",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.063866,
+            "bandwidth_scale": 0.66955,
+            "latency_us": 211,
+            "link_overrides": [
+              {
+                "src": 3,
+                "dst": 1,
+                "bandwidth_GBps": 142,
+                "latency_us": 193
+              },
+              {
+                "src": 4,
+                "dst": 7,
+                "bandwidth_GBps": 38,
+                "latency_us": 193
+              },
+              {
+                "src": 7,
+                "dst": 3,
+                "bandwidth_GBps": 38,
+                "latency_us": 193
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 8,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.0025
+          }
+        },
+        "discrete": "82371731c810e08941eb8844e1186706375b7aaafd3a9d04f5ead7b23d9570f3",
+        "depth": 4,
+        "nodes": 5,
+        "lp": 2022,
+        "limit": 4.5
+      },
+      {
+        "id": "DGX1-2-013",
+        "params": {
+          "TopologyParams": {
+            "name": "DGX1",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.06117,
+            "bandwidth_scale": 0.66596,
+            "latency_us": 201,
+            "link_overrides": [
+              {
+                "src": 7,
+                "dst": 6,
+                "bandwidth_GBps": 55,
+                "latency_us": 193
+              },
+              {
+                "src": 3,
+                "dst": 2,
+                "bandwidth_GBps": 142,
+                "latency_us": 193
+              },
+              {
+                "src": 2,
+                "dst": 3,
+                "bandwidth_GBps": 142,
+                "latency_us": 32
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 9,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.0025
+          }
+        },
+        "discrete": "3f3362d589146fe3567a9f006cd008e6ba67ceff9b29e09215726272a3969eff",
+        "depth": 4,
+        "nodes": 5,
+        "lp": 2882,
+        "limit": 4.6
+      },
+      {
+        "id": "DGX1-2-025",
+        "params": {
+          "TopologyParams": {
+            "name": "DGX1",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.063426,
+            "bandwidth_scale": 0.67715,
+            "latency_us": 198,
+            "link_overrides": [
+              {
+                "src": 3,
+                "dst": 1,
+                "bandwidth_GBps": 142,
+                "latency_us": 32
+              },
+              {
+                "src": 7,
+                "dst": 5,
+                "bandwidth_GBps": 142,
+                "latency_us": 32
+              },
+              {
+                "src": 3,
+                "dst": 7,
+                "bandwidth_GBps": 38,
+                "latency_us": 193
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 9,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.0025
+          }
+        },
+        "discrete": "70bd499331c0bb85a266f9af4f196a7f83f9127433c90cc6bce656f690cdfc37",
+        "depth": 4,
+        "nodes": 5,
+        "lp": 4311,
+        "limit": 6.3
+      },
+      {
+        "id": "Mesh-0-014",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.061652,
+            "bandwidth_scale": 1.05237,
+            "latency_us": 37,
+            "link_overrides": [
+              {
+                "src": 2,
+                "dst": 3,
+                "bandwidth_GBps": 142,
+                "latency_us": 193
+              },
+              {
+                "src": 2,
+                "dst": 1,
+                "bandwidth_GBps": 142,
+                "latency_us": 1144
+              },
+              {
+                "src": 0,
+                "dst": 2,
+                "bandwidth_GBps": 38,
+                "latency_us": 32
+              },
+              {
+                "src": 0,
+                "dst": 1,
+                "bandwidth_GBps": 75,
+                "latency_us": 32
+              },
+              {
+                "src": 3,
+                "dst": 1,
+                "bandwidth_GBps": 55,
+                "latency_us": 32
+              },
+              {
+                "src": 1,
+                "dst": 2,
+                "bandwidth_GBps": 55,
+                "latency_us": 1144
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 7,
+            "num_epochs": 12,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "discrete": "3aa05eac03d90200d67180768020016a949c7631276ce66f203e40732ed7fa6d",
+        "depth": 5,
+        "nodes": 8,
+        "lp": 10757,
+        "limit": 6.3
+      }
+    ],
+    "test": [
+      {
+        "id": "DGX1-2-001",
+        "params": {
+          "TopologyParams": {
+            "name": "DGX1",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.061413,
+            "bandwidth_scale": 0.64419,
+            "latency_us": 202,
+            "link_overrides": [
+              {
+                "src": 5,
+                "dst": 6,
+                "bandwidth_GBps": 163,
+                "latency_us": 193
+              },
+              {
+                "src": 4,
+                "dst": 7,
+                "bandwidth_GBps": 55,
+                "latency_us": 32
+              },
+              {
+                "src": 1,
+                "dst": 2,
+                "bandwidth_GBps": 75,
+                "latency_us": 1144
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 9,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.0025
+          }
+        },
+        "discrete": "37e2fcfb3a1ec262b5fe7da97764d0ed9319e311d90939f8270ac344b5cc2fee",
+        "depth": 8,
+        "nodes": 12,
+        "lp": 6229,
+        "limit": 6.5
+      },
+      {
+        "id": "DGX1-2-009",
+        "params": {
+          "TopologyParams": {
+            "name": "DGX1",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.061593,
+            "bandwidth_scale": 0.65878,
+            "latency_us": 191,
+            "link_overrides": [
+              {
+                "src": 4,
+                "dst": 0,
+                "bandwidth_GBps": 38,
+                "latency_us": 193
+              },
+              {
+                "src": 0,
+                "dst": 4,
+                "bandwidth_GBps": 38,
+                "latency_us": 193
+              },
+              {
+                "src": 7,
+                "dst": 3,
+                "bandwidth_GBps": 75,
+                "latency_us": 1144
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 9,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.0025
+          }
+        },
+        "discrete": "c5baf83b71648d8d1b1441fed00c514d248d31bd1ac466d6b18f085ab651e393",
+        "depth": 4,
+        "nodes": 5,
+        "lp": 4461,
+        "limit": 5.9
+      },
+      {
+        "id": "DGX1-2-020",
+        "params": {
+          "TopologyParams": {
+            "name": "DGX1",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.063741,
+            "bandwidth_scale": 0.6464,
+            "latency_us": 199,
+            "link_overrides": [
+              {
+                "src": 4,
+                "dst": 5,
+                "bandwidth_GBps": 163,
+                "latency_us": 193
+              },
+              {
+                "src": 0,
+                "dst": 2,
+                "bandwidth_GBps": 142,
+                "latency_us": 1144
+              },
+              {
+                "src": 5,
+                "dst": 7,
+                "bandwidth_GBps": 142,
+                "latency_us": 1144
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 9,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.0025
+          }
+        },
+        "discrete": "b5b3c7624edf4b4096fd376e19b3e181ac6a1c74d7a1eb411c222e2bf2146b55",
+        "depth": 4,
+        "nodes": 5,
+        "lp": 3013,
+        "limit": 4.5
+      },
+      {
+        "id": "DGX1-0-079",
+        "params": {
+          "TopologyParams": {
+            "name": "DGX1",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.062187,
+            "bandwidth_scale": 0.67449,
+            "latency_us": 250,
+            "link_overrides": [
+              {
+                "src": 6,
+                "dst": 7,
+                "bandwidth_GBps": 142,
+                "latency_us": 32
+              },
+              {
+                "src": 0,
+                "dst": 4,
+                "bandwidth_GBps": 75,
+                "latency_us": 193
+              },
+              {
+                "src": 0,
+                "dst": 2,
+                "bandwidth_GBps": 163,
+                "latency_us": 193
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 9,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.0025
+          }
+        },
+        "discrete": "a2443f0e509279fef8e8de97d8269a679dc73f66848ce48148f2d6c2976b2a0d",
+        "depth": 4,
+        "nodes": 5,
+        "lp": 2895,
+        "limit": 4.5
+      },
+      {
+        "id": "DGX1-2-006",
+        "params": {
+          "TopologyParams": {
+            "name": "DGX1",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.061297,
+            "bandwidth_scale": 0.66979,
+            "latency_us": 207,
+            "link_overrides": [
+              {
+                "src": 4,
+                "dst": 7,
+                "bandwidth_GBps": 163,
+                "latency_us": 193
+              },
+              {
+                "src": 1,
+                "dst": 3,
+                "bandwidth_GBps": 142,
+                "latency_us": 193
+              },
+              {
+                "src": 7,
+                "dst": 5,
+                "bandwidth_GBps": 163,
+                "latency_us": 193
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 8,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.0025
+          }
+        },
+        "discrete": "36205e2fa870da9deb7c160086a352efe9d03e082f68e63d107affe0c84aad89",
+        "depth": 4,
+        "nodes": 5,
+        "lp": 2160,
+        "limit": 5.5
+      },
+      {
+        "id": "DGX1-2-010",
+        "params": {
+          "TopologyParams": {
+            "name": "DGX1",
+            "chassis": 1,
+            "side_length": 3,
+            "chunk_size": 0.063003,
+            "bandwidth_scale": 0.69021,
+            "latency_us": 196,
+            "link_overrides": [
+              {
+                "src": 7,
+                "dst": 6,
+                "bandwidth_GBps": 142,
+                "latency_us": 32
+              },
+              {
+                "src": 5,
+                "dst": 6,
+                "bandwidth_GBps": 38,
+                "latency_us": 1144
+              },
+              {
+                "src": 3,
+                "dst": 0,
+                "bandwidth_GBps": 38,
+                "latency_us": 32
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 2,
+            "num_epochs": 8,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.0025
+          }
+        },
+        "discrete": "955a7c1cf7f0fd010ebfb488e5bf1de9938a6f1825767350c718dc6416c9dc0e",
+        "depth": 11,
+        "nodes": 12,
+        "lp": 7345,
+        "limit": 7.0
+      },
+      {
+        "id": "Mesh-0-075",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.063472,
+            "bandwidth_scale": 1.16013,
+            "latency_us": 229,
+            "link_overrides": [
+              {
+                "src": 1,
+                "dst": 0,
+                "bandwidth_GBps": 142,
+                "latency_us": 1144
+              },
+              {
+                "src": 2,
+                "dst": 3,
+                "bandwidth_GBps": 75,
+                "latency_us": 32
+              },
+              {
+                "src": 2,
+                "dst": 0,
+                "bandwidth_GBps": 142,
+                "latency_us": 32
+              },
+              {
+                "src": 2,
+                "dst": 1,
+                "bandwidth_GBps": 38,
+                "latency_us": 32
+              },
+              {
+                "src": 0,
+                "dst": 1,
+                "bandwidth_GBps": 75,
+                "latency_us": 1144
+              },
+              {
+                "src": 3,
+                "dst": 2,
+                "bandwidth_GBps": 38,
+                "latency_us": 1144
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 6,
+            "num_epochs": 12,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "discrete": "ba6cd1db490b5f769f9afd3198303f0c37b8453a07d6bc4b3f98703cb00f270d",
+        "depth": 10,
+        "nodes": 12,
+        "lp": 8566,
+        "limit": 6.0
+      },
+      {
+        "id": "Mesh-0-086",
+        "params": {
+          "TopologyParams": {
+            "name": "Mesh",
+            "chassis": 1,
+            "side_length": 2,
+            "chunk_size": 0.064162,
+            "bandwidth_scale": 1.01676,
+            "latency_us": 31,
+            "link_overrides": [
+              {
+                "src": 2,
+                "dst": 3,
+                "bandwidth_GBps": 55,
+                "latency_us": 1144
+              },
+              {
+                "src": 3,
+                "dst": 1,
+                "bandwidth_GBps": 38,
+                "latency_us": 32
+              },
+              {
+                "src": 0,
+                "dst": 1,
+                "bandwidth_GBps": 75,
+                "latency_us": 32
+              },
+              {
+                "src": 1,
+                "dst": 3,
+                "bandwidth_GBps": 142,
+                "latency_us": 1144
+              },
+              {
+                "src": 3,
+                "dst": 2,
+                "bandwidth_GBps": 55,
+                "latency_us": 1144
+              }
+            ]
+          },
+          "InstanceParams": {
+            "num_chunks": 7,
+            "num_epochs": 12,
+            "objective_type": 3,
+            "solution_method": 1,
+            "epoch_type": 3,
+            "epoch_duration": 0.001
+          }
+        },
+        "discrete": "43e89db3cc964e7bfa4472a1f8aa0211c93dbeac26e52560bbe9246e69329de7",
+        "depth": 5,
+        "nodes": 12,
+        "lp": 9797,
+        "limit": 4.5
+      }
+    ]
+  },
+  "screen": [
+    "DGX1-1-022",
+    "Mesh-0-011",
+    "Mesh-1-077"
+  ],
+  "arms": {
+    "fixed": [],
+    "prop": [
+      "prop"
+    ],
+    "sepa": [
+      "sepa"
+    ],
+    "branch": [
+      "branch"
+    ],
+    "joint": [
+      "prop",
+      "sepa",
+      "branch"
+    ]
+  },
+  "model": "fa4498a2af59ab49bb74fa520f7192f467e05f305a8a17b426596994d4576c53",
+  "baseline": "be484946d7ac6bef2a0a0000a6463e44167339ef99b2187bac08d5a0c1bb5c9b",
+  "adapter": "5c7035de9d0e2fb6004ad2dc7f21c2a9d8a61e68d9d1d54b9534bcde4ab735a0",
+  "pilotFile": "07827d51458c63a85a38a89bfd6268513feceb7d03e0d847705e2dd9cceef143",
+  "seeds": {
+    "first": [
+      997
+    ],
+    "second": [
+      997
+    ],
+    "train": [
+      997
+    ],
+    "validation": [
+      997
+    ],
+    "test": [
+      997,
+      3527
+    ]
+  },
+  "criterion": "baseline maxDepth>0 and nodes>=2. Seed 997 is enriched. Seed 3527 is independent.",
+  "release": "Require >1.03 on validation and combined test, >1 on both test seeds and lower clustered 95% bound >1. No lost proofs, failed callbacks or feasible losses, nonzero actions and skips. No test-time reselection."
+}

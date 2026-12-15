@@ -1,0 +1,200 @@
+{
+  "id": "20261214-141534-3af404",
+  "scores": {
+    "fixed": {
+      "n": 3,
+      "reward": 1.0,
+      "solved": 2,
+      "speed": 1.0,
+      "wins": 0,
+      "proofs": 2,
+      "lost": 0,
+      "rescued": 0,
+      "nodes": 72,
+      "lp": 20484,
+      "trees": 3,
+      "operators": {},
+      "active": 0,
+      "errors": 0,
+      "depth": 13,
+      "gainedFeasible": 0,
+      "lostFeasible": 0,
+      "optimal": 2
+    },
+    "previous": {
+      "n": 3,
+      "reward": 1.450627764463416,
+      "solved": 2,
+      "speed": 1.1253619378537658,
+      "wins": 2,
+      "proofs": 3,
+      "lost": 0,
+      "rescued": 1,
+      "nodes": 357,
+      "lp": 34794,
+      "trees": 3,
+      "operators": {
+        "prop": {
+          "calls": 7286,
+          "actions": 47,
+          "events": 10334,
+          "inferences": 1051,
+          "errors": 0,
+          "rejected": 0,
+          "seconds": 0.048800157992218374,
+          "opportunities": 7286,
+          "enabled": 268,
+          "skipped": 7018,
+          "tree_enabled": 268,
+          "tree_skipped": 7013
+        },
+        "sepa": {
+          "calls": 113,
+          "actions": 0,
+          "events": 0,
+          "inferences": 0,
+          "errors": 0,
+          "rejected": 0,
+          "seconds": 0.003723471999819594,
+          "opportunities": 113,
+          "enabled": 0,
+          "skipped": 113,
+          "tree_enabled": 0,
+          "tree_skipped": 20
+        },
+        "branch": {
+          "calls": 185,
+          "actions": 82,
+          "events": 0,
+          "inferences": 82,
+          "errors": 0,
+          "rejected": 0,
+          "seconds": 0.055311331001576036,
+          "opportunities": 185,
+          "enabled": 82,
+          "skipped": 103,
+          "tree_enabled": 79,
+          "tree_skipped": 103
+        }
+      },
+      "active": 3,
+      "errors": 0,
+      "depth": 14,
+      "gainedFeasible": 0,
+      "lostFeasible": 0,
+      "optimal": 3
+    },
+    "repaired": {
+      "n": 3,
+      "reward": 1.1767245594642173,
+      "solved": 2,
+      "speed": 1.2769761473472752,
+      "wins": 2,
+      "proofs": 2,
+      "lost": 0,
+      "rescued": 0,
+      "nodes": 764,
+      "lp": 47319,
+      "trees": 3,
+      "operators": {
+        "prop": {
+          "calls": 8469,
+          "actions": 42,
+          "events": 9986,
+          "inferences": 1289,
+          "errors": 0,
+          "rejected": 0,
+          "seconds": 0.06256781601132388,
+          "opportunities": 8469,
+          "enabled": 174,
+          "skipped": 8295,
+          "tree_enabled": 173,
+          "tree_skipped": 8295
+        },
+        "sepa": {
+          "calls": 125,
+          "actions": 13,
+          "events": 0,
+          "inferences": 105,
+          "errors": 0,
+          "rejected": 0,
+          "seconds": 0.015791825000178505,
+          "opportunities": 25,
+          "enabled": 12,
+          "skipped": 13,
+          "tree_enabled": 0,
+          "tree_skipped": 2
+        },
+        "branch": {
+          "calls": 205,
+          "actions": 3,
+          "events": 0,
+          "inferences": 3,
+          "errors": 0,
+          "rejected": 0,
+          "seconds": 0.017412557998568445,
+          "opportunities": 205,
+          "enabled": 3,
+          "skipped": 202,
+          "tree_enabled": 0,
+          "tree_skipped": 202
+        }
+      },
+      "active": 3,
+      "errors": 0,
+      "depth": 20,
+      "gainedFeasible": 0,
+      "lostFeasible": 0,
+      "optimal": 2
+    }
+  },
+  "source": "def propose(rows):\n    r = rows[0]\n    k = r[0]; d = r[1]; lp = r[3]; f = r[4]\n    inc = r[5]; en = r[8]; ok = r[9]; cap = r[12]\n    delay = r[13]; lps = r[14]; cz = r[15]\n    b = 0\n    if k == 1:\n        b = 1\n        if d < 3: b += 2\n        if inc == 0: b += 2\n        if f > 0: b += 1\n        if lps * 20 > lp: b += 1\n        if en > 0 and ok * 2 < en: b -= 2\n        if cz > 2: b -= 2\n    if k == 2:\n        if en == 0: b = 1\n        if d % 2 == 0: b += 1\n        if lps * 10 > lp: b += 2\n        if f > 2: b += 1\n        if en > 0 and ok == 0 and cz > 1: b = 0\n        if b > 4: b = 4\n    if k == 3:\n        if d % 2 == 1: b = 0\n        else: b = 2\n        if f > 0: b += 2\n        if inc == 0: b += 1\n        if lps * 15 > lp: b += 1\n        if en > 0 and ok == en and cz == 0: b = 0\n        if cz > 3: b = 0\n    if cap > delay and b > 0: b += 1\n    if b > 8: b = 8\n    if b < 0: b = 0\n    return int(b)\n",
+  "evidence": "d9ea486f654fc660f7a30eb21f86e90c60ebd246a88fa05927554faf2ce90e2b",
+  "events": [
+    {
+      "time": "2026-12-14T06:15:34.354550+00:00",
+      "stage": "准备数据",
+      "detail": "runs/adaptive-coldstart/20261214-141534-3af404"
+    },
+    {
+      "time": "2026-12-14T06:15:34.383193+00:00",
+      "stage": "冷启动修复 · 自适应触发策略",
+      "detail": "Claude Code · 开始"
+    },
+    {
+      "time": "2026-12-14T06:16:56.592198+00:00",
+      "stage": "冷启动修复 · 自适应触发策略",
+      "detail": "approved"
+    },
+    {
+      "time": "2026-12-14T06:16:56.617921+00:00",
+      "stage": "冷启动修复 · 数学复核",
+      "detail": "Claude Code · 开始"
+    },
+    {
+      "time": "2026-12-14T06:17:14.129047+00:00",
+      "stage": "冷启动修复 · 数学复核",
+      "detail": "approved"
+    },
+    {
+      "time": "2026-12-14T06:17:14.145468+00:00",
+      "stage": "冷启动策略",
+      "detail": "通过独立复核，仅在筛选训练样本上复测"
+    },
+    {
+      "time": "2026-12-14T06:20:15.171559+00:00",
+      "stage": "repair",
+      "detail": "9 次串行求解"
+    },
+    {
+      "time": "2026-12-14T06:20:50.483037+00:00",
+      "stage": "repair",
+      "detail": "完成"
+    },
+    {
+      "time": "2026-12-14T06:20:50.502113+00:00",
+      "stage": "训练复测",
+      "detail": "完成，不参与验证、测试或发布"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "generation": "second",
+  "arm": "prop",
+  "nominees": {
+    "fixed": [
+      "first",
+      "fixed"
+    ],
+    "first": [
+      "first",
+      "prop"
+    ],
+    "second": [
+      "second",
+      "prop"
+    ]
+  },
+  "protocol": "ca35971bd3c951f1abc7009404a7d506183ee87ebc1091c1023f2c5ff6cbd0b5",
+  "time": "2026-12-14T06:16:32.177996+00:00",
+  "manifest": "ba337e8bf2394cf57c4d0aedeeb4010638617782829eba244396dee119054180"
+}

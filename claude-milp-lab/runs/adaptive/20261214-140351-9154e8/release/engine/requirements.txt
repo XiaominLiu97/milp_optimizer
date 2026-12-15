@@ -1,0 +1,2 @@
+pyscipopt==6.3.0
+jsonschema>=4

@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "promote": false,
+  "rows": 120,
+  "unique": 23,
+  "timeouts": 13,
+  "verified": 117,
+  "proven": 107,
+  "errors": 0,
+  "manifest": "ba337e8bf2394cf57c4d0aedeeb4010638617782829eba244396dee119054180",
+  "evidence": "4e1363e60ec9808c391999e60cdb1bf44b71809ed66daf64d2f2270489d9e354",
+  "model": "fa4498a2af59ab49bb74fa520f7192f467e05f305a8a17b426596994d4576c53",
+  "freeze": "a73c20ba10d561bdd841985a8fd7ed7f942ef79d4e73dcd087007959e35996b5",
+  "ci": [
+    0.9786843349973932,
+    1.1774870264693504
+  ],
+  "vsOpenCI": [
+    0.9670185027153165,
+    1.0660806206586115
+  ],
+  "vsOpen": 1.0150208719589051,
+  "arm": "prop",
+  "generation": "second",
+  "operators": [
+    "prop"
+  ],
+  "shapes": [
+    [
+      "DGX1",
+      2,
+      8
+    ],
+    [
+      "DGX1",
+      2,
+      9
+    ],
+    [
+      "Mesh",
+      6,
+      12
+    ],
+    [
+      "Mesh",
+      7,
+      12
+    ]
+  ]
+}
