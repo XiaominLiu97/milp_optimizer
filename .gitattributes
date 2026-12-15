@@ -10,3 +10,6 @@ claude-milp-lab/releases/** -text
 claude-milp-lab/milp_lab/skill_packages/** -text
 teccl-schedule-gen/data/** -text
 teccl-schedule-gen/stress_data/** -text
+teccl-schedule-gen/stress32/** -text
+teccl-schedule-gen/v2/extra/** -text
+results/**/*.csv text eol=lf

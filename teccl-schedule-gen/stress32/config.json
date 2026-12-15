@@ -1,0 +1,7 @@
+{
+  "out": "stress32",
+  "seed": 2026,
+  "count": 32,
+  "seconds": 2,
+  "reuse": "stress_final"
+}
