@@ -1,0 +1,419 @@
+{
+  "all": {
+    "methods": {
+      "gen": {
+        "n": 96,
+        "completed": 96,
+        "optimal": 96,
+        "sum_slots": 565,
+        "med_all": 5.93838549997372,
+        "med_ok": 5.93838549997372,
+        "statuses": {}
+      },
+      "fmip_ps": {
+        "n": 96,
+        "completed": 94,
+        "optimal": 94,
+        "sum_slots": 541,
+        "med_all": 59.99394650000056,
+        "med_ok": 59.584189999995374,
+        "statuses": {
+          "raw": 31,
+          "optimal": 63,
+          "timelimit": 2
+        }
+      },
+      "compact": {
+        "n": 96,
+        "completed": 94,
+        "optimal": 94,
+        "sum_slots": 545,
+        "med_all": 34.089743000009776,
+        "med_ok": 32.72758150001209,
+        "statuses": {
+          "optimal": 94,
+          "timelimit": 2
+        }
+      },
+      "raw": {
+        "n": 96,
+        "completed": 38,
+        "optimal": 34,
+        "sum_slots": 153,
+        "med_all": 66.50025700000128,
+        "med_ok": 13.748220000010747,
+        "statuses": {
+          "raw": 38,
+          "invalid": 58
+        }
+      },
+      "unguided": {
+        "n": 96,
+        "completed": 32,
+        "optimal": 32,
+        "sum_slots": 114,
+        "med_all": 55.48378250000496,
+        "med_ok": 11.514116499995453,
+        "statuses": {
+          "raw": 32,
+          "invalid": 64
+        }
+      }
+    },
+    "paired": {
+      "fmip_ps_gen": {
+        "n": 94,
+        "a_ms": 59.584189999995374,
+        "b_ms": 5.852173999983279,
+        "a_over_b": 9.473162298949148,
+        "b_faster": 94,
+        "b_saved_ms": 51.49604949998832,
+        "b_slots_saved": 0
+      },
+      "compact_gen": {
+        "n": 94,
+        "a_ms": 32.72758150001209,
+        "b_ms": 5.852173999983279,
+        "a_over_b": 5.268269495182493,
+        "b_faster": 82,
+        "b_saved_ms": 26.28458800000999,
+        "b_slots_saved": 0
+      },
+      "raw_gen": {
+        "n": 38,
+        "a_ms": 13.748220000010747,
+        "b_ms": 3.558424000004834,
+        "a_over_b": 4.257754469167026,
+        "b_faster": 38,
+        "b_saved_ms": 10.412639000023205,
+        "b_slots_saved": 4
+      },
+      "unguided_gen": {
+        "n": 32,
+        "a_ms": 11.514116499995453,
+        "b_ms": 3.384742999983814,
+        "a_over_b": 3.4518492285262017,
+        "b_faster": 32,
+        "b_saved_ms": 7.96374749999984,
+        "b_slots_saved": 0
+      },
+      "fmip_ps_compact": {
+        "n": 93,
+        "a_ms": 59.252111999995805,
+        "b_ms": 31.608432000012954,
+        "a_over_b": 1.6098188390298218,
+        "b_faster": 92,
+        "b_saved_ms": 23.597949999981438,
+        "b_slots_saved": 0
+      }
+    }
+  },
+  "test": {
+    "methods": {
+      "gen": {
+        "n": 60,
+        "completed": 60,
+        "optimal": 60,
+        "sum_slots": 309,
+        "med_all": 4.489431999999738,
+        "med_ok": 4.489431999999738,
+        "statuses": {}
+      },
+      "fmip_ps": {
+        "n": 60,
+        "completed": 60,
+        "optimal": 60,
+        "sum_slots": 309,
+        "med_all": 25.158946500013712,
+        "med_ok": 25.158946500013712,
+        "statuses": {
+          "raw": 29,
+          "optimal": 31
+        }
+      },
+      "compact": {
+        "n": 60,
+        "completed": 60,
+        "optimal": 60,
+        "sum_slots": 309,
+        "med_all": 11.501978499993015,
+        "med_ok": 11.501978499993015,
+        "statuses": {
+          "optimal": 60
+        }
+      },
+      "raw": {
+        "n": 60,
+        "completed": 35,
+        "optimal": 32,
+        "sum_slots": 145,
+        "med_all": 31.86667749999117,
+        "med_ok": 13.86821900001678,
+        "statuses": {
+          "raw": 35,
+          "invalid": 25
+        }
+      },
+      "unguided": {
+        "n": 60,
+        "completed": 30,
+        "optimal": 30,
+        "sum_slots": 110,
+        "med_all": 31.74392450000596,
+        "med_ok": 11.514116499995453,
+        "statuses": {
+          "raw": 30,
+          "invalid": 30
+        }
+      }
+    },
+    "paired": {
+      "fmip_ps_gen": {
+        "n": 60,
+        "a_ms": 25.158946500013712,
+        "b_ms": 4.489431999999738,
+        "a_over_b": 5.714523210958086,
+        "b_faster": 60,
+        "b_saved_ms": 20.658377000003725,
+        "b_slots_saved": 0
+      },
+      "compact_gen": {
+        "n": 60,
+        "a_ms": 11.501978499993015,
+        "b_ms": 4.489431999999738,
+        "a_over_b": 2.7143179741151418,
+        "b_faster": 48,
+        "b_saved_ms": 7.113951500002713,
+        "b_slots_saved": 0
+      },
+      "raw_gen": {
+        "n": 35,
+        "a_ms": 13.86821900001678,
+        "b_ms": 3.681394000011551,
+        "a_over_b": 4.238111590258498,
+        "b_faster": 35,
+        "b_saved_ms": 10.417596000024787,
+        "b_slots_saved": 3
+      },
+      "unguided_gen": {
+        "n": 30,
+        "a_ms": 11.514116499995453,
+        "b_ms": 3.439537499986045,
+        "a_over_b": 3.373779196178564,
+        "b_faster": 30,
+        "b_saved_ms": 7.96374749999984,
+        "b_slots_saved": 0
+      },
+      "fmip_ps_compact": {
+        "n": 60,
+        "a_ms": 25.158946500013712,
+        "b_ms": 11.501978499993015,
+        "a_over_b": 2.0863925063212254,
+        "b_faster": 60,
+        "b_saved_ms": 12.768635499995185,
+        "b_slots_saved": 0
+      }
+    }
+  },
+  "benchmark": {
+    "methods": {
+      "gen": {
+        "n": 4,
+        "completed": 4,
+        "optimal": 4,
+        "sum_slots": 10,
+        "med_all": 3.1517084999848066,
+        "med_ok": 3.1517084999848066,
+        "statuses": {}
+      },
+      "fmip_ps": {
+        "n": 4,
+        "completed": 4,
+        "optimal": 4,
+        "sum_slots": 10,
+        "med_all": 15.908956000004082,
+        "med_ok": 15.908956000004082,
+        "statuses": {
+          "raw": 2,
+          "optimal": 2
+        }
+      },
+      "compact": {
+        "n": 4,
+        "completed": 4,
+        "optimal": 4,
+        "sum_slots": 10,
+        "med_all": 7.274477499990439,
+        "med_ok": 7.274477499990439,
+        "statuses": {
+          "optimal": 4
+        }
+      },
+      "raw": {
+        "n": 4,
+        "completed": 3,
+        "optimal": 2,
+        "sum_slots": 8,
+        "med_all": 22.324290000014457,
+        "med_ok": 13.39522700001794,
+        "statuses": {
+          "raw": 3,
+          "invalid": 1
+        }
+      },
+      "unguided": {
+        "n": 4,
+        "completed": 2,
+        "optimal": 2,
+        "sum_slots": 4,
+        "med_all": 19.76674700000558,
+        "med_ok": 10.45339350000063,
+        "statuses": {
+          "raw": 2,
+          "invalid": 2
+        }
+      }
+    },
+    "paired": {
+      "fmip_ps_gen": {
+        "n": 4,
+        "a_ms": 15.908956000004082,
+        "b_ms": 3.1517084999848066,
+        "a_over_b": 5.628769513431481,
+        "b_faster": 4,
+        "b_saved_ms": 12.995139500020514,
+        "b_slots_saved": 0
+      },
+      "compact_gen": {
+        "n": 4,
+        "a_ms": 7.274477499990439,
+        "b_ms": 3.1517084999848066,
+        "a_over_b": 2.266851422982866,
+        "b_faster": 4,
+        "b_saved_ms": 4.122769000005633,
+        "b_slots_saved": 0
+      },
+      "raw_gen": {
+        "n": 3,
+        "a_ms": 13.39522700001794,
+        "b_ms": 2.9875449999963166,
+        "a_over_b": 4.578460306540049,
+        "b_faster": 3,
+        "b_saved_ms": 10.407682000021623,
+        "b_slots_saved": 1
+      },
+      "unguided_gen": {
+        "n": 2,
+        "a_ms": 10.45339350000063,
+        "b_ms": 2.643956000000003,
+        "a_over_b": 3.9466014574270907,
+        "b_faster": 2,
+        "b_saved_ms": 7.809437500000627,
+        "b_slots_saved": 0
+      },
+      "fmip_ps_compact": {
+        "n": 4,
+        "a_ms": 15.908956000004082,
+        "b_ms": 7.274477499990439,
+        "a_over_b": 2.616126694378972,
+        "b_faster": 4,
+        "b_saved_ms": 9.465496000018447,
+        "b_slots_saved": 0
+      }
+    }
+  },
+  "stress": {
+    "methods": {
+      "gen": {
+        "n": 32,
+        "completed": 32,
+        "optimal": 32,
+        "sum_slots": 246,
+        "med_all": 10.908498999995686,
+        "med_ok": 10.908498999995686,
+        "statuses": {}
+      },
+      "fmip_ps": {
+        "n": 32,
+        "completed": 30,
+        "optimal": 30,
+        "sum_slots": 222,
+        "med_all": 344.0084675000321,
+        "med_ok": 333.51611950001825,
+        "statuses": {
+          "optimal": 30,
+          "timelimit": 2
+        }
+      },
+      "compact": {
+        "n": 32,
+        "completed": 30,
+        "optimal": 30,
+        "sum_slots": 226,
+        "med_all": 288.8064529999923,
+        "med_ok": 243.37986250000654,
+        "statuses": {
+          "optimal": 30,
+          "timelimit": 2
+        }
+      },
+      "raw": {
+        "n": 32,
+        "completed": 0,
+        "optimal": 0,
+        "sum_slots": 0,
+        "med_all": 218.6571490000091,
+        "med_ok": null,
+        "statuses": {
+          "invalid": 32
+        }
+      },
+      "unguided": {
+        "n": 32,
+        "completed": 0,
+        "optimal": 0,
+        "sum_slots": 0,
+        "med_all": 169.63026000001946,
+        "med_ok": null,
+        "statuses": {
+          "invalid": 32
+        }
+      }
+    },
+    "paired": {
+      "fmip_ps_gen": {
+        "n": 30,
+        "a_ms": 333.51611950001825,
+        "b_ms": 10.623677499992823,
+        "a_over_b": 30.907120695987395,
+        "b_faster": 30,
+        "b_saved_ms": 322.74634400002356,
+        "b_slots_saved": 0
+      },
+      "compact_gen": {
+        "n": 30,
+        "a_ms": 243.37986250000654,
+        "b_ms": 10.623677499992823,
+        "a_over_b": 23.429311123072146,
+        "b_faster": 30,
+        "b_saved_ms": 232.61008700001184,
+        "b_slots_saved": 0
+      },
+      "raw_gen": {
+        "n": 0
+      },
+      "unguided_gen": {
+        "n": 0
+      },
+      "fmip_ps_compact": {
+        "n": 29,
+        "a_ms": 324.01042300000427,
+        "b_ms": 237.21063800002185,
+        "a_over_b": 1.3311426995646567,
+        "b_faster": 28,
+        "b_saved_ms": 80.26428700000565,
+        "b_slots_saved": 0
+      }
+    }
+  }
+}

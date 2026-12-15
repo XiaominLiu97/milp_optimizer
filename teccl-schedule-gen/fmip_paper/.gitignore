@@ -1,0 +1,5 @@
+.deps/
+__pycache__/
+outputs/resume.pt
+outputs/candidates/
+outputs/epoch*.pt
