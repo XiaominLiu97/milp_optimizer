@@ -13,10 +13,17 @@
 | v7 联合设计 | [四组对照](claude-milp-lab/docs/codesign-v7.md) · [离线求解](claude-milp-lab/runs/codesign/20261214-143342-fb52e6/release/README.md) | [联合评测](claude-milp-lab/runs/codesign/20261214-143342-fb52e6/report.md) |
 | 学习式调度 | [ScheduleGen](teccl-schedule-gen/README.md) · [硬约束](teccl-schedule-gen/v3/README.md) · [价值网络](teccl-schedule-gen/value/README.md) · [FMIP](teccl-schedule-gen/fmip_paper/README.md) | [实验总报告](teccl-schedule-gen/TE-CCL联合决策模型_实验总报告.md) |
 
-## 仓库边界
+## 获取代码
+
+[main](https://github.com/XiaominLiu97/milp_optimizer/tree/main) 保存 Agent 和调度模型。[teccl-scip](https://github.com/XiaominLiu97/milp_optimizer/tree/teccl-scip) 保留 TE-CCL 的独立提交历史，包含 SCIP 后端、AllGather 优化和[复现说明](https://github.com/XiaominLiu97/milp_optimizer/blob/teccl-scip/README_SCIP.md)。以下命令将两个分支放到实验脚本使用的目录中。
+
+```bash
+git clone --single-branch -b main https://github.com/XiaominLiu97/milp_optimizer.git
+cd milp_optimizer
+git clone --single-branch -b teccl-scip https://github.com/XiaominLiu97/milp_optimizer.git TE-CCL-main
+```
 
 - 本仓库保存实验源码、测试、选定的权重、冻结求解包和评测记录。虚拟环境、私有网关配置、原始会话、训练中间检查点和大部分运行日志保留在本机。
-- `TE-CCL-main/` 是独立的本地 Git 仓库。SCIP 移植和 AllGather 优化位于 `master` 的 `778e5b2..f847460`。单独克隆本仓库不会取得这些提交。SCIP 复现说明在该仓库的 `README_SCIP.md`。
 - `teccl-schedule-gen/fmip_ref/` 使用 [FMIP](https://github.com/Lhongpei/FMIP/tree/38744b33dc1f2254c5e012eb6596ba56eb310d7a) 的独立检出。环境与安装步骤见 [FMIP 适配说明](teccl-schedule-gen/fmip_teccl/README.md)。
 
 ## 验证原始模型适配器
