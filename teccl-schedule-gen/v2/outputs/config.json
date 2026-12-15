@@ -1,0 +1,13 @@
+{
+  "data": "data",
+  "out": "v2/outputs",
+  "epochs": 60,
+  "seed": 42,
+  "threads": 4,
+  "batch": 48,
+  "torch": "2.6.0+cpu",
+  "params": 95617,
+  "train_states": 1003,
+  "val_states": 188,
+  "actions": 14474
+}

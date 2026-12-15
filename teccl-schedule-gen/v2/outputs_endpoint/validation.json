@@ -1,0 +1,112 @@
+{
+  "best": "epoch60.pt",
+  "scores": {
+    "epoch1.pt": {
+      "raw": {
+        "conflict": 38,
+        "retries": 0,
+        "feasible": 2,
+        "optimal": 1,
+        "mean_gap": 0.33333333333333337
+      },
+      "resample": {
+        "feasible": 40,
+        "retries": 864,
+        "optimal": 3,
+        "mean_gap": 0.6108739177489177
+      }
+    },
+    "epoch10.pt": {
+      "raw": {
+        "feasible": 33,
+        "retries": 0,
+        "conflict": 6,
+        "optimal": 5,
+        "slot_limit": 1,
+        "mean_gap": 0.5681162272071364
+      },
+      "resample": {
+        "feasible": 38,
+        "retries": 28,
+        "optimal": 6,
+        "slot_limit": 2,
+        "mean_gap": 0.5776372750056961
+      }
+    },
+    "epoch20.pt": {
+      "raw": {
+        "conflict": 20,
+        "retries": 0,
+        "feasible": 20,
+        "optimal": 13,
+        "mean_gap": 0.2033333333333333
+      },
+      "resample": {
+        "feasible": 40,
+        "retries": 120,
+        "optimal": 18,
+        "mean_gap": 0.23199404761904763
+      }
+    },
+    "epoch30.pt": {
+      "raw": {
+        "conflict": 14,
+        "retries": 0,
+        "feasible": 26,
+        "optimal": 18,
+        "mean_gap": 0.16964285714285715
+      },
+      "resample": {
+        "feasible": 40,
+        "optimal": 24,
+        "retries": 136,
+        "mean_gap": 0.18247023809523805
+      }
+    },
+    "epoch40.pt": {
+      "raw": {
+        "conflict": 21,
+        "retries": 0,
+        "feasible": 19,
+        "optimal": 16,
+        "mean_gap": 0.08333333333333333
+      },
+      "resample": {
+        "feasible": 40,
+        "optimal": 28,
+        "retries": 180,
+        "mean_gap": 0.09910714285714284
+      }
+    },
+    "epoch50.pt": {
+      "raw": {
+        "conflict": 15,
+        "retries": 0,
+        "feasible": 25,
+        "optimal": 20,
+        "mean_gap": 0.06999999999999999
+      },
+      "resample": {
+        "feasible": 40,
+        "optimal": 28,
+        "retries": 136,
+        "mean_gap": 0.10059523809523807
+      }
+    },
+    "epoch60.pt": {
+      "raw": {
+        "conflict": 18,
+        "retries": 0,
+        "feasible": 22,
+        "optimal": 22,
+        "mean_gap": 0.0
+      },
+      "resample": {
+        "feasible": 40,
+        "optimal": 34,
+        "retries": 128,
+        "mean_gap": 0.03511904761904762
+      }
+    }
+  }
+}

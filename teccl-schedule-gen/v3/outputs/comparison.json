@@ -1,0 +1,223 @@
+{
+  "settings": {
+    "out": "v3/outputs",
+    "seconds": 3.0,
+    "repeats": 3,
+    "seed": 42,
+    "steps": 4,
+    "torch": "2.6.0+cpu",
+    "scipy": "1.15.3",
+    "numpy": "2.2.6",
+    "weights_sha256": "3e25195020f86e9b078dfb424275ed76c815e7144271396a6fa845af54dfa69d"
+  },
+  "results": {
+    "test": {
+      "milp": {
+        "n": 60,
+        "feasible": 60,
+        "optimal": 60,
+        "feasible_rate": 1.0,
+        "optimal_rate": 1.0,
+        "gap_feasible": 0.0,
+        "ms_feasible": 21.915292500011674,
+        "ms_all_attempts": 21.915292500011674,
+        "paired": 60,
+        "paired_ms": 21.915292500011674,
+        "paired_milp_ms": 21.915292500011674,
+        "paired_speedup": 1.0,
+        "faster": 0
+      },
+      "flow": {
+        "n": 60,
+        "feasible": 60,
+        "optimal": 58,
+        "feasible_rate": 1.0,
+        "optimal_rate": 0.9666666666666667,
+        "gap_feasible": 0.006944444444444446,
+        "ms_feasible": 10.10980149999341,
+        "ms_all_attempts": 10.10980149999341,
+        "paired": 60,
+        "paired_ms": 10.10980149999341,
+        "paired_milp_ms": 21.915292500011674,
+        "paired_speedup": 2.311079179269913,
+        "faster": 50
+      },
+      "matching": {
+        "n": 60,
+        "feasible": 60,
+        "optimal": 47,
+        "feasible_rate": 1.0,
+        "optimal_rate": 0.7833333333333333,
+        "gap_feasible": 0.06749999999999999,
+        "ms_feasible": 0.5875385000990718,
+        "ms_all_attempts": 0.5875385000990718,
+        "paired": 60,
+        "paired_ms": 0.5875385000990718,
+        "paired_milp_ms": 21.915292500011674,
+        "paired_speedup": 39.77033643140218,
+        "faster": 60
+      },
+      "flow_vs_matching": {
+        "wins": 12,
+        "ties": 48,
+        "losses": 0
+      }
+    },
+    "benchmark": {
+      "milp": {
+        "n": 4,
+        "feasible": 4,
+        "optimal": 4,
+        "feasible_rate": 1.0,
+        "optimal_rate": 1.0,
+        "gap_feasible": 0.0,
+        "ms_feasible": 12.135855999986234,
+        "ms_all_attempts": 12.135855999986234,
+        "paired": 4,
+        "paired_ms": 12.135855999986234,
+        "paired_milp_ms": 12.135855999986234,
+        "paired_speedup": 1.0,
+        "faster": 0
+      },
+      "flow": {
+        "n": 4,
+        "feasible": 4,
+        "optimal": 4,
+        "feasible_rate": 1.0,
+        "optimal_rate": 1.0,
+        "gap_feasible": 0.0,
+        "ms_feasible": 6.933838999884756,
+        "ms_all_attempts": 6.933838999884756,
+        "paired": 4,
+        "paired_ms": 6.933838999884756,
+        "paired_milp_ms": 12.135855999986234,
+        "paired_speedup": 1.8119213145617425,
+        "faster": 4
+      },
+      "matching": {
+        "n": 4,
+        "feasible": 4,
+        "optimal": 4,
+        "feasible_rate": 1.0,
+        "optimal_rate": 1.0,
+        "gap_feasible": 0.0,
+        "ms_feasible": 0.3826694999133906,
+        "ms_all_attempts": 0.3826694999133906,
+        "paired": 4,
+        "paired_ms": 0.3826694999133906,
+        "paired_milp_ms": 12.135855999986234,
+        "paired_speedup": 31.6924223750621,
+        "faster": 4
+      },
+      "flow_vs_matching": {
+        "wins": 0,
+        "ties": 4,
+        "losses": 0
+      }
+    },
+    "stress": {
+      "milp": {
+        "n": 32,
+        "feasible": 23,
+        "optimal": 23,
+        "feasible_rate": 0.71875,
+        "optimal_rate": 0.71875,
+        "gap_feasible": 0.0,
+        "ms_feasible": 424.27323899983094,
+        "ms_all_attempts": 1053.0180475001316,
+        "paired": 23,
+        "paired_ms": 424.27323899983094,
+        "paired_milp_ms": 424.27323899983094,
+        "paired_speedup": 1.0,
+        "faster": 0
+      },
+      "flow": {
+        "n": 32,
+        "feasible": 32,
+        "optimal": 31,
+        "feasible_rate": 1.0,
+        "optimal_rate": 0.96875,
+        "gap_feasible": 0.005208333333333336,
+        "ms_feasible": 29.063272000030338,
+        "ms_all_attempts": 29.063272000030338,
+        "paired": 23,
+        "paired_ms": 22.599096000021746,
+        "paired_milp_ms": 424.27323899983094,
+        "paired_speedup": 19.633572639314753,
+        "faster": 23
+      },
+      "matching": {
+        "n": 32,
+        "feasible": 32,
+        "optimal": 16,
+        "feasible_rate": 1.0,
+        "optimal_rate": 0.5,
+        "gap_feasible": 0.1458924755799756,
+        "ms_feasible": 1.3458519999858254,
+        "ms_all_attempts": 1.3458519999858254,
+        "paired": 23,
+        "paired_ms": 1.3086950000342767,
+        "paired_milp_ms": 424.27323899983094,
+        "paired_speedup": 324.1956597898812,
+        "faster": 23
+      },
+      "flow_vs_matching": {
+        "wins": 16,
+        "ties": 16,
+        "losses": 0
+      }
+    },
+    "all": {
+      "milp": {
+        "n": 96,
+        "feasible": 87,
+        "optimal": 87,
+        "feasible_rate": 0.90625,
+        "optimal_rate": 0.90625,
+        "gap_feasible": 0.0,
+        "ms_feasible": 53.89513999989504,
+        "ms_all_attempts": 75.28791049992378,
+        "paired": 87,
+        "paired_ms": 53.89513999989504,
+        "paired_milp_ms": 53.89513999989504,
+        "paired_speedup": 1.0,
+        "faster": 0
+      },
+      "flow": {
+        "n": 96,
+        "feasible": 96,
+        "optimal": 93,
+        "feasible_rate": 1.0,
+        "optimal_rate": 0.96875,
+        "gap_feasible": 0.006076388888888891,
+        "ms_feasible": 14.55730049997328,
+        "ms_all_attempts": 14.55730049997328,
+        "paired": 87,
+        "paired_ms": 13.09417399988888,
+        "paired_milp_ms": 53.89513999989504,
+        "paired_speedup": 3.9719651967387426,
+        "faster": 77
+      },
+      "matching": {
+        "n": 96,
+        "feasible": 96,
+        "optimal": 67,
+        "feasible_rate": 1.0,
+        "optimal_rate": 0.6979166666666666,
+        "gap_feasible": 0.0908183251933252,
+        "ms_feasible": 0.792611999941073,
+        "ms_all_attempts": 0.792611999941073,
+        "paired": 87,
+        "paired_ms": 0.6774790001600195,
+        "paired_milp_ms": 53.89513999989504,
+        "paired_speedup": 79.06676813403298,
+        "faster": 87
+      },
+      "flow_vs_matching": {
+        "wins": 28,
+        "ties": 68,
+        "losses": 0
+      }
+    }
+  }
+}
