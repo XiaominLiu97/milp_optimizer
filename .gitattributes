@@ -1,0 +1,11 @@
+*.py text eol=lf
+*.sh text eol=lf
+*.pt binary
+*.pptx binary
+*.png binary
+*.npz binary
+# Preserve the exact bytes checked by solver manifests across platforms.
+claude-milp-lab/runs/** -text
+claude-milp-lab/releases/** -text
+teccl-schedule-gen/data/** -text
+teccl-schedule-gen/stress_data/** -text

@@ -1,0 +1,26 @@
+# Separate checkouts and local dependencies
+/TE-CCL-main/
+/llm4mip-skill-reference/
+/teccl-schedule-gen/fmip_ref/
+/.venv*/
+/linux-wheels/
+/wsl-packages/
+/teccl-source.zip
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.deps/
+.env
+*.local.json
+
+# Local research materials and generated builds
+/paper/
+/.v6-framework/
+/.v6-slide/
+/.v7-framework/
+/claude-milp-lab/.scratch/
+/claude-milp-lab/results/
+/teccl-schedule-gen/.slides-build/
+/teccl-schedule-gen/*/outputs*/
+/teccl-schedule-gen/scale/results/
+~$*
