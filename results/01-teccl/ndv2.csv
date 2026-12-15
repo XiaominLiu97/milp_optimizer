@@ -1,0 +1,5 @@
+seed,baseline_scip_s,optimized_scip_s,baseline_wall_s,optimized_wall_s,baseline_file,optimized_file
+0,43.308299,3.135591,46.051209,4.227342,baseline0.json,directmin0.json
+1,28.822064,3.075744,31.587856,4.174517,baseline1.json,final1.json
+2,20.130268,3.18365,21.587953,4.264573,baseline2.json,final2.json
+median,28.822064,3.135591,31.587856,4.227342,,

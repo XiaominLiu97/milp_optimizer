@@ -1,0 +1,9 @@
+version,run,measurements,optimal,infeasible,timelimit,passed
+v2,joint/20261214-104331-872941,288,288,0,0,True
+v3,operators/20261214-105446-b9d279,346,322,24,0,False
+v3-projection,operators/20261214-105446-b9d279/projection,132,132,0,0,False
+v4,evolution/20261214-111524-43ad8e,456,432,18,6,False
+v4-deferred,evolution/20261214-111524-43ad8e/deferred,162,153,9,0,True
+v5,hard-backend/20261214-115418-8ed14c,379,281,71,27,False
+v6,adaptive/20261214-140351-9154e8,120,107,0,13,False
+v7,codesign/20261214-143342-fb52e6,136,99,0,37,False
