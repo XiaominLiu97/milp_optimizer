@@ -1,0 +1,29 @@
+{
+  "candidate": "candidates/compiled",
+  "recipes": [
+    "max_projection",
+    "fixed_min",
+    "demand_and"
+  ],
+  "exact_training_passed": true,
+  "candidate_sha256": {
+    "domain.json": "a36904a4fb97f47d822c0fea7b2375364b8a31abe515f29727b4c2bd1045605d",
+    "mapping.py": "af8c8c76d2fdc9dd76e80afb268a87233d49021b15607e0405298e887a93bef1",
+    "model.py": "9a871ccc95cec031945b81846d0abdf79047ebc1fa13eeb79c5f2be50fc4fedd",
+    "settings.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+  },
+  "selected_settings": null,
+  "validation": {
+    "eligible": true,
+    "speedup": 1.2582951838873802,
+    "reasons": [],
+    "selection_score": 1.2582951838873802,
+    "censored_pairs": 0,
+    "selection_basis": "paired cost ratio",
+    "timed_pairs": 3,
+    "total_pairs": 3,
+    "metric": "paired shifted geometric mean of process wall time for proven optima",
+    "assurance": "empirical_only"
+  },
+  "selection_frozen_at": "2026-12-10T09:06:50.803996+00:00"
+}
