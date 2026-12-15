@@ -10,11 +10,10 @@ setup(
         ],
     },
     install_requires=[
-        'dataclasses',
         'argcomplete',
-        'gurobipy',
+        'pyscipopt>=5.7',
         'numpy',
         'seaborn'
     ],
-    python_requires='>=3.6',
+    python_requires='>=3.10',
 )

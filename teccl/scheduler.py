@@ -6,7 +6,7 @@ import pathlib
 from time import time
 from typing import Dict, Tuple, Union
 
-from gurobipy import GRB
+from teccl.scip_backend import GRB
 from teccl.input_data import *
 from teccl.solvers.allgather import AllGatherFormulation
 from teccl.solvers.allgather_astar import AStarFormulation
@@ -93,13 +93,15 @@ class TECCLSolver(object):
             # user_input.instance.debug = True
             solver_inst = self.get_solver(new_user_input, topology_obj)
             result = solver_inst.encode_problem()
-            if result != GRB.INFEASIBLE:
+            if solver_inst.model.SolCount > 0:
                 epochs_taken = solver_inst.find_demand_satisfied_k() + 1
                 time_taken = epochs_taken * solver_inst.epoch_duration
                 upper_bound = time_taken
                 feasible_time = min(feasible_time, time_taken)
-            else:
+            elif result == GRB.INFEASIBLE:
                 lower_bound = mid
+            else:
+                raise RuntimeError("SCIP stopped without a solution or infeasibility proof; search cannot safely continue")
             attempts += 1
             if attempts > 10:
                 # Avoids trying too many times and spending time in the initial search.
@@ -152,8 +154,10 @@ class TECCLSolver(object):
                     epoch_result_schedule_solver[epochs_taken] = {"result": result,
                                                                 "schedule": (schedule, schedule_json),
                                                                 "solver": solver_inst}
-                else:
+                elif result == GRB.INFEASIBLE:
                     lower_bound = mid
+                else:
+                    raise RuntimeError("SCIP stopped without a solution or infeasibility proof; search cannot safely continue")
         return epoch_result_schedule_solver
     
     def solve(self):

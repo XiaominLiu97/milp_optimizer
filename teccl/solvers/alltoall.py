@@ -5,9 +5,9 @@ from collections import defaultdict
 from itertools import product
 from typing import Dict, List, Tuple
 
-import gurobipy as gp
+from teccl import scip_backend as gp
 import numpy as np
-from gurobipy import GRB
+from teccl.scip_backend import GRB
 from teccl.input_data import *
 from teccl.solvers.base_formulation import BaseFormulation
 from teccl.topologies.topology import Topology

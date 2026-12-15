@@ -5,7 +5,7 @@ from abc import ABC, abstractmethod
 from itertools import product
 from typing import List
 
-import gurobipy as gp
+from teccl import scip_backend as gp
 import numpy as np
 from teccl.input_data import *
 from teccl.topologies.topology import Topology

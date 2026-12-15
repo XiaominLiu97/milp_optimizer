@@ -6,9 +6,9 @@ from itertools import product
 from typing import Dict, List, Set, Tuple
 import copy
 
-import gurobipy as gp
+from teccl import scip_backend as gp
 import numpy as np
-from gurobipy import GRB
+from teccl.scip_backend import GRB
 from teccl.input_data import *
 from teccl.solvers.allgather import AllGatherFormulation
 from teccl.topologies.topology import Topology
