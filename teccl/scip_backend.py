@@ -175,7 +175,12 @@ class Model:
     def update(self):
         pass
     def read(self, filename):
-        self.scip.readSol(filename)
+        # readSol requires a transformed problem; TECCL calls read before optimize.
+        solution = self.scip.readSolFile(filename)
+        if not self.scip.checkSol(solution, completely=True, original=True):
+            self.scip.freeSol(solution)
+            raise ValueError(f'Warm start violates the current model: {filename}')
+        return self.scip.addSol(solution)
     def write(self, filename):
         if filename.endswith('.sol'):
             self.scip.writeBestSol(filename)
